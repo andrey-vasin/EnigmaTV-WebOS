@@ -1,0 +1,514 @@
+<?xml version='1.0' encoding='utf-8'?>
+<skin><output id="0">
+		<resolution bpp="32" xres="1920" yres="1080" />
+	</output>
+	<fonts>
+		<font name="Crs" filename="OpenSans-Italic.ttf" scale="100" />
+		<font name="LCD" filename="LiberationSans-Regular.ttf" scale="100" />
+		<font name="Regular" filename="OpenSans-Regular.ttf" scale="99" />
+		<font name="RegularSmall" filename="OpenSans-Regular.ttf" scale="94" />
+		<font name="channelselectionservice" filename="OpenSans-Regular.ttf" scale="94" />
+		<font name="channelselectionevent" filename="OpenSans-Italic.ttf" scale="90" />
+		<font name="buttons" filename="FreeSans.ttf" scale="100" />
+		<alias name="AutomaticVolumeAdjustmentListFont0" font="Regular" size="33" />
+		<alias name="AutomaticVolumeAdjustmentListFont1" font="Regular" size="33" />
+		<alias name="ChoiceList" font="Regular" size="33" height="45" />
+		<alias name="Dreamexplorer" font="Regular" size="30" height="45" />
+		<alias name="FileList" font="Regular" size="33" height="48" />
+		<alias name="FileListMulti" font="Regular" size="33" height="48" />
+		<alias name="ImsSelectionList" font="Regular" size="31" height="35" />
+		<alias name="PluginBrowser0" font="RegularSmall" size="32" height="68" />
+		<alias name="PluginBrowser1" font="Regular" size="23" />
+		<alias name="TextNormal" font="Regular" size="34" height="50" />
+		<alias name="ServiceInfo" font="Regular" size="33" height="50" />
+		<alias name="SelectionList" font="Regular" size="33" height="40" />
+		<alias name="VirtualKeyBoard" font="buttons" size="36" height="68" />
+	</fonts>
+
+	<colors>
+		<color name="black" value="#00000000" />
+		<color name="blue" value="#00879ce1" />
+		<color name="bluetransparent" value="#08001e4b" />
+		<color name="bluegrey" value="#4D5375" />
+		<color name="buttonred" value="#00f50808" />
+		<color name="buttongreen" value="#0004c81b" />
+		<color name="buttonyellow" value="#00edf506" />
+		<color name="buttonblue" value="#00077cf5" />
+		<color name="darkgrey" value="#00555556" />
+		<color name="green" value="#0056c856" />
+		<color name="greentransparent" value="#08004c00" />
+		<color name="grey" value="#00aaaaaa" />
+		<color name="infobarBG" value="#41080808" />
+		<color name="noTransBG" value="#00101214" />
+		<color name="red" value="#00ff4a3c" />
+		<color name="redtransparent" value="#084c0000" />
+		<color name="secondBG" value="#18101214" />
+		<color name="selectedBG" value="#06303240" />
+		<color name="selectedFG" value="#00fcc000" />
+		<color name="transparent" value="#ff000000" />
+		<color name="transpBlack" value="#54111112" />
+		<color name="transpWhite" value="#70f0f0f0" />
+		<color name="white" value="#00f0f0f0" />
+		<color name="yellow" value="#00ffc000" />
+		<color name="yellowtransparent" value="#084b4b00" />
+	</colors>
+
+	
+	<windowstyle id="0" type="skinned">
+		<title offset="30,5" font="Regular;28" />
+		<color name="LabelForeground" color="white" />
+		<color name="ListboxBackground" color="black" />
+		<color name="ListboxForeground" color="white" />
+		<color name="ListboxSelectedBackground" color="selectedBG" />
+		<color name="ListboxSelectedForeground" color="selectedFG" />
+		<color name="ListboxMarkedBackground" color="black" />
+		<color name="ListboxMarkedForeground" color="white" />
+		<color name="ListboxMarkedAndSelectedBackground" color="black" />
+		<color name="ListboxMarkedAndSelectedForeground" color="white" />
+		<color name="WindowTitleForeground" color="white" />
+		<color name="WindowTitleBackground" color="black" />
+		<borderset name="bsWindow">
+			<pixmap filename="window/oben_links.png" pos="bpTopLeft" />
+			<pixmap filename="window/oben.png" pos="bpTop" />
+			<pixmap filename="window/oben_rechts.png" pos="bpTopRight" />
+			<pixmap filename="window/links.png" pos="bpLeft" />
+			<pixmap filename="window/rechts.png" pos="bpRight" />
+			<pixmap filename="window/unten_links.png" pos="bpBottomLeft" />
+			<pixmap filename="window/unten.png" pos="bpBottom" />
+			<pixmap filename="window/unten_rechts.png" pos="bpBottomRight" />
+		</borderset>
+		<borderset name="bsListboxEntry">
+			<pixmap filename="border/line.png" pos="bpTop" />
+			<pixmap filename="border/line.png" pos="bpBottom" />
+		</borderset>
+	</windowstyle>
+
+	<screen name="BasicTemplate">
+		<panel name="BasicTemplate1" />
+		<widget name="footnote" conditional="footnote" position="755,965" size="1177,45" font="Regular;33" foregroundColor="grey" />
+		<widget source="introduction" render="Label" conditional="introduction" position="755,970" size="1230,40" font="Regular;31" foregroundColor="grey" />
+		<widget name="introduction" conditional="introduction" position="755,970" size="1230,40" font="Regular;31" foregroundColor="grey" />
+		<widget name="description" objectTypes="description,Button,Label" position="7,530" size="715,475" font="Regular;33" halign="center" valign="center" foregroundColor="blue" />
+		<widget source="description" render="Label" objectTypes="description,StaticText" position="7,530" size="715,475" font="Regular;33" halign="center" valign="center" foregroundColor="blue" />
+	</screen>
+
+	<screen name="BasicTemplate1">
+		<panel name="BasicTemplate2" />
+		<widget source="session.VideoPicture" render="Pig" position="0,113" size="723,409" backgroundColor="transparent" />
+		<widget source="session.CurrentService" render="Label" position="7,116" size="715,33" font="Regular;28" borderColor="black" borderWidth="2" foregroundColor="blue" backgroundColor="black" transparent="1" noWrap="1" halign="center">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		<eLabel backgroundColor="black" position="0,113" size="723,2" zPosition="5" /> # Permanent hiding of VBI-lines
+	</screen>
+
+	<screen name="BasicTemplate2">
+		<panel name="ButtonPanel" />
+		<widget source="global.CurrentTime" render="Label" position="1522,5" size="375,47" font="Regular;39" halign="right" foregroundColor="grey">
+			<convert type="ClockToText">Format:%-H:%M</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="1500,55" size="397,40" font="Regular;30" halign="right" foregroundColor="grey">
+			<convert type="ClockToText">Date</convert>
+		</widget>
+		<widget source="ScreenPath" render="Label" conditional="ScreenPath" position="22,1" size="1355,29" font="RegularSmall;24" foregroundColor="blue" zPosition="2" />
+		<widget source="Title" render="Label" position="1,22" size="1355,90" font="RegularSmall;33" itemHeight="45" foregroundColor="grey" />
+		<eLabel backgroundColor="black" position="fill" zPosition="-1" />
+		<ePixmap pixmap="border/bottom_bg.png" position="0,109" size="1920,3" />
+		<ePixmap pixmap="border/bottom_bg.png" position="0,1012" size="1920,3" />
+	</screen>
+
+	<screen name="ColorButtonTemplate">
+		<widget addon="ColorButtonsSequence" connection="key_red,key_green,key_yellow,key_blue" textColors="key_red:buttonred,key_green:buttongreen,key_yellow:buttonyellow,key_blue:buttonblue" position="224,1023" size="1694,45" font="Regular;34" backgroundColor="darkgrey" transparent="1" alignment="left" zPosition="2" spacing="10" />
+	</screen>
+
+	<screen name="ActionButtonTemplate">
+		<widget addon="ButtonSequence" connection="key_previous,key_help,key_info,key_menu,key_text,VKeyIcon,key_next" pixmaps="key_previous:buttons/key_prev.png,key_help:buttons/key_help.png,key_info:buttons/key_info.png,key_menu:buttons/key_menu.png,key_text:buttons/key_text.png,VKeyIcon:buttons/key_text.png,key_next:buttons/key_next.png" position="10,1031" size="220,38" itemHeight="38" spacing="1" transparent="1" zPosition="10" />
+	</screen>
+
+	<screen name="ButtonPanel">
+		<panel name="ColorButtonTemplate" />
+		<panel name="ActionButtonTemplate" />
+		<widget name="HelpWindow" conditional="HelpWindow" pixmap="buttons/vkey_icon.png" position="15,700" size="1,1" alphatest="on" />
+	</screen>
+
+	<screen name="PlayerPanel">
+		<widget source="session.CurrentService" render="Label" position="192,0" size="1300,104" font="RegularSmall;40" backgroundColor="transparent" borderWidth="3" borderColor="black" halign="center">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		<widget name="statusicon" position="120,155" size="50,50" pixmaps="icons/play_large.png,icons/pause_large.png,icons/stop_large.png,icons/forward_large.png,icons/backward_large.png,icons/slow_large.png" zPosition="5" alphatest="on" />
+		<widget name="speed" position="0,135" size="110,75" font="Regular;45" backgroundColor="transparent" foregroundColor="grey" halign="right" borderWidth="3" borderColor="black" transparent="1" zPosition="5" />
+		<eLabel backgroundColor="infobarBG" position="180,108" size="1560,19" zPosition="0" />
+		<ePixmap pixmap="dvr/scale1536.png" position="192,114" size="1536,6" zPosition="1" />
+		<widget source="session.CurrentService" render="PositionGauge" position="192,108" size="1536,18" pointer="dvr/position_pointer1536.png:1536,0" transparent="1" zPosition="4">
+			<convert type="ServicePosition">Gauge</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="30,54" size="180,50" font="Regular;36" backgroundColor="transparent" zPosition="4" borderWidth="3" borderColor="black" valign="center">
+			<convert type="ServicePosition">Position</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="1537,54" size="180,50" font="Regular;36" backgroundColor="transparent" transparent="1" borderWidth="3" borderColor="black" valign="center">
+			<convert type="ServicePosition">Remaining</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="1717,54" size="180,50" font="Regular;36" backgroundColor="transparent" transparent="1" borderWidth="3" borderColor="black" valign="center">
+			<convert type="ServicePosition">Length</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Pixmap" pixmap="infobar/txt.png" position="1415,134" size="60,28" alphatest="on">
+			<convert type="ServiceInfo">HasTelext</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Pixmap" pixmap="infobar/2-0.png" position="1479,134" size="60,36" alphatest="on">
+			<convert type="ServiceInfo">IsStereo</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Pixmap" pixmap="infobar/5-1.png" position="1479,134" size="60,36" alphatest="on">
+			<convert type="ServiceInfo">IsMultichannel</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Pixmap" pixmap="infobar/4-3.png" position="1542,134" size="60,28" alphatest="on">
+			<convert type="ServiceInfo">IsSDAndNotWidescreen</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Pixmap" pixmap="infobar/16-9.png" position="1542,134" size="60,28" alphatest="on">
+			<convert type="ServiceInfo">IsSDAndWidescreen</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Pixmap" pixmap="infobar/hdi.png" position="1542,134" size="60,28" alphatest="on">
+			<convert type="ServiceInfo">IsHD</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Pixmap" pixmap="infobar/uhd.png" position="1542,134" size="60,28" alphatest="on">
+			<convert type="ServiceInfo">Is4K</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="1615,130" size="240,40" font="Regular;27" backgroundColor="transparent" transparent="1" borderWidth="3" borderColor="black">
+			<convert type="PliExtraInfo">ResolutionString</convert>
+		</widget>
+		<widget source="session.RecordState" render="Pixmap" pixmap="infobar/ico_rec.png" position="1857,130" size="20,20" zPosition="3" alphatest="on">
+			<convert type="ConditionalShowHide">Blink</convert>
+		</widget>
+		<widget source="session.RecordState" render="Pixmap" pixmap="infobar/ico_stream.png" position="1880,130" size="20,20" zPosition="3" alphatest="on">
+			<convert type="ClientsStreaming" />
+			<convert type="ConditionalShowHide">Blink</convert>
+		</widget>
+	</screen>
+
+	<screen name="InfoBarPanel">
+		<widget source="session.CurrentService" render="Picon" position="67,832" size="150,90" alphatest="blend" backgroundColor="secondBG" transparent="1">
+			<convert type="ServiceName">Reference</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="270,862" size="1597,54" font="Regular;36" backgroundColor="secondBG" transparent="1" foregroundColor="white" valign="center">
+		<convert type="ServiceName">Name</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="30,930" size="180,33" font="Regular;30" backgroundColor="secondBG" noWrap="1" transparent="1" foregroundColor="blue" valign="center" halign="right">
+			<convert type="ClockToText">ShortDate</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="30,970" size="180,45" font="Regular;40" backgroundColor="secondBG" noWrap="1" transparent="1" foregroundColor="blue" valign="center" halign="right">
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<widget source="session.Event_Now" render="Label" position="270,934" size="105,45" font="Regular;36" backgroundColor="secondBG" transparent="1" foregroundColor="white">
+			<convert type="EventTime">StartTime</convert>
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<widget source="session.Event_Now" render="Label" position="382,934" size="1140,45" font="Regular;36" backgroundColor="secondBG" transparent="1" foregroundColor="white" noWrap="1">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<widget source="session.Event_Now" render="Label" position="1485,934" size="240,45" font="Regular;34" backgroundColor="secondBG" transparent="1" foregroundColor="white" halign="right">
+			<convert type="EventTime">Remaining</convert>
+			<convert type="RemainingToText">InMinutes</convert>
+		</widget>
+		<widget source="session.Event_Next" render="Label" position="270,982" size="105,45" font="Regular;36" backgroundColor="secondBG" transparent="1" foregroundColor="grey">
+			<convert type="EventTime">StartTime</convert>
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<widget source="session.Event_Next" render="Label" position="382,982" size="1155,45" font="Regular;36" backgroundColor="secondBG" transparent="1" foregroundColor="grey" noWrap="1">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<widget source="session.Event_Next" render="Label" position="1545,982" size="180,45" font="Regular;34" backgroundColor="secondBG" transparent="1" foregroundColor="grey" halign="right">
+			<convert type="EventTime">Duration</convert>
+			<convert type="ClockToText">InMinutes</convert>
+		</widget>
+		<widget source="session.Event_Now" render="Progress" pixmap="infobar/pbar.png" position="270,919" size="1260,12" backgroundColor="secondBG" transparent="0" zPosition="2" borderWidth="0">
+			<convert type="EventTime">Progress</convert>
+		</widget>
+		<widget source="global.OnlineStableUpdateState" render="Pixmap" pixmap="icons/icon_stableupdate.png" position="7,832" size="48,48" zPosition="10" alphatest="blend">
+			<convert type="ConditionalShowHide">Blink</convert>
+		</widget>
+		<widget source="global.OnlineUnstableUpdateState" render="Pixmap" pixmap="icons/icon_unstableupdate.png" position="7,832" size="48,48" zPosition="10" alphatest="blend">
+			<convert type="ConditionalShowHide">Blink</convert>
+		</widget>
+		<widget source="session.RecordState" render="Pixmap" pixmap="infobar/ico_rec.png" position="1869,832" size="20,20" zPosition="3" alphatest="on">
+		<convert type="ConditionalShowHide">Blink</convert>
+		</widget>
+		<widget source="session.RecordState" render="Pixmap" pixmap="infobar/ico_stream.png" position="1895,832" size="20,20" zPosition="3" alphatest="on">
+			<convert type="ClientsStreaming" />
+			<convert type="ConditionalShowHide">Blink</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="270,831" size="750,26" font="Regular;21" backgroundColor="secondBG" transparent="1" noWrap="1">
+			<convert type="ServiceName">Provider</convert>
+		</widget>
+	</screen>
+	<screen name="InfoBar" position="fill" backgroundColor="transparent" flags="wfNoBorder">
+		<panel name="InfoBarPanel" />
+		<ePixmap pixmap="infobar/hd.png" position="0,754" size="1920,330" zPosition="-1" alphatest="off" />
+		<widget name="key_red" position="0,0" size="0,0" font="buttons;33" /> #To reduce debug noise.
+		<widget name="key_green" position="0,0" size="0,0" font="buttons;33" /> #To reduce debug noise.
+		<widget name="key_yellow" position="0,0" size="0,0" font="buttons;33" /> #To reduce debug noise.
+		<widget name="key_blue" position="0,0" size="0,0" font="buttons;33" /> #To reduce debug noise.
+	</screen>
+	<screen name="SecondInfoBar" position="fill" backgroundColor="transpBlack" flags="wfNoBorder" zPosition="1">
+		<panel name="InfoBarPanel" />
+		<panel name="ButtonPanel" />
+		<widget name="channel" position="0,0" size="0,0" font="buttons;33" /> #To reduce debug noise.
+		<widget name="epg_description" position="0,0" size="0,0" font="buttons;33" /> #To reduce debug noise.
+		<eLabel backgroundColor="black" position="0,0" size="1920,2" zPosition="5" /> # Permanent hiding of VBI-lines
+		<widget source="session.CurrentService" render="Label" position="1,1" size="952,30" font="Regular;27" transparent="1" backgroundColor="transpBlack">
+			<convert type="PliExtraInfo">ServiceRef</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="1,38" size="952,30" font="Regular;27" transparent="1" backgroundColor="transpBlack">
+			<convert type="PliExtraInfo">PIDInfo</convert>
+		</widget>
+		<eLabel text="Resolution:  " position="1,70" size="160,30" font="Regular;27" halign="right" transparent="1" backgroundColor="transpBlack" />
+		<widget source="session.CurrentService" render="Label" position="162,70" size="952,30" font="Regular;27" transparent="1" backgroundColor="transpBlack">
+			<convert type="PliExtraInfo">ResolutionString</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="1,103" size="952,27" font="Regular;25" transparent="1" backgroundColor="transpBlack">
+			<convert type="PliExtraInfo">CryptoInfo</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="1,130" size="954,57" font="Regular;22" transparent="1" backgroundColor="transpBlack">
+			<convert type="CryptoInfo">VerboseInfo</convert>
+		</widget>
+		<widget source="session.FrontendStatus" render="FixedLabel" text=" Quality:" position="975,5" size="120,30" font="Regular;20" backgroundColor="transpBlack" halign="right" transparent="1">
+			<convert type="FrontendInfo">SNR</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendStatus" render="Progress" pixmap="infobar/bar.png" position="1103,12" size="615,15" backgroundColor="transpBlack" borderWidth="1" borderColor="grey">
+			<convert type="FrontendInfo">SNR</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendStatus" render="Label" position="1724,5" size="155,25" font="Regular;20" backgroundColor="transpBlack" transparent="1">
+			<convert type="FrontendInfo">SNR</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendStatus" render="FixedLabel" text=" Signal:" position="975,32" size="120,30" font="Regular;20" backgroundColor="transpBlack" halign="right" transparent="1">
+			<convert type="FrontendInfo">AGC</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendStatus" render="Progress" pixmap="infobar/bar.png" position="1103,37" size="615,15" backgroundColor="transpBlack" borderWidth="1" borderColor="grey">
+			<convert type="FrontendInfo">AGC</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendStatus" render="Label" position="1724,32" size="155,22" font="Regular;20" backgroundColor="transpBlack" transparent="1">
+			<convert type="FrontendInfo">AGC</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendStatus" render="FixedLabel" text="Lock:" position="1760,11" size="120,30" font="Regular;27" backgroundColor="transpBlack" halign="right">
+			<convert type="FrontendInfo">Lock</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendStatus" render="Pixmap" pixmap="icons/lock_on.png" position="1880,10" size="38,36" backgroundColor="transpBlack" transparent="1" alphatest="blend">
+			<convert type="FrontendInfo">LOCK</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendStatus" render="Pixmap" pixmap="icons/lock_off.png" position="1880,10" size="38,36" backgroundColor="transpBlack" transparent="1" alphatest="blend">
+			<convert type="FrontendInfo">LOCK</convert>
+			<convert type="ConditionalShowHide">Invert</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="1040,70" size="875,33" font="Regular;27" transparent="1" backgroundColor="transpBlack">
+			<convert type="PliExtraInfo">All</convert>
+		</widget>
+		<widget source="session.Event_Now" render="Label" position="7,190" size="937,45" font="Regular;33" backgroundColor="secondBG" transparent="1" foregroundColor="selectedFG" noWrap="1">
+			<convert type="EventName">NameNow</convert>
+		</widget>
+		<widget source="session.Event_Now" render="Label" position="157,230" size="787,40" font="Regular;30" foregroundColor="blue" backgroundColor="secondBG" transparent="1">
+			<convert type="EventName">Genre</convert>
+		</widget>
+		<widget source="session.Event_Now" render="Label" position="7,230" size="150,40" font="Regular;30" foregroundColor="blue" backgroundColor="secondBG" transparent="1">
+			<convert type="EventName">SmallRating</convert>
+		</widget>
+		<widget name="epg_description" position="7,270" size="937,562" font="Regular;30" backgroundColor="secondBG" transparent="1" />
+		<widget source="session.Event_Next" render="Label" position="975,190" size="930,45" font="Regular;33" backgroundColor="secondBG" transparent="1" foregroundColor="selectedFG" noWrap="1">
+			<convert type="EventName">NameNext</convert>
+		</widget>
+		<widget source="session.Event_Next" render="Label" position="1125,230" size="787,40" font="Regular;30" foregroundColor="blue" backgroundColor="secondBG" transparent="1">
+			<convert type="EventName">Genre</convert>
+		</widget>
+		<widget source="session.Event_Next" render="Label" position="975,230" size="150,40" font="Regular;30" foregroundColor="blue" backgroundColor="secondBG" transparent="1">
+			<convert type="EventName">SmallRating</convert>
+		</widget>
+		<widget source="session.Event_Next" render="Label" position="975,270" size="930,562" font="Regular;30" backgroundColor="secondBG" transparent="1">
+			<convert type="EventName">ExtendedDescription</convert>
+		</widget>
+		<widget addon="ServiceInfoBar" connection="session" position="937,115" size="685,40" backgroundColor="background" transparent="1" elements="pdc,crypt,videoRes,audioChannels,audioCodec,videoCodec,txt,subtitletrack,subservices,gamma,hbbtv" pixmaps="crypt:infobar/icon_crypted.png,IS_CRYPT:infobar/icon_crypted.png,IS_CRYPT_CSA:infobar/icon_crypted_csa.png,IS_HD:infobar/icon_hd.png,IS_4K:infobar/icon_4k.png,IS_SD:infobar/icon_sd.png,IS_HDR:infobar/icon_hdr.png,IS_HDR10:infobar/icon_hdr10.png,IS_HLG:infobar/icon_hlg.png,stream:infobar/icon_clientsstreaming.png,subtitletrack:infobar/icon_subtitles.png,pdc:infobar/icon_pdc.png,txt:infobar/icon_teletext.png,hbbtv:infobar/icon_hbbtv.png,subservices:infobar/icon_subservices.png" audioCodecIconPath="infobar" videoCodecIconPath="infobar" audioChannelsIconPath="infobar" alignment="right" spacing="6" autoresizeMode="condensed" separatorLineColor="transpDark" separatorLineThickness="1" />
+		<widget source="session.Event_Now" render="Label" position="1627,117" font="Regular;25" size="100,30" backgroundColor="background" transparent="1">
+			<convert type="EventName">PdcTimeShort</convert>
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="DVB-S:" position="1410,155" size="120,36" font="Regular;30" backgroundColor="transpBlack" halign="right" transparent="1">
+			<convert type="FrontendInfo">TYPE</convert>
+			<convert type="ValueRange">0,0</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="DVB-C:" position="1410,155" size="120,36" font="Regular;30" backgroundColor="transpBlack" halign="right" transparent="1">
+			<convert type="FrontendInfo">TYPE</convert>
+			<convert type="ValueRange">1,1</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="DVB-T:" position="1410,155" size="120,36" font="Regular;30" backgroundColor="transpBlack" halign="right" borderColor="black" borderWidth="1" transparent="1">
+			<convert type="FrontendInfo">TYPE</convert>
+			<convert type="ValueRange">2,2</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="Label" position="1537,155" size="255,36" font="Regular;30" backgroundColor="secondBG" transparent="1" zPosition="2" foregroundColor="yellow">
+			<convert type="FrontendInfo">STRING</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" text=" Signal:" position="1800,155" size="120,55" font="Regular;21" backgroundColor="transpBlack" transparent="1">
+			<convert type="RotorPosition" />
+			<convert type="ConditionalShowHide" />
+		</widget>
+	</screen>
+	<screen name="MoviePlayer" position="0,45" size="1920,200" backgroundColor="transparent" flags="wfNoBorder">
+		<panel name="PlayerPanel" />
+		<widget name="eventname" position="0,0" size="0,0" /> #To reduce debug noise.
+		<widget name="state" position="0,0" size="0,0" /> #To reduce debug noise.
+		<widget name="key_yellow" position="0,0" size="0,0" /> #To reduce debug noise.
+		<widget name="key_blue" position="0,0" size="0,0" /> #To reduce debug noise.
+		<widget name="key_green" position="0,0" size="0,0" /> #To reduce debug noise.
+	</screen>
+	<screen name="ChannelSelection" position="fill" flags="wfNoBorder">
+		<panel name="BasicTemplate" />
+		<widget name="list" position="780,119" size="1132,770" serviceItemHeight="60" serviceNumberFont="channelselectionservice;30" serviceNameFont="channelselectionservice;30" serviceInfoFont="channelselectionevent;27" progressbarHeight="10" progressBarWidth="80" progressPercentWidth="80" ProgressbarBorderWidth="1" colorEventProgressbarBorder="white" fieldMargins="13" backgroundColor="black" colorEventProgressbar="blue" foregroundColorEvent="blue" nonplayableMargins="15" foregroundColorEventSelected="yellow" foregroundColorServiceNotAvail="darkgrey" />
+		<widget source="ServiceEvent" render="Label" position="780,890" size="950,39" font="RegularSmall;33" foregroundColor="selectedFG" noWrap="1">
+			<convert type="EventName">NextName</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="1735,890" size="80,39" font="RegularSmall;31" foregroundColor="selectedFG" halign="right">
+			<convert type="EventTime">NextStartTime</convert>
+			<convert type="ClockToText" />
+		</widget>
+		<eLabel text="-" foregroundColor="selectedFG" position="1825,890" size="10,39" font="RegularSmall;33" halign="center" />
+		<widget source="ServiceEvent" render="Label" position="1835,890" size="80,39" font="RegularSmall;31" foregroundColor="selectedFG" halign="right">
+			<convert type="EventTime">NextEndTime</convert>
+			<convert type="ClockToText" />
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="780,931" size="940,39" font="RegularSmall;33" foregroundColor="selectedFG" noWrap="1">
+			<convert type="EventName">ThirdName</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="1735,931" size="80,39" font="RegularSmall;31" foregroundColor="selectedFG" halign="right">
+			<convert type="EventTime">ThirdStartTime</convert>
+			<convert type="ClockToText" />
+		</widget>
+		<eLabel text="-" foregroundColor="selectedFG" position="1825,931" size="10,39" font="RegularSmall;33" halign="center" />
+		<widget source="ServiceEvent" render="Label" position="1835,931" size="80,39" font="RegularSmall;31" foregroundColor="selectedFG" halign="right">
+			<convert type="EventTime">ThirdEndTime</convert>
+			<convert type="ClockToText" />
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="780,970" size="1132,35" font="RegularSmall;30" halign="right" foregroundColor="blue" noWrap="1">
+			<convert type="TransponderInfo" />
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="7,524" size="765,40" font="Regular;32" foregroundColor="blue" halign="center">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="7,564" size="180,35" font="Regular;31" foregroundColor="selectedFG" halign="right">
+		<convert type="EventTime">Times</convert>
+		<convert type="ClockToText" />
+		</widget>
+		<widget source="ServiceEvent" render="Progress" pixmap="window/progress.png" position="195,580" size="285,12" borderWidth="1" borderColor="selectedFG">
+			<convert type="EventTime">Progress</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="490,564" size="200,35" font="Regular;31" foregroundColor="selectedFG">
+			<convert type="EventTime">Remaining</convert>
+			<convert type="RemainingToText">InMinutes</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="7,598" size="765,408" font="Regular;34" foregroundColor="grey" halign="center" valign="center">
+			<convert type="EventName">FullDescription</convert>
+		</widget>
+	</screen>
+	<screen name="EPGSelection" position="fill" flags="wfNoBorder" title="EPG-Selection">
+		<panel name="BasicTemplate" />
+		<widget name="list" position="755,120" size="1157,840" setEventItemFont="Regular;29" itemHeight="50" setColWidths="120,220" setColGap="45" setIconDistance="20" foregroundColor="grey" zPosition="3" enableWrapAround="1" />
+		<widget source="Service" render="Label" position="755,967" size="1155,35" font="Regular;30" halign="right" foregroundColor="blue" noWrap="1">
+			<convert type="TransponderInfo" />
+		</widget>
+		<widget source="Event" render="Label" position="7,530" size="750,40" font="Regular;33" foregroundColor="yellow" halign="center">
+		<convert type="EventTime">Times</convert>
+		<convert type="ClockToText">LongFullDate,Default</convert>
+		</widget>
+		<widget source="Event" render="Label" position="5,570" size="730,440" font="Regular;33" foregroundColor="grey" halign="center" valign="center">
+			<convert type="EventName">FullDescription</convert>
+		</widget>
+		<widget name="lab1" position="0,0" size="0,0" /> #To reduce debug noise.
+		<widget name="bouquetlist" position="0,0" size="0,0" /> #To reduce debug noise.
+	</screen>
+	<screen name="EventView" position="fill" flags="wfNoBorder">
+		<panel name="BasicTemplate" />
+		<widget name="FullDescription" position="780,123" size="1132,825" font="Regular;33" halign="center" foregroundColor="grey" />
+		<widget source="session.CurrentService" render="Label" position="780,967" size="1132,35" font="Regular;30" halign="right" foregroundColor="blue" noWrap="1">
+			<convert type="TransponderInfo" />
+		</widget>
+		<widget source="Service" render="Label" position="7,530" size="715,50" font="Regular;36" foregroundColor="selectedFG" halign="center">
+			<convert type="MovieInfo">RecordServiceName</convert>
+		</widget>
+		<widget source="Service" render="Label" position="7,585" size="715,100" font="Regular;36" foregroundColor="selectedFG" halign="center">
+		<convert type="ServiceName">Name</convert>
+		</widget>
+		<widget source="Event" render="Label" position="7,690" size="715,45" font="Regular;33" foregroundColor="grey" halign="center"> 
+		<convert type="EventTime">Times</convert>
+		<convert type="ClockToText">LongFullDate,Default</convert>
+		</widget>
+		<widget name="duration" position="7,740" size="715,45" font="Regular;33" halign="center" foregroundColor="grey" />
+		<widget source="Event" render="Label" position="7,790" size="715,45" font="Regular;33" foregroundColor="blue" halign="center">
+			<convert type="EventName">Genre</convert>
+		</widget>
+		<widget source="Event" render="Label" position="7,840" size="715,45" font="Regular;33" foregroundColor="blue" halign="center">
+			<convert type="EventName">Rating</convert>
+		</widget>
+		<widget name="red" position="0,0" size="0,0" /> #To reduce debug noise.
+		<widget name="green" position="0,0" size="0,0" /> #To reduce debug noise.
+		<widget name="yellow" position="0,0" size="0,0" /> #To reduce debug noise.
+		<widget name="blue" position="0,0" size="0,0" /> #To reduce debug noise.
+		<widget name="datetime" position="0,0" size="0,0" /> #To reduce debug noise.
+		<widget name="epg_description" position="0,0" size="0,0" /> #To reduce debug noise.
+		<widget name="epg_eventname" position="0,0" size="0,0" /> #To reduce debug noise.
+		<widget name="channel" position="0,0" size="0,0" /> #To reduce debug noise.
+	</screen>
+	<screen name="Menu" position="fill" flags="wfNoBorder">
+		<panel name="BasicTemplate" />
+		<widget source="menu" render="Listbox" position="780,123" size="1102,880" foregroundColor="grey" enableWrapAround="1">
+			<convert type="TemplatedMultiContent">
+				{"template": [	MultiContentEntryText(pos = (20,3), size = (1000,50), flags = RT_HALIGN_LEFT, text = 0	) ],
+				"fonts": [gFont("Regular",37)],
+				"itemHeight": 55
+				}
+			</convert>
+		</widget>
+	</screen>
+	<screen name="Setup" position="fill" flags="wfNoBorder">
+		<panel name="BasicTemplate" />
+		<widget name="config" position="755,120" size="1155,855" font="Regular;33" itemHeight="45" foregroundColor="grey" enableWrapAround="1" />
+	</screen>
+	<screen name="ChoiceBox" position="fill" zPosition="10" flags="wfNoBorder">
+		<panel name="BasicTemplate" />
+		<widget name="list" position="755,125" size="1157,855" font="ChoiceList;31" foregroundColor="grey" enableWrapAround="1" />
+		<widget name="text" position="7,530" size="715,475" font="Regular;33" zPosition="2" foregroundColor="blue" valign="center" halign="center" />
+	</screen>
+	<screen name="NumberZapPanel" position="center,center" size="900,60">
+		<widget name="number" position="1,1" size="195,60" font="Regular;54" borderColor="black" borderWidth="3" halign="right" backgroundColor="transparent" transparent="1" foregroundColor="grey" />
+		<widget name="servicename" position="205,1" size="675,60" font="Regular;51" borderColor="black" borderWidth="3" backgroundColor="transparent" transparent="1" foregroundColor="grey" />
+		<widget name="channel" position="0,0" size="0,0" /> #To reduce debug noise.
+	</screen>
+	<screen name="NumberZap" position="center,center" size="900,60" backgroundColor="transparent" flags="wfNoBorder">
+		<panel name="NumberZapPanel" />
+	</screen>
+	<screen name="SkinSelector" position="fill" flags="wfNoBorder">
+		<panel name="BasicTemplate" />
+		<widget source="skins" render="Listbox" position="735,120" size="750,800" foregroundColor="grey" enableWrapAround="1">
+			<convert type="TemplatedMultiContent">
+		{"template": [
+				MultiContentEntryText(pos = (0,0), size = (495,50), font = 0, flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 1),
+				MultiContentEntryText(pos = (500,0), size = (240,50), font = 0, flags = RT_HALIGN_RIGHT | RT_VALIGN_CENTER, text = 2)
+			],
+		"fonts": [gFont("Regular",33)],
+		"itemHeight":50
+		}
+			</convert>
+		</widget>
+		<widget name="preview" position="1495,165" size="420,315" alphatest="blend" />
+	</screen>
+	</skin>

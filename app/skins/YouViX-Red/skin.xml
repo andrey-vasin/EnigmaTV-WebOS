@@ -1,0 +1,712 @@
+<?xml version='1.0' encoding='utf-8'?>
+<skin><output id="0">
+		<resolution xres="1920" yres="1080" bpp="32" />
+	</output>
+
+	<fonts>
+		<font name="Regular" filename="youvix-r.ttf" scale="100" />
+		<font name="youvix-b" filename="youvix-b.ttf" scale="100" />
+		<font name="youvix-r" filename="youvix-r.ttf" scale="100" />
+		<font name="youvix-l" filename="youvix-l.ttf" scale="100" />
+		<font name="Subtitlefont" filename="/usr/share/enigma2/YouViX-Common/fonts/youvix-r.ttf" scale="100" />
+		<alias name="Body" font="youvix-r" size="32" height="50" />
+		<alias name="TextNormal" font="youvix-r" size="32" height="50" />
+		<alias name="ChoiceList" font="youvix-r" size="32" height="50" />
+		<alias name="FileList" font="youvix-r" size="32" height="50" />
+		<alias name="FileListMulti" font="youvix-r" size="32" height="50" />
+		<alias name="PluginBrowser0" font="youvix-r" size="32" height="75" />
+		<alias name="PluginBrowser1" font="youvix-r" size="26" />
+		<alias name="ServiceInfo" font="youvix-r" size="32" height="50" />
+		<alias name="SelectionList" font="youvix-r" size="32" height="50" />
+		<alias name="VirtualKeyboard" font="youvix-r" size="34" height="68" />
+		<alias name="HelpMenuList" font="youvix-r" size="32" height="50" />
+		<alias name="HelpMenuListExt0" font="youvix-r" size="32" height="75" />
+		<alias name="HelpMenuListExt1" font="youvix-r" size="32" />
+	</fonts>
+
+	<colors>
+		<color name="windowbackground" value="#AD000000" />
+		<color name="background2" value="#51010101" />
+		<color name="menubackground" value="#33000000" />
+		<color name="menubackground2" value="#1A000000" />
+		<color name="transparent" value="#ffffffff" />
+		<color name="red" value="#00d7361d" />
+		<color name="green" value="#00307e13" />
+		<color name="yellow" value="#00e6e600" />
+		<color name="white" value="#00ffffff" />
+		<color name="black" value="#00000000" />
+		<color name="bluetransparent" value="#08001e4b" />
+		<color name="lightgrey" value="#00d6d5d5" />
+		<color name="grey" value="#00b3b3b3" />
+		<color name="darkgrey" value="#00676565" />
+		<color name="darkergrey" value="#00343333" />
+		<color name="lightcolour" value="#00ff1919" />
+		<color name="darkcolour" value="#00a91919" />
+		<color name="window-sel-bg" value="#00acacac" />
+	</colors>
+
+	<windowstyle type="skinned" id="0">
+		<title offset="60,10" font="youvix-r;28" />
+		<color name="Background" color="menubackground" />
+		<color name="LabelForeground" color="white" />
+		<color name="ListboxBackground" color="menubackground" />
+		<color name="ListboxForeground" color="white" />
+		<color name="ListboxSelectedBackground" color="lightcolour" />
+		<color name="ListboxSelectedForeground" color="white" />
+		<color name="ListboxMarkedBackground" color="window-sel-bg" />
+		<color name="ListboxMarkedForeground" color="white" />
+		<color name="ListboxMarkedAndSelectedBackground" color="window-sel-bg" />
+		<color name="ListboxMarkedAndSelectedForeground" color="white" />
+		<color name="WindowTitleForeground" color="white" />
+		<color name="WindowTitleBackground" color="menubackground" />
+		<borderset name="bsWindow">
+			<pixmap pos="bpTopLeft" filename="screens/b_tl.png" />
+			<pixmap pos="bpTop" filename="screens/b_t.png" />
+			<pixmap pos="bpTopRight" filename="screens/b_tr.png" />
+			<pixmap pos="bpLeft" filename="screens/b_l.png" />
+			<pixmap pos="bpRight" filename="screens/b_r.png" />
+			<pixmap pos="bpBottomLeft" filename="screens/b_bl.png" />
+			<pixmap pos="bpBottom" filename="screens/b_b.png" />
+			<pixmap pos="bpBottomRight" filename="screens/b_br.png" />
+		</borderset>
+	</windowstyle>
+
+	<screen name="ChannelSelectionBouquetName">
+		<eLabel text="&gt;" position="685,157" size="35,38" font="youvix-r;32" foregroundColor="darkcolour" backgroundColor="menubackground" halign="left" valign="center" transparent="1" zPosition="1" />
+		<widget source="Title" render="Label" position="715,159" size="740,38" font="youvix-r;32" foregroundColor="darkcolour" backgroundColor="menubackground" halign="left" valign="center" transparent="1" zPosition="1" />
+	</screen>
+	<screen name="ChannelSelectionPicon">
+		<widget source="Service" render="Picon" position="170,670" size="400,240" alphatest="blend" backgroundColor="transparent" transparent="1" zPosition="1">
+			<convert type="ServiceName">Reference</convert>
+		</widget>
+	</screen>
+	
+	
+	<screen name="InfobarClock">
+		<widget source="global.CurrentTime" render="Label" position="23,880" size="180,38" font="youvix-r;26" foregroundColor="white" backgroundColor="menubackground" transparent="1" noWrap="1" halign="right" valign="center" zPosition="1">
+			<convert type="ClockToText">Format:%a %e %b</convert>
+		</widget>
+		<ePixmap position="218,887" size="24,24" pixmap="YouViX-Common/icons/clock.png" alphatest="blend" zPosition="1" />
+		<widget source="global.CurrentTime" render="Label" position="255,880" size="80,38" font="youvix-r;26" foregroundColor="white" backgroundColor="menubackground" transparent="1" noWrap="1" halign="left" valign="center" zPosition="1">
+			<convert type="ClockToText">Format:%H:%M</convert>
+		</widget>
+	</screen>
+	<screen name="InfobarUpArrow">
+		<ePixmap position="442,880" size="50,32" pixmap="icons/arrow-up.png" alphatest="blend" zPosition="1" />
+	</screen>
+	<screen name="InfobarClients">
+		<eLabel text="Clients:" position="1730,880" size="100,38" font="youvix-r;26" foregroundColor="white" backgroundColor="menubackground" halign="right" valign="center" transparent="1" zPosition="2" />
+		<widget source="session.RecordState" render="Label" position="1840,880" size="35,38" font="youvix-r;26" foregroundColor="white" backgroundColor="menubackground" halign="left" valign="center" transparent="1" zPosition="2">
+			<convert type="ClientsStreaming">NUMBER</convert>
+		</widget>
+	</screen>
+	<screen name="InfobarLeftArrow">
+		<ePixmap position="15,950" size="32,48" pixmap="icons/arrow-left.png" alphatest="blend" zPosition="1" />
+	</screen>
+	<screen name="InfobarChannelName">
+		<widget source="session.CurrentService" render="Label" position="55,955" size="525,40" font="youvix-b;34" foregroundColor="white" backgroundColor="menubackground" transparent="1" valign="center" halign="right" noWrap="1">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+	</screen>
+	<screen name="InfobarProgramNowStartTime">
+		<widget source="session.Event_Now" render="Label" position="607,935" size="100,38" font="youvix-r;32" foregroundColor="white" backgroundColor="lightcolour" transparent="1" valign="center" halign="left" noWrap="1">
+			<convert type="EventTime">StartTime</convert>
+			<convert type="ClockToText">Format:%H:%M</convert>
+		</widget>
+	</screen>
+	<screen name="InfobarNowPlayingIcon">
+		<ePixmap position="780,937" size="30,30" pixmap="YouViX-Common/icons/nowplaying.png" alphatest="blend" zPosition="1" />
+	</screen>
+	<screen name="InfobarRecIcon">
+
+		<widget source="session.RecordState" render="Pixmap" pixmap="icons/record.png" position="740,937" size="30,30" zPosition="1" backgroundColor="lightcolour" alphatest="blend">
+			<convert type="ConditionalShowHide">Blink,1000</convert>
+		</widget>
+	</screen>
+	<screen name="InfobarProgramNowName">
+		<widget source="session.Event_Now" render="Label" position="825,932" size="650,38" font="youvix-r;34" foregroundColor="white" backgroundColor="lightcolour" transparent="1" valign="center" halign="left" noWrap="1">
+			<convert type="EventName">Name</convert>
+		</widget>
+	</screen>
+	<screen name="InfobarProgramNowRemainingTime">
+		<widget source="session.Event_Now" render="Label" position="1450,933" size="200,35" font="youvix-r;30" foregroundColor="white" backgroundColor="lightcolour" transparent="1" noWrap="1" halign="right" valign="center">
+			<convert type="EventTime">Remaining</convert>
+			<convert type="RemainingToText">InMinutes</convert>
+		</widget>
+	</screen>
+	<screen name="InfobarInfoIcon">
+		<ePixmap position="1665,933" size="35,35" pixmap="YouViX-Common/icons/info.png" alphatest="blend" zPosition="1" />
+	</screen>
+	<screen name="InfobarOnNowIcon">
+		<eLabel text="ON NOW" position="607,983" size="150,35" font="youvix-b;28" foregroundColor="white" backgroundColor="lightcolour" halign="left" valign="center" transparent="1" zPosition="1" />
+	</screen>
+	<screen name="InfobarStatusIcons">
+		<widget source="session.CurrentService" render="Pixmap" pixmap="YouViX-Common/icons/encrypted.png" position="778,982" size="35,35" zPosition="1" alphatest="blend">
+			<convert type="ServiceInfo">IsCrypted</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Pixmap" pixmap="YouViX-Common/icons/hd4k.png" position="823,962" size="111,75" zPosition="1" alphatest="blend">
+			<convert type="ServiceInfo">Is4K</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Pixmap" pixmap="YouViX-Common/icons/hd1080.png" position="823,962" size="111,75" zPosition="1" alphatest="blend">
+			<convert type="ServiceInfo">Is1080</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Pixmap" pixmap="YouViX-Common/icons/hd720.png" position="823,962" size="111,75" zPosition="1" alphatest="blend">
+			<convert type="ServiceInfo">Is720</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Pixmap" pixmap="YouViX-Common/icons/sd576.png" position="823,962" size="111,75" zPosition="1" alphatest="blend">
+			<convert type="ServiceInfo">Is576</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Pixmap" pixmap="YouViX-Common/icons/sd480.png" position="823,962" size="111,75" zPosition="1" alphatest="blend">
+			<convert type="ServiceInfo">Is480</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Pixmap" pixmap="YouViX-Common/icons/178.png" position="943,962" size="83,75" zPosition="1" alphatest="blend">
+			<convert type="ServiceInfo">IsWidescreen</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Pixmap" pixmap="YouViX-Common/icons/133.png" position="943,962" size="83,75" zPosition="1" alphatest="blend">
+			<convert type="ServiceInfo">IsNotWidescreen</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Pixmap" pixmap="YouViX-Common/icons/dolbyprologic.png" position="1039,983" size="100,35" zPosition="1" alphatest="blend">
+			<convert type="ServiceInfo">IsStereo</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Pixmap" pixmap="YouViX-Common/icons/dolbydigital.png" position="1039,983" size="139,34" zPosition="1" alphatest="blend">
+			<convert type="ServiceInfo">IsMultichannel</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		
+		<widget source="session.CurrentService" render="Pixmap" pixmap="YouViX-Common/icons/hbbtv.png" position="1540,975" size="103,40" zPosition="1" alphatest="blend">
+			<convert type="ServiceInfo">HasHBBTV</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		
+		<widget source="global.OnlineStableUpdateState" render="Pixmap" pixmap="buttons/green.png" position="1665,982" size="35,35" zPosition="1" alphatest="blend">
+			<convert type="ConditionalShowHide">Blink,1000</convert>
+		</widget>
+		<widget source="global.OnlineUnstableUpdateState" render="Pixmap" pixmap="buttons/red.png" position="1665,982" size="35,35" zPosition="1" alphatest="blend">
+			<convert type="ConditionalShowHide">Blink,1000</convert>
+		</widget>
+	</screen>
+	<screen name="InfobarPicon">
+		<widget source="session.CurrentService" render="Picon" position="1720,926" size="155,97" transparent="0" alphatest="blend" zPosition="1">
+			<convert type="ServiceName">Reference</convert>
+		</widget>
+	</screen>
+	<screen name="InfobarRightArrow">
+		<ePixmap position="1882,950" size="32,48" pixmap="icons/arrow-right.png" alphatest="blend" zPosition="1" />
+	</screen>
+	<screen name="InfobarDownArrow">
+		<ePixmap position="442,1038" size="50,32" pixmap="icons/arrow-down.png" alphatest="blend" zPosition="1" />
+	</screen>
+	<screen name="InfobarProgramNextStartTime">
+		<widget source="session.Event_Next" render="Label" position="607,1035" size="100,35" font="youvix-r;26" foregroundColor="grey" backgroundColor="menubackground" transparent="1" noWrap="1" valign="center" halign="left">
+			<convert type="EventTime">StartTime</convert>
+			<convert type="ClockToText">Format:%H:%M</convert>
+		</widget>
+	</screen>
+	<screen name="InfobarProgramNextName">
+		<widget source="session.Event_Next" render="Label" position="780,1035" size="650,35" font="youvix-r;26" foregroundColor="grey" backgroundColor="menubackground" transparent="1" noWrap="1" valign="center" halign="left">
+			<convert type="EventName">Name</convert>
+		</widget>
+	</screen>
+	<screen name="InfobarProgramNextDuration">
+		<widget source="session.Event_Next" render="Label" position="1500,1035" size="150,35" font="youvix-r;26" foregroundColor="grey" backgroundColor="menubackground" transparent="1" noWrap="1" halign="right" valign="center">
+			<convert type="EventTime">Duration</convert>
+			<convert type="ClockToText">InMinutes</convert>
+		</widget>
+	</screen>
+	<screen name="InfobarTunerStatus">
+		<widget source="session.FrontendInfo" render="Label" position="45,1035" size="300,35" font="youvix-r;26" backgroundColor="menubackground" zPosition="1" transparent="1" halign="left">
+			<convert type="FrontendInfo">USE_TUNERS_STRING</convert>
+		</widget>
+	</screen>
+	
+	 
+	<screen name="MenuPanel">
+	    <panel name="MenuClock" />
+	    <panel name="TopMenuBlock" />
+	    <panel name="LeftMenuBlock" />
+		<panel name="CenterMenuBlock" />
+		<panel name="RightMenuBlock" />
+		<panel name="BottomMenuBlock" />
+		<panel name="MenuForwardArrow" />
+		<panel name="MenuTitle" />
+		<panel name="MenuUpArrow" />
+		<panel name="MenuLeftArrow" />
+		<panel name="MenuRightArrow" />
+		<panel name="MenuDownArrow" />
+	</screen>
+	<screen name="BigMenuPanel">
+	    <panel name="MenuClock" />
+	    <panel name="TopMenuBlock" />
+	    <panel name="LeftMenuBlock" />
+		<panel name="CenterMenuBlock" />
+		<panel name="BigRightMenuBlock" />
+		<panel name="FarRightMenuBlock" />
+		<panel name="BottomMenuBlock" />
+		<panel name="MenuForwardArrow" />
+		<panel name="MenuTitle" />
+		<panel name="MenuUpArrow" />
+		<panel name="MenuLeftArrow" />
+		<panel name="FarRightMenuRightArrow" />
+		<panel name="MenuDownArrow" />
+	</screen>
+	<screen name="MenuClock">
+	    <eLabel position="1600,0" size="310,50" backgroundColor="menubackground" zPosition="-1" />
+		<widget source="global.CurrentTime" render="Label" position="1622,0" size="140,50" font="youvix-r;26" foregroundColor="white" backgroundColor="menubackground" transparent="1" noWrap="1" halign="right" valign="center" zPosition="1">
+			<convert type="ClockToText">Format:%a %e %b</convert>
+		</widget>
+		<ePixmap position="1780,12" size="24,24" pixmap="YouViX-Common/icons/clock.png" alphatest="blend" zPosition="1" />
+		<widget source="global.CurrentTime" render="Label" position="1820,0" size="100,50" font="youvix-r;26" foregroundColor="white" backgroundColor="menubackground" transparent="1" noWrap="1" halign="left" valign="center" zPosition="1">
+			<convert type="ClockToText">Format:%H:%M</convert>
+		</widget>
+	</screen>
+	<screen name="MenuMyMenuText">
+		<eLabel text="MyMenu" position="85,5" size="300,45" font="youvix-r;40" foregroundColor="white" backgroundColor="menubackground" halign="left" valign="center" transparent="1" zPosition="1" />
+	</screen>
+	<screen name="MenuMySetupText">
+		<eLabel text="MySetup" position="85,5" size="300,45" font="youvix-r;40" foregroundColor="white" backgroundColor="menubackground" halign="left" valign="center" transparent="1" zPosition="1" />
+	    <ePixmap position="250,210" size="256,256" pixmap="YouViX-Common/menuicons/setup.png" alphatest="blend" zPosition="1" />
+	</screen>
+	<screen name="MenuMyGuideText">
+		<eLabel text="MyGuide" position="85,5" size="300,45" font="youvix-r;40" foregroundColor="white" backgroundColor="menubackground" halign="left" valign="center" transparent="1" zPosition="1" />
+	</screen>
+	<screen name="MenuMySkinsText">
+		<eLabel text="MySkins" position="85,5" size="300,45" font="youvix-r;40" foregroundColor="white" backgroundColor="menubackground" halign="left" valign="center" transparent="1" zPosition="1" />
+		<ePixmap position="250,210" size="256,256" pixmap="YouViX-Common/menuicons/skins.png" alphatest="blend" zPosition="1" />
+	</screen>
+	<screen name="MenuForwardArrow">
+		<eLabel text="&gt;" position="95,53" size="35,38" font="youvix-r;32" foregroundColor="darkcolour" backgroundColor="menubackground" halign="left" valign="center" transparent="1" zPosition="1" />
+	</screen>
+	<screen name="MenuTitle">
+		<widget source="Title" render="Label" position="125,55" size="540,38" font="youvix-r;32" foregroundColor="darkcolour" backgroundColor="menubackground" halign="left" valign="center" transparent="1" zPosition="1" />
+	</screen>
+	<screen name="TopMenuBlock">
+		<eLabel position="75,0" size="600,150" backgroundColor="menubackground" zPosition="-1" />
+	</screen>
+	<screen name="LeftMenuBlock">
+		<eLabel position="0,150" size="75,780" backgroundColor="menubackground" zPosition="-1" />
+	</screen>
+	<screen name="CenterMenuBlock">
+		<eLabel position="75,150" size="600,780" backgroundColor="menubackground2" zPosition="-1" />
+	</screen>
+	<screen name="RightMenuBlock">
+		<eLabel position="675,150" size="75,780" backgroundColor="menubackground" zPosition="-1" />
+	</screen>
+	<screen name="BigRightMenuBlock">
+		<eLabel position="675,150" size="1170,780" backgroundColor="menubackground" zPosition="-1" />
+	</screen>
+	<screen name="FarRightMenuBlock">
+		<eLabel position="1845,150" size="75,780" backgroundColor="menubackground2" zPosition="-1" />
+	</screen>
+	<screen name="FarRightMenuRightArrow">
+		<ePixmap position="1855,500" size="32,48" pixmap="icons/arrow-right.png" alphatest="blend" zPosition="1" />
+	</screen>
+	<screen name="BottomMenuBlock">
+		<eLabel position="75,930" size="600,150" backgroundColor="menubackground" zPosition="-1" />
+	</screen>
+	<screen name="MenuUpArrow">
+		<ePixmap position="345,110" size="50,32" pixmap="icons/arrow-up.png" alphatest="blend" zPosition="1" />
+	</screen>
+	<screen name="MenuLeftArrow">
+		<ePixmap position="35,500" size="32,48" pixmap="icons/arrow-left.png" alphatest="blend" zPosition="1" />
+	</screen>
+	<screen name="MenuRightArrow">
+		<ePixmap position="685,500" size="32,48" pixmap="icons/arrow-right.png" alphatest="blend" zPosition="1" />
+	</screen>
+	<screen name="MenuDownArrow">
+		<ePixmap position="345,936" size="50,32" pixmap="icons/arrow-down.png" alphatest="blend" zPosition="1" />
+	</screen>
+
+	
+	<screen name="MenuConfigWidget">
+		<widget name="config" position="680,165" size="1160,750" font="youvix-r;28" itemHeight="50" selectionPixmap="selectionbars/SelectionBar_H50x1160.png" foregroundColor="white" backgroundColor="menubackground" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1" />
+	</screen>
+	<screen name="MenuDescriptionWidget">
+		<widget name="description" position="80,765" size="590,150" font="youvix-r;22" foregroundColor="white" backgroundColor="menubackground2" transparent="1" halign="center" valign="center" zPosition="1" />
+	</screen>
+	<screen name="MenuIntroductionWidget">
+		<widget source="introduction" render="Label" position="80,765" size="590,150" font="youvix-r;22" foregroundColor="white" backgroundColor="menubackground2" transparent="1" halign="center" valign="center" zPosition="1" />
+	</screen>
+	<screen name="MenuFootnoteWidget">
+		<widget name="footnote" position="425,934" size="240,50" font="youvix-r;20" foregroundColor="white" backgroundColor="menubackground2" transparent="1" halign="right" valign="center" zPosition="1" />
+	</screen>
+	<screen name="MenuHelpwindowWidget">
+		<widget name="HelpWindow" pixmap="buttons/vkey_icon.png" position="170,450" size="1,1" backgroundColor="menubackground2" transparent="1" alphatest="blend" zPosition="1" />
+	</screen>
+	<screen name="MenuMenuButton">
+		
+		<eLabel text="MENU" position="1848,160" size="68,38" font="youvix-r;22" foregroundColor="white" backgroundColor="darkcolour" halign="center" valign="center" transparent="0" zPosition="1" />
+	</screen>
+	<screen name="MenuInfoButton">
+		
+		<eLabel text="INFO" position="1848,200" size="68,38" font="youvix-r;22" foregroundColor="white" backgroundColor="darkcolour" halign="center" valign="center" transparent="0" zPosition="1" />
+	</screen>
+	<screen name="MenuTextButtonVkey">
+		
+		<widget source="VKeyIcon" render="FixedLabel" text="TEXT" position="1848,240" size="68,38" font="youvix-r;22" foregroundColor="white" backgroundColor="darkcolour" halign="center" valign="center" transparent="0" zPosition="1">
+			<convert type="ConditionalShowHide" />
+		</widget>
+	</screen>
+	<screen name="ColorButtons">
+		
+		<ePixmap objectTypes="key_red,Label,Button" pixmap="buttons/red.png" position="80,986" size="35,35" alphatest="blend" transparent="1" />
+		<widget objectTypes="key_red,StaticText" source="key_red" render="Pixmap" pixmap="buttons/red.png" position="80,986" size="35,35" alphatest="blend" transparent="1">
+			<convert type="ConditionalShowHide" />
+		</widget>
+
+		
+		<ePixmap objectTypes="key_green,Label,Button" pixmap="buttons/green.png" position="80,1031" size="35,35" alphatest="blend" transparent="1" />
+		<widget objectTypes="key_green,StaticText" source="key_green" render="Pixmap" pixmap="buttons/green.png" position="80,1031" size="35,35" alphatest="blend" transparent="1">
+			<convert type="ConditionalShowHide" />
+		</widget>
+
+		
+		<ePixmap objectTypes="key_yellow,Label,Button" pixmap="buttons/yellow.png" position="635,986" size="35,35" alphatest="blend" transparent="1" />	
+		<widget objectTypes="key_yellow,StaticText" source="key_yellow" render="Pixmap" pixmap="buttons/yellow.png" position="635,986" size="35,35" alphatest="blend" transparent="1">	
+	    	<convert type="ConditionalShowHide" />
+		</widget>
+
+		
+		<ePixmap objectTypes="key_blue,Label,Button" pixmap="buttons/blue.png" position="635,1031" size="35,35" alphatest="blend" transparent="1" />
+		<widget objectTypes="key_blue,StaticText" source="key_blue" render="Pixmap" pixmap="buttons/blue.png" position="635,1031" size="35,35" alphatest="blend" transparent="1">
+	    	<convert type="ConditionalShowHide" />
+		</widget>
+	</screen>
+	<screen name="ColorButtonTexts">
+		
+		<widget objectTypes="key_red,Label,Button" name="key_red" position="120,987" size="268,35" font="youvix-r;24" foregroundColor="white" backgroundColor="menubackground" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1" />
+		<widget objectTypes="key_red,StaticText" source="key_red" render="Label" position="120,987" size="268,35" font="youvix-r;24" foregroundColor="white" backgroundColor="menubackground" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1" />
+
+		
+		<widget objectTypes="key_green,Label,Button" name="key_green" position="120,1033" size="268,35" font="youvix-r;24" foregroundColor="white" backgroundColor="menubackground" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1" />
+		<widget objectTypes="key_green,StaticText" source="key_green" render="Label" position="120,1033" size="268,35" font="youvix-r;24" foregroundColor="white" backgroundColor="menubackground" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1" />
+	
+		
+		<widget objectTypes="key_yellow,Label,Button" name="key_yellow" position="363,987" size="268,35" font="youvix-r;24" foregroundColor="white" backgroundColor="menubackground" transparent="1" halign="right" valign="center" noWrap="1" zPosition="1" />
+	    <widget objectTypes="key_yellow,StaticText" source="key_yellow" render="Label" position="363,987" size="268,35" font="youvix-r;24" foregroundColor="white" backgroundColor="menubackground" transparent="1" halign="right" valign="center" noWrap="1" zPosition="1" />
+	
+		
+		<widget objectTypes="key_blue,Label,Button" name="key_blue" position="363,1031" size="268,35" font="youvix-r;24" foregroundColor="white" backgroundColor="menubackground" transparent="1" halign="right" valign="center" noWrap="1" zPosition="1" />
+	    <widget objectTypes="key_blue,StaticText" source="key_blue" render="Label" position="363,1031" size="268,35" font="youvix-r;24" foregroundColor="white" backgroundColor="menubackground" transparent="1" halign="right" valign="center" noWrap="1" zPosition="1" />
+	</screen>
+	<screen name="MenuButtonBar">
+		<panel name="ColorButtons" />
+		<panel name="ColorButtonTexts" />
+	</screen>
+	
+	
+	<screen name="Menu" position="fill" flags="wfNoBorder" backgroundColor="transparent">
+		<panel name="MenuPanel" />
+		<panel name="MenuMyMenuText" />
+		<widget source="menu" render="Listbox" position="80,165" size="590,750" backgroundPixmap="selectionbars/MenuSelectionBarBackground_H50x700.png" selectionPixmap="selectionbars/MenuSelectionBar_H50x590.png" foregroundColor="white" backgroundColor="menubackground2" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1">
+			<convert type="TemplatedMultiContent">
+				{"template": [ MultiContentEntryText(pos = (70,0), size = (465,50), flags = RT_HALIGN_CENTER|RT_VALIGN_CENTER, text = 0 ) ],
+				"fonts": [gFont("youvix-r",32)],
+				"itemHeight":50
+				}
+			</convert>
+		</widget>
+	</screen>
+
+	<screen name="Setup" position="fill" flags="wfNoBorder" backgroundColor="transparent">
+		<panel name="TopMenuBlock" />
+		<panel name="LeftMenuBlock" />
+		<panel name="CenterMenuBlock" />
+		<panel name="BigRightMenuBlock" />
+		<panel name="FarRightMenuBlock" />
+		<panel name="FarRightMenuRightArrow" />
+		<panel name="BottomMenuBlock" />
+		<panel name="MenuMySetupText" />
+		<panel name="MenuForwardArrow" />
+		<panel name="MenuTitle" />
+		<panel name="MenuUpArrow" />
+		<panel name="MenuLeftArrow" />
+		<panel name="MenuConfigWidget" />
+		<panel name="MenuDescriptionWidget" />
+		<panel name="MenuFootnoteWidget" />
+		<panel name="MenuDownArrow" />
+		<panel name="MenuTextButtonVkey" />
+		<panel name="MenuButtonBar" />
+		<panel name="MenuHelpwindowWidget" />
+	</screen>
+
+	
+	<screen name="InfoBar" flags="wfNoBorder" position="fill" title="InfoBar" backgroundColor="transparent">
+		<ePixmap pixmap="infobar/infobar.png" position="0,870" size="1920,215" zPosition="-1" />
+		<panel name="InfobarClock" />
+		<panel name="InfobarUpArrow" />
+		<panel name="InfobarClients" />
+		<panel name="InfobarLeftArrow" />
+		<panel name="InfobarChannelName" />
+		<panel name="InfobarProgramNowStartTime" />
+		<panel name="InfobarProgramNowName" />
+		<panel name="InfobarProgramNowRemainingTime" />
+		<panel name="InfobarNowPlayingIcon" />
+		<panel name="InfobarRecIcon" />
+		<panel name="InfobarInfoIcon" />
+		<panel name="InfobarOnNowIcon" />
+		<panel name="InfobarStatusIcons" />
+		<panel name="InfobarPicon" />
+		<panel name="InfobarRightArrow" />
+		<panel name="InfobarDownArrow" />
+		<panel name="InfobarProgramNextStartTime" />
+		<panel name="InfobarProgramNextName" />
+		<panel name="InfobarProgramNextDuration" /> 
+		<panel name="InfobarTunerStatus" />
+	</screen>
+	<screen name="SecondInfoBar" flags="wfNoBorder" position="fill" backgroundColor="transparent">
+		<ePixmap pixmap="YouViX-Common/infobar/2ndinfobar1.png" position="0,545" size="1920,330" zPosition="-1" />
+		<widget source="session.Event_Now" render="Label" position="40,550" size="670,40" font="youvix-b;34" foregroundColor="lightcolour" backgroundColor="background2" transparent="1" halign="center" valign="center" zPosition="1">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<ePixmap position="75,600" size="600,10" pixmap="selectionbars/activitysliderbackground.png" alphatest="blend" zPosition="1" />
+		<widget source="session.Event_Now" render="Progress" position="75,600" size="600,10" pixmap="selectionbars/activityslider.png" backgroundColor="background2" transparent="1" alphatest="blend" zPosition="2">
+			<convert type="EventTime">Progress</convert>
+		</widget>
+		<widget source="session.Event_Now" render="Label" position="40,620" size="670,180" font="youvix-r;26" foregroundColor="white" backgroundColor="background2" transparent="1" halign="center" valign="top" zPosition="1">
+			<convert type="EventName">FullDescription</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="40,805" size="670,60" font="youvix-r;24" foregroundColor="grey" backgroundColor="background2" halign="center" valign="center" transparent="1" zPosition="1">
+			<convert type="PliExtraInfo">TransponderInfo2line</convert>
+		</widget>
+		<widget source="session.Event_Next" render="Label" position="760,550" size="670,40" font="youvix-b;34" foregroundColor="lightcolour" backgroundColor="background2" transparent="1" halign="center" valign="center" zPosition="1">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<widget source="session.Event_Next" render="Label" position="760,590" size="670,153" font="youvix-r;26" foregroundColor="white" backgroundColor="background2" transparent="1" halign="center" valign="top" zPosition="1">
+			<convert type="EventName">FullDescription</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="760,755" size="670,60" font="youvix-r;24" foregroundColor="grey" backgroundColor="background2" halign="center" valign="center" transparent="1" noWrap="1" zPosition="1">
+			<convert type="CryptoInfo">VerboseInfo</convert>
+		</widget>
+		<ePixmap pixmap="buttons/red.png" position="750,830" size="35,35" alphatest="blend" transparent="1" />
+		<widget name="key_red" position="790,830" size="268,35" font="youvix-r;24" foregroundColor="white" backgroundColor="menubackground" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1" />
+		<ePixmap pixmap="buttons/green.png" position="910,830" size="35,35" alphatest="blend" transparent="1" />
+		<widget name="key_green" position="950,830" size="268,35" font="youvix-r;24" foregroundColor="white" backgroundColor="menubackground" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1" />
+		<ePixmap pixmap="buttons/yellow.png" position="1100,830" size="35,35" alphatest="blend" transparent="1" />
+		<widget name="key_yellow" position="1140,830" size="268,35" font="youvix-r;24" foregroundColor="white" backgroundColor="menubackground" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1" />
+		<ePixmap pixmap="buttons/blue.png" position="1260,830" size="35,35" alphatest="blend" transparent="1" />
+		<widget name="key_blue" position="1300,830" size="268,35" font="youvix-r;24" foregroundColor="white" backgroundColor="menubackground" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1" />
+		<widget source="session.CurrentService" render="Label" position="1500,550" size="400,35" font="youvix-r;26" foregroundColor="white" backgroundColor="background2" halign="center" valign="center" transparent="1" zPosition="1">
+			<convert type="PliExtraInfo">CryptoSpecial</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Picon" position="1500,585" size="400,240" transparent="0" alphatest="blend" zPosition="2">
+			<convert type="ServiceName">Reference</convert>
+		</widget>
+		<eLabel text="SNR:" position="1520,832" size="65,30" font="youvix-r;26" foregroundColor="white" backgroundColor="background2" transparent="1" halign="left" valign="center" noWrap="1" />
+		<widget source="session.FrontendStatus" render="Label" position="1590,832" size="100,30" font="youvix-r;26" foregroundColor="white" backgroundColor="background2" halign="left" valign="center" transparent="1" noWrap="1">
+			<convert type="FrontendInfo">SNR</convert>
+		</widget>
+		<eLabel text="AGC:" position="1750,832" size="70,30" font="youvix-r;26" foregroundColor="white" backgroundColor="background2" transparent="1" halign="left" valign="center" noWrap="1" />
+		<widget source="session.FrontendStatus" render="Label" position="1815,832" size="100,30" font="youvix-r;26" foregroundColor="white" backgroundColor="background2" halign="left" valign="center" transparent="1" noWrap="1">
+			<convert type="FrontendInfo">AGC</convert>
+		</widget>
+		<ePixmap pixmap="infobar/infobar.png" position="0,870" size="1920,215" zPosition="-1" />
+		<panel name="InfobarClock" />
+		<panel name="InfobarUpArrow" />
+		<widget source="session.CurrentService" render="Label" position="1370,880" size="160,38" font="youvix-r;26" foregroundColor="green" backgroundColor="menubackground" halign="right" valign="center" transparent="1" noWrap="1" zPosition="2">
+			<convert type="VNetSpeedInfo">RC</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="1545,880" size="160,38" font="youvix-r;26" foregroundColor="red" backgroundColor="menubackground" halign="right" valign="center" transparent="1" noWrap="1" zPosition="2">
+			<convert type="VNetSpeedInfo">TM</convert>
+		</widget>
+		<panel name="InfobarClients" />
+		<panel name="InfobarLeftArrow" />
+		<panel name="InfobarChannelName" />
+		<panel name="InfobarProgramNowStartTime" />
+		<panel name="InfobarProgramNowName" />
+		<panel name="InfobarProgramNowRemainingTime" />
+		<panel name="InfobarNowPlayingIcon" />
+		<panel name="InfobarRecIcon" />
+		<panel name="InfobarInfoIcon" />
+		<panel name="InfobarOnNowIcon" />
+		<panel name="InfobarStatusIcons" />
+		<widget source="session.CurrentService" render="Label" position="1720,940" size="155,35" font="youvix-r;28" foregroundColor="white" backgroundColor="background2" halign="center" valign="center" transparent="1" zPosition="1">
+			<convert type="PliExtraInfo">VideoCodec</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="1720,975" size="155,35" font="youvix-r;28" foregroundColor="white" backgroundColor="background2" halign="center" valign="center" transparent="1">
+			<convert type="PliExtraInfo">OrbitalPositionOrTunerSystem</convert>
+		</widget>
+		<panel name="InfobarRightArrow" />
+		<panel name="InfobarDownArrow" />
+		<panel name="InfobarProgramNextStartTime" />
+		<panel name="InfobarProgramNextName" />
+		<panel name="InfobarProgramNextDuration" /> 
+		<panel name="InfobarTunerStatus" /> 
+	</screen>
+	<screen name="EPGSelection" flags="wfNoBorder" position="fill" backgroundColor="transparent">
+		<panel name="MenuClock" />
+		<panel name="TopMenuBlock" />
+		<panel name="LeftMenuBlock" />
+		<panel name="CenterMenuBlock" />
+		<panel name="BigRightMenuBlock" />
+		<panel name="FarRightMenuBlock" />
+		<panel name="BottomMenuBlock" />
+		<panel name="MenuUpArrow" />
+		<panel name="MenuLeftArrow" />
+		<panel name="FarRightMenuRightArrow" />
+		<panel name="MenuDownArrow" />
+		<panel name="MenuMyGuideText" />
+		<panel name="ChannelSelectionPicon" />
+		<panel name="ChannelSelectionBouquetName" />
+		<widget name="list" position="680,210" size="1160,665" EventFontSingle="youvix-r;32" itemHeight="50" selectionPixmap="selectionbars/SelectionBar_H80x1160.png" transparent="1" zPosition="1" scrollbarMode="showOnDemand" />
+		<widget source="Event" render="RunningText" position="80,205" size="590,200" font="youvix-r;26" options="movetype=running,startpoint=0,direction=top,steptime=140,repeat=3,always=0,oneshot=1,startdelay=10000,wrap" foregroundColor="white" backgroundColor="menubackground2" transparent="1" halign="center" valign="top" zPosition="1">
+			<convert type="EventName">FullDescription</convert>
+		</widget>
+		<widget source="Service" render="Label" position="680,890" size="1160,35" font="youvix-r;28" foregroundColor="white" backgroundColor="menubackground" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1">
+			<convert type="TransponderInfo" />
+		</widget>
+		<panel name="MenuMenuButton" />
+		<panel name="MenuInfoButton" />
+		<panel name="MenuButtonBar" />
+	</screen>
+	<screen name="ChannelSelection" position="fill" backgroundColor="transparent" flags="wfNoBorder">
+		<panel name="MenuClock" />
+		<panel name="TopMenuBlock" />
+		<panel name="LeftMenuBlock" />
+		<panel name="CenterMenuBlock" />
+		<panel name="BigRightMenuBlock" />
+		<panel name="FarRightMenuBlock" />
+		<panel name="BottomMenuBlock" />
+		<panel name="MenuUpArrow" />
+		<panel name="MenuLeftArrow" />
+		<panel name="FarRightMenuRightArrow" />
+		<panel name="MenuDownArrow" />
+		<panel name="MenuMyGuideText" />
+		<widget source="ServiceEvent" render="Label" position="80,165" size="590,35" font="youvix-r;28" foregroundColor="lightcolour" backgroundColor="menubackground2" noWrap="1" transparent="1" halign="center" valign="center" zPosition="1">
+			<convert type="EventName">NowName</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="270,205" size="90,35" font="youvix-r;28" foregroundColor="lightcolour" backgroundColor="menubackground2" transparent="1" halign="right" valign="center" noWrap="1" zPosition="1">
+			<convert type="EventTime">StartTime</convert>
+			<convert type="ClockToText">
+			</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="370,205" size="90,35" font="youvix-r;28" foregroundColor="lightcolour" backgroundColor="menubackground2" transparent="1" noWrap="1" halign="left" valign="center" zPosition="1">
+			<convert type="EventTime">EndTime</convert>
+			<convert type="ClockToText">Format:- %H:%M</convert>
+		</widget>
+		<widget source="ServiceEvent" render="RunningText" position="80,245" size="590,150" font="youvix-r;26" options="movetype=running,startpoint=0,direction=top,steptime=140,repeat=3,always=0,oneshot=1,startdelay=10000,wrap" foregroundColor="white" backgroundColor="menubackground2" transparent="1" halign="center" valign="top" zPosition="1">
+			<convert type="EventName">FullDescription</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="80,418" size="590,35" font="youvix-r;28" foregroundColor="lightcolour" backgroundColor="menubackground2" noWrap="1" transparent="1" halign="center" valign="center" zPosition="1">
+			<convert type="EventName">NextName</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="270,458" size="90,38" font="youvix-r;28" foregroundColor="lightcolour" backgroundColor="menubackground2" transparent="1" halign="right" valign="center" noWrap="1" zPosition="1">
+			<convert type="EventTime">NextStartTime</convert>
+			<convert type="ClockToText" />
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="370,458" size="90,38" font="youvix-r;28" foregroundColor="lightcolour" backgroundColor="menubackground2" transparent="1" noWrap="1" halign="left" valign="center" zPosition="1">
+			<convert type="EventTime">NextEndTime</convert>
+			<convert type="ClockToText">Format:- %H:%M</convert>
+		</widget>
+		<widget source="ServiceEvent" render="RunningText" position="80,498" size="590,150" font="youvix-r;26" options="movetype=running,startpoint=0,direction=top,steptime=140,repeat=3,always=0,oneshot=1,startdelay=10000,wrap" foregroundColor="white" backgroundColor="menubackground2" transparent="1" halign="center" valign="top" zPosition="1">
+			<convert type="EventName">NextDescription</convert>
+		</widget>
+		
+		<panel name="ChannelSelectionPicon" />
+		<panel name="ChannelSelectionBouquetName" />
+		<widget name="list" position="680,210" size="1160,680" selectionPixmap="selectionbars/SelectionBar_H80x1160.png" backgroundColor="menubackground" foregroundColorEvent="lightcolour" foregroundColorEventSelected="white" foregroundColorServiceNotAvail="darkgrey" foregroundColorMarked="white" foregroundColorMarkedSelected="red" backgroundColorMarked="lightcolour" backgroundColorMarkedSelected="lightcolour" serviceItemHeight="50" serviceNumberFont="youvix-r;28" serviceNameFont="youvix-r;28" serviceInfoFont="youvix-r;26" progressBarWidth="72" fieldMargins="13" transparent="1" zPosition="1" scrollbarMode="showOnDemand" />
+		<widget source="ServiceEvent" render="Label" position="680,890" size="1160,35" font="youvix-r;28" foregroundColor="white" backgroundColor="menubackground" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1">
+			<convert type="TransponderInfo" />
+		</widget>
+		<panel name="MenuMenuButton" />
+		<panel name="MenuInfoButton" />
+		<panel name="MenuButtonBar" />
+	</screen>
+	<screen name="ChoiceBox" position="fill" flags="wfNoBorder" backgroundColor="transparent" zPosition="5">
+		<panel name="BigMenuPanel" />
+		<panel name="MenuMySetupText" />
+		<widget name="list" position="680,165" size="1160,750" selectionPixmap="selectionbars/SelectionBar_H50x1160.png" foregroundColor="white" backgroundColor="menubackground" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1" />
+		<widget name="text" position="80,765" size="590,150" font="youvix-r;22" foregroundColor="white" backgroundColor="menubackground2" transparent="1" halign="center" valign="center" zPosition="1" />
+	</screen>
+
+	
+	<screen name="EventView" position="fill" flags="wfNoBorder" backgroundColor="transparent" zPosition="1">
+		<panel name="EventViewSimple" />
+		<panel name="MenuButtonBar" />
+	</screen>
+	<screen name="EventViewSimple" position="fill" flags="wfNoBorder" backgroundColor="transparent" zPosition="1">
+		<panel name="MenuClock" />
+	    <panel name="TopMenuBlock" />
+	    <panel name="LeftMenuBlock" />
+		<panel name="CenterMenuBlock" />
+		<panel name="BigRightMenuBlock" />
+		<panel name="FarRightMenuBlock" />
+		<panel name="BottomMenuBlock" />
+		<panel name="MenuUpArrow" />
+		<panel name="MenuLeftArrow" />
+		<panel name="FarRightMenuRightArrow" />
+		<panel name="MenuDownArrow" />
+		<panel name="MenuMyGuideText" />
+		<widget source="Title" render="Label" position="80,165" size="590,38" font="youvix-r;32" foregroundColor="lightcolour" backgroundColor="menubackground2" transparent="1" halign="center" valign="center" zPosition="1" />
+		<widget name="datetime" position="80,205" size="590,38" font="youvix-r;28" foregroundColor="lightcolour" backgroundColor="menubackground2" transparent="1" noWrap="1" halign="center" valign="center" zPosition="1" />
+		<widget name="duration" position="80,245" size="590,38" font="youvix-r;28" foregroundColor="lightcolour" backgroundColor="menubackground2" transparent="1" noWrap="1" halign="center" valign="center" zPosition="1" />
+		<widget name="FullDescription" position="680,165" size="1160,750" font="youvix-r;28" foregroundColor="white" backgroundColor="menubackground" halign="center" valign="top" transparent="1" zPosition="1" />
+		<panel name="ChannelSelectionPicon" />
+	</screen>
+	<screen name="MoviePlayer" flags="wfNoBorder" position="fill" title="InfoBar" backgroundColor="transparent">
+		<ePixmap position="center,905" size="1517,156" pixmap="YouViX-Common/infobar/moviebar.png" zPosition="-1" />
+		<ePixmap position="275,915" size="35,35" pixmap="YouViX-Common/icons/info.png" alphatest="blend" zPosition="1" />
+		<widget source="session.CurrentService" render="Label" position="325,915" size="650,38" font="youvix-r;26" foregroundColor="white" backgroundColor="background2" transparent="1" valign="center" halign="left" noWrap="1" zPosition="1">
+			<convert type="ServiceName">Name :</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="1372,920" size="150,38" font="youvix-r;26" foregroundColor="white" backgroundColor="background2" transparent="1" noWrap="1" halign="right" valign="center" zPosition="1">
+			<convert type="ClockToText">Format:%a %e %h</convert>
+		</widget>
+		<ePixmap position="1538,926" size="24,24" pixmap="YouViX-Common/icons/clock.png" alphatest="blend" zPosition="1" />
+		<widget source="global.CurrentTime" render="Label" position="1575,920" size="100,38" font="youvix-r;26" foregroundColor="white" backgroundColor="background2" transparent="1" noWrap="1" halign="left" valign="center" zPosition="1">
+			<convert type="ClockToText">Format:%H:%M</convert>
+		</widget>
+		
+		<ePixmap position="center,992" size="1367,15" pixmap="infobar/movieprogressbar_background.png" alphatest="blend" />
+		<widget source="session.CurrentService" render="PositionGauge" position="276,987" size="1367,20" zPosition="2" pointer="infobar/movieprogressbar.png:1367,0" transparent="1">
+			<convert type="ServicePosition">Gauge</convert>
+		</widget>
+		<widget name="statusicon" position="276,1019" size="25,25" pixmaps="YouViX-Common/pvr/play.png,YouViX-Common/pvr/pause.png,YouViX-Common/pvr/stop.png,YouViX-Common/pvr/forward.png,YouViX-Common/pvr/backward.png,YouViX-Common/pvr/slow.png,YouViX-Common/pvr/blank.png" zPosition="1" alphatest="blend" />
+		<widget name="speed" position="310,1019" size="100,38" font="youvix-r;22" foregroundColor="white" backgroundColor="background2" transparent="1" halign="left" zPosition="4" />
+		<widget source="session.CurrentService" render="Label" position="1362,1010" size="130,38" font="youvix-r;26" foregroundColor="white" backgroundColor="background2" transparent="1" halign="right" valign="center">
+			<convert type="ServicePosition">Position</convert>
+		</widget>
+		<eLabel text="/" font="youvix-r;26" position="1502,1014" size="25,38" foregroundColor="lightcolour" backgroundColor="background2" halign="left" transparent="1" zPosition="1" />
+		<widget source="session.CurrentService" render="Label" position="1520,1010" size="130,38" font="youvix-r;26" foregroundColor="lightcolour" backgroundColor="background2" transparent="1" halign="left" valign="center">
+			<convert type="ServicePosition">Length</convert>
+		</widget>
+	</screen>
+
+	
+	<screen name="NumberZap" position="center,center" size="244,328" backgroundColor="transparent" flags="wfNoBorder">
+	    <ePixmap pixmap="YouViX-Common/screens/zapbox.png" position="0,0" size="244,328" alphatest="blend" zPosition="-1" />
+		<widget name="number" position="center,70" size="244,100" font="youvix-r;90" foregroundColor="white" backgroundColor="background2" borderColor="menubackground" valign="center" halign="center" transparent="1" borderWidth="2" />
+		<widget name="servicename" position="center,275" size="244,45" font="youvix-r;22" foregroundColor="white" backgroundColor="background2" borderColor="menubackground" valign="center" halign="center" transparent="1" borderWidth="2" />
+	</screen>
+
+	
+	<screen name="SkinSelector" position="fill" flags="wfNoBorder" backgroundColor="transparent">
+		<panel name="BigMenuPanel" />
+		<panel name="MenuMySkinsText" />
+		<panel name="MenuIntroductionWidget" />
+		<panel name="MenuDescriptionWidget" />
+		<widget name="preview" position="1070,180" size="420,315" alphatest="blend" zPosition="1" />
+		<widget source="skins" render="Listbox" position="900,510" size="750,400" font="youvix-r;28" selectionPixmap="selectionbars/SelectionBar_H50x750.png" scrollbarMode="showOnDemand" foregroundColor="white" backgroundColor="menubackground" transparent="1" enableWrapAround="1">
+			<convert type="TemplatedMultiContent">
+		{"template": [
+				MultiContentEntryText(pos = (0,0), size = (495,50), font = 0, flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 1),
+				MultiContentEntryText(pos = (500,0), size = (240,50), font = 0, flags = RT_HALIGN_RIGHT | RT_VALIGN_CENTER, text = 2)
+			],
+		"fonts": [gFont("Regular",33)],
+		"itemHeight":50
+		}
+			</convert>
+		</widget>
+		<panel name="MenuButtonBar" />
+	</screen>
+
+	
+	</skin>

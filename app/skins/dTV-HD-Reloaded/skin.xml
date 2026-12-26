@@ -1,0 +1,420 @@
+<?xml version='1.0' encoding='utf-8'?>
+<skin><output id="0">
+		<resolution xres="1920" yres="1080" bpp="32" />
+	</output>
+	<colors>
+		<color name="white" value="#ffffff" />
+		<color name="grey" value="#999999" />
+		<color name="darkgrey" value="#666666" />
+		<color name="black" value="#000000" />
+		<color name="dark" value="#294a6b" />
+		<color name="red" value="#ff2525" />
+		<color name="green" value="#389416" />
+		<color name="yellow" value="#baa329" />
+		<color name="blue" value="#6565ff" />
+		<color name="transparent" value="#ffffffff" />
+		<color name="transparent2" value="#ff000000" />
+		<color name="transpBlack" value="#30000000" />
+		<color name="background" value="#25000000" />
+		<color name="foreground" value="#dddddd" />
+		<color name="rssviewtop" value="#005050" />
+		<color name="transpWhite" value="#77ffffff" />
+		<color name="rds_text_bg" value="#003258" />
+		<color name="rssviewtop" value="#38465b" />
+		<color name="transpyellow" value="#33bab329" />
+		<color name="crypt_back" value="#999999" />
+		<color name="crypt_emm" value="#c59233" />
+		<color name="crypt_ecm" value="#389416" />
+		<color name="listbox" value="#0f56a4" />
+	</colors>
+	<fonts>
+		<font filename="LiberationSans-Regular.ttf" name="LCD" scale="100" />
+		<font filename="nmsbd.ttf" name="Regular" scale="100" />
+		<font filename="LiberationSans-Regular.ttf" name="Replacement" scale="100" replacement="1" />
+		<font filename="LiberationSans-Regular.ttf" name="Console" scale="100" />
+	</fonts>
+	<windowstyle type="skinned" id="0">
+		<title offset="38,16" font="Regular;36" />
+		<color name="Background" color="#000000" />
+		<color name="LabelForeground" color="#ffffff" />
+		<color name="ListboxBackground" color="#000000" />
+		<color name="ListboxForeground" color="#ffffff" />
+		<color name="ListboxSelectedBackground" color="#1357a3" />
+		<color name="ListboxSelectedForeground" color="#ffffff" />
+		<color name="ListboxMarkedBackground" color="#3658a4" />
+		<color name="ListboxMarkedForeground" color="#ff0000" />
+		<color name="ListboxMarkedAndSelectedBackground" color="#3658a4" />
+		<color name="ListboxMarkedAndSelectedForeground" color="#800000" />
+		<color name="WindowTitleForeground" color="#ffffff" />
+		<color name="WindowTitleBackground" color="#000000" />
+		<borderset name="bsWindow">
+			<pixmap pos="bpTopLeft" filename="dTV-HD-Reloaded/bs_tl.png" />
+			<pixmap pos="bpTop" filename="dTV-HD-Reloaded/bs_t.png" />
+			<pixmap pos="bpTopRight" filename="dTV-HD-Reloaded/bs_tr.png" />
+			<pixmap pos="bpLeft" filename="dTV-HD-Reloaded/bs_l.png" />
+			<pixmap pos="bpRight" filename="dTV-HD-Reloaded/bs_r.png" />
+			<pixmap pos="bpBottomLeft" filename="dTV-HD-Reloaded/bs_bl.png" />
+			<pixmap pos="bpBottom" filename="dTV-HD-Reloaded/bs_b.png" />
+			<pixmap pos="bpBottomRight" filename="dTV-HD-Reloaded/bs_br.png" />
+		</borderset>
+	</windowstyle>
+	<screen name="InfoBar" position="104,789" size="1713,237" title="InfoBar" backgroundColor="transparent2" flags="wfNoBorder">
+		<ePixmap pixmap="dTV-HD-Reloaded/infobar.png" position="2,2" size="1710,234" zPosition="-5" alphatest="blend" />
+		<widget source="session.CurrentService" render="Label" position="30,9" size="900,42" font="Regular;36" backgroundColor="black" transparent="1">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="33,52" size="255,33" font="Regular;27" backgroundColor="black" foregroundColor="grey" transparent="1">
+			<convert type="ServiceName">Provider</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="1518,10" size="120,38" font="Regular;36" valign="top" halign="right" backgroundColor="#333333" transparent="1">
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="1641,14" size="45,45" font="Regular;27" valign="top" halign="left" backgroundColor="#333333" transparent="1">
+			<convert type="ClockToText">Format::%S</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="1520,52" size="165,30" font="Regular;27" halign="right" backgroundColor="black" foregroundColor="grey" transparent="1">
+			<convert type="ClockToText">Format:%d.%m.%Y</convert>
+		</widget>
+
+		<widget source="session.RecordState" render="Pixmap" pixmap="dTV-HD-Reloaded/ico_rec_on.png" position="1050,18" size="57,57" zPosition="2" alphatest="blend">
+			<convert type="ConditionalShowHide">Blink</convert>
+		</widget>
+		<ePixmap pixmap="dTV-HD-Reloaded/ico_dolby_off.png" position="1125,16" size="86,30" zPosition="1" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="dTV-HD-Reloaded/ico_dolby_on.png" position="1125,16" size="86,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">IsMultichannel</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<ePixmap pixmap="dTV-HD-Reloaded/ico_format_off.png" position="1240,15" size="54,30" zPosition="1" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="dTV-HD-Reloaded/ico_format_on.png" position="1240,15" size="54,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">IsWidescreen</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<ePixmap pixmap="dTV-HD-Reloaded/ico_txt_off.png" position="1324,15" size="50,30" zPosition="1" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="dTV-HD-Reloaded/ico_txt_on.png" position="1324,15" size="50,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">HasTelext</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<ePixmap pixmap="dTV-HD-Reloaded/ico_hd_off.png" position="1402,16" size="44,30" zPosition="1" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="dTV-HD-Reloaded/ico_hd_on.png" position="1402,16" size="44,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">VideoWidth</convert>
+			<convert type="ValueRange">721,1980</convert>
+			<convert type="ConditionalShowHide" />
+    	</widget>
+		<ePixmap pixmap="dTV-HD-Reloaded/ico_crypt_off.png" position="1476,16" size="39,30" zPosition="1" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="dTV-HD-Reloaded/ico_crypt_on.png" position="1476,16" size="39,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">IsCrypted</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+
+		
+		<widget source="session.FrontendInfo" render="FixedLabel" text="DVB-S" position="1125,56" size="90,30" font="Regular;26" foregroundColor="green" backgroundColor="black" transparent="1">
+			<convert type="FrontendInfo">TYPE</convert>
+			<convert type="ValueRange">0,0</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="DVB-C" position="1125,56" size="90,30" font="Regular;26" foregroundColor="green" backgroundColor="black" transparent="1">
+			<convert type="FrontendInfo">TYPE</convert>
+			<convert type="ValueRange">1,1</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="DVB-T" position="1125,56" size="90,30" font="Regular;26" foregroundColor="green" backgroundColor="black" transparent="1">
+			<convert type="FrontendInfo">TYPE</convert>
+			<convert type="ValueRange">2,2</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<eLabel text="A" position="1230,56" zPosition="1" size="30,27" font="Regular;26" halign="center" foregroundColor="darkgrey" backgroundColor="black" transparent="1" />
+		<eLabel text="B" position="1260,56" zPosition="1" size="30,27" font="Regular;26" halign="center" foregroundColor="darkgrey" backgroundColor="black" transparent="1" />
+		<eLabel text="C" position="1290,56" zPosition="1" size="30,27" font="Regular;26" halign="center" foregroundColor="darkgrey" backgroundColor="black" transparent="1" />
+		<eLabel text="D" position="1320,56" zPosition="1" size="30,27" font="Regular;26" halign="center" foregroundColor="darkgrey" backgroundColor="black" transparent="1" />
+		<widget source="session.TunerInfo" render="FixedLabel" text="A" position="1230,56" zPosition="2" size="30,27" font="Regular;26" halign="center" foregroundColor="yellow" backgroundColor="black" transparent="1">
+			<convert type="TunerInfo">TunerUseMask</convert>
+			<convert type="ValueBitTest">1</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.TunerInfo" render="FixedLabel" text="B" position="1260,56" zPosition="2" size="30,27" font="Regular;26" halign="center" foregroundColor="yellow" backgroundColor="black" transparent="1">
+			<convert type="TunerInfo">TunerUseMask</convert>
+			<convert type="ValueBitTest">2</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.TunerInfo" render="FixedLabel" text="C" position="1290,56" zPosition="2" size="30,27" font="Regular;26" halign="center" foregroundColor="yellow" backgroundColor="black" transparent="1">
+			<convert type="TunerInfo">TunerUseMask</convert>
+			<convert type="ValueBitTest">4</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.TunerInfo" render="FixedLabel" text="D" position="1320,56" zPosition="2" size="30,27" font="Regular;26" halign="center" foregroundColor="yellow" backgroundColor="black" transparent="1">
+			<convert type="TunerInfo">TunerUseMask</convert>
+			<convert type="ValueBitTest">8</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="A" position="1230,56" zPosition="3" size="30,27" font="Regular;26" halign="center" foregroundColor="green" backgroundColor="black" transparent="1">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">0,0</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="B" position="1260,56" zPosition="3" size="30,27" font="Regular;26" halign="center" foregroundColor="green" backgroundColor="black" transparent="1">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">1,1</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="C" position="1290,56" zPosition="3" size="30,27" font="Regular;26" halign="center" foregroundColor="green" backgroundColor="black" transparent="1">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">2,2</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="D" position="1320,56" zPosition="3" size="30,27" font="Regular;26" halign="center" foregroundColor="green" backgroundColor="black" transparent="1">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">3,3</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		
+		<widget source="session.CurrentService" render="Label" position="1350,54" size="82,27" font="Regular;26" halign="right" foregroundColor="yellow" backgroundColor="black" transparent="1">
+			<convert type="ServiceInfo">VideoWidth</convert>
+		</widget>
+		<eLabel text="x" position="1432,54" size="22,27" font="Regular;26" halign="center" foregroundColor="yellow" backgroundColor="black" transparent="1" />
+		<widget source="session.CurrentService" render="Label" position="1455,54" size="68,27" font="Regular;26" halign="left" foregroundColor="yellow" backgroundColor="black" transparent="1">
+			<convert type="ServiceInfo">VideoHeight</convert>
+		</widget>
+
+		<eLabel position="15,90" zPosition="1" size="1680,3" backgroundColor="white" />
+		<widget source="session.CurrentService" render="Picon" position="38,114" size="150,90" zPosition="10" transparent="1" alphatest="blend">
+			<convert type="ServiceName">Reference</convert>
+		</widget>
+		<widget source="session.Event_Now" render="Label" position="210,104" size="98,38" halign="right" font="Regular;33" backgroundColor="background" transparent="1">
+			<convert type="EventTime">StartTime</convert>
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<eLabel text="-" position="308,104" size="30,38" halign="center" font="Regular;33" backgroundColor="background" transparent="1" />
+		<widget source="session.Event_Now" render="Label" position="338,104" size="98,38" halign="left" font="Regular;33" backgroundColor="background" transparent="1">
+			<convert type="EventTime">EndTime</convert>
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<widget source="session.Event_Now" render="Label" position="450,104" size="855,38" zPosition="21" halign="left" font="Regular;33" backgroundColor="background" transparent="1" noWrap="1">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<ePixmap position="1230,104" size="75,38" zPosition="22" pixmap="dTV-HD-Reloaded/end.png" alphatest="blend" />
+		<widget source="session.Event_Now" render="Label" position="1305,104" size="180,38" halign="right" font="Regular;33" backgroundColor="background" transparent="1">
+			<convert type="EventTime">Remaining</convert>
+			<convert type="RemainingToText">InMinutes</convert>
+		</widget>
+		<ePixmap position="225,148" size="1260,22" zPosition="1" pixmap="dTV-HD-Reloaded/slider_back.png" alphatest="blend" />
+		<widget source="session.Event_Now" render="Progress" position="225,148" size="1260,22" zPosition="2" pixmap="dTV-HD-Reloaded/slider.png" transparent="1">
+			<convert type="EventTime">Progress</convert>
+		</widget>
+		<widget source="session.Event_Next" render="Label" position="210,178" size="98,38" halign="right" font="Regular;33" foregroundColor="grey" backgroundColor="background" transparent="1">
+			<convert type="EventTime">StartTime</convert>
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<eLabel text="-" position="308,178" size="30,38" halign="center" font="Regular;33" foregroundColor="grey" backgroundColor="background" transparent="1" />
+		<widget source="session.Event_Next" render="Label" position="338,178" size="98,38" halign="left" font="Regular;33" foregroundColor="grey" backgroundColor="background" transparent="1">
+			<convert type="EventTime">EndTime</convert>
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<widget source="session.Event_Next" render="Label" position="450,178" size="855,38" zPosition="21" halign="left" font="Regular;33" foregroundColor="grey" backgroundColor="background" transparent="1" noWrap="1">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<ePixmap position="1230,178" size="75,38" zPosition="22" pixmap="dTV-HD-Reloaded/end.png" alphatest="blend" />
+		<widget source="session.Event_Next" render="Label" position="1305,178" size="180,38" halign="right" font="Regular;33" foregroundColor="grey" backgroundColor="background" transparent="1">
+			<convert type="EventTime">Duration</convert>
+			<convert type="ClockToText">InMinutes</convert>
+		</widget>
+
+		<eLabel text="SNR:" position="1508, 111" size="68,33" font="Regular;26" backgroundColor="black" foregroundColor="yellow" transparent="1" />
+		<widget source="session.FrontendStatus" render="Label" position="1575, 111" size="112,33" font="Regular;26" backgroundColor="black" transparent="1">
+			<convert type="FrontendInfo">SNRdB</convert>
+		</widget>
+		<widget source="session.FrontendStatus" render="Label" position="1575, 148" size="112,33" font="Regular;26" backgroundColor="black" transparent="1">
+			<convert type="FrontendInfo">SNR</convert>
+		</widget>
+
+		<eLabel text="BER:" position="1508,186" size="68,33" font="Regular;24" backgroundColor="black" foregroundColor="yellow" transparent="1" />
+		<widget source="session.FrontendStatus" render="Label" position="1575,186" size="112,33" font="Regular;24" backgroundColor="black" transparent="1">
+			<convert type="FrontendInfo">BER</convert>
+		</widget>
+	</screen>
+
+	<screen name="Menu" position="center,188" size="1050,753" title="Main menu">
+		<eLabel position="0,0" size="1050,3" backgroundColor="grey" zPosition="5" />
+		<widget source="title" render="Label" position="15,15" size="1020,52" font="Regular;40" halign="center" />
+		<eLabel position="15,75" size="1020,3" backgroundColor="grey" zPosition="5" />
+		<widget source="menu" render="Listbox" position="15,82" size="1020,675" enableWrapAround="1" itemHeight="45" scrollbarMode="showOnDemand" selectionPixmap="dTV-HD-Reloaded/menu/select1080_25.png" transparent="1">
+			<convert type="StringList" />
+		</widget>
+	</screen>
+	<screen name="ChannelSelection" zPosition="1000" position="center,135" size="1680,855" title="Channel Selection">
+		<eLabel position="0,0" size="1680,3" backgroundColor="grey" />
+		<eLabel position="0,0" size="3,777" backgroundColor="grey" />
+		<eLabel position="1200,0" size="3,777" backgroundColor="grey" />
+		<eLabel position="1677,0" size="3,777" backgroundColor="grey" />
+		<widget name="list" position="15,30" size="1170,720" scrollbarMode="showOnDemand" selectionPixmap="dTV-HD-Reloaded/menu/select780_30.png" foregroundColorServiceNotAvail="#666666" serviceItemHeight="48" serviceNumberFont="Regular;36" serviceNameFont="Regular;36" serviceInfoFont="Regular;32" transparent="1" />
+		<widget source="ServiceEvent" render="Label" position="1208,15" zPosition="1" size="465,75" font="Regular;36" halign="center" foregroundColor="white">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="1208,105" zPosition="1" size="465,72" font="Regular;33" halign="center" foregroundColor="yellow">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="1340,195" zPosition="1" size="90,33" font="Regular;30" halign="right">
+			<convert type="EventTime">StartTime</convert>
+			<convert type="ClockToText" />
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="1440,195" zPosition="1" size="105,33" font="Regular;30" halign="left">
+			<convert type="EventTime">EndTime</convert>
+			<convert type="ClockToText">Format:- %H:%M</convert>
+		</widget>
+		<ePixmap position="1215,237" size="450,22" zPosition="1" pixmap="dTV-HD-Reloaded/slider_back.png" alphatest="blend" />
+		<widget source="ServiceEvent" render="Progress" position="1215,237" size="450,22" zPosition="2" pixmap="dTV-HD-Reloaded/slider.png" transparent="1">
+			<convert type="EventTime">Progress</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="1215,270" zPosition="1" size="458,450" font="Regular;30" foregroundColor="#dddddd">
+			<convert type="EventName">ExtendedDescription</convert>
+		</widget>
+		<ePixmap pixmap="skin_default/icons/clock.png" position="1530,742" zPosition="1" size="21,21" alphatest="on" />
+		<widget source="global.CurrentTime" render="Label" position="1560,735" zPosition="1" size="105,30" font="Regular;33" halign="center">
+			<convert type="ClockToText" />
+		</widget>
+		<eLabel position="0,777" size="1680,3" backgroundColor="grey" />
+		<ePixmap pixmap="dTV-HD-Reloaded/button.png" position=" 45,798" zPosition="1" size="375,57" />
+		<ePixmap pixmap="dTV-HD-Reloaded/button.png" position="450,798" zPosition="1" size="375,57" />
+		<ePixmap pixmap="dTV-HD-Reloaded/button.png" position="855,798" zPosition="1" size="375,57" />
+		<ePixmap pixmap="dTV-HD-Reloaded/button.png" position="1260,798" zPosition="1" size="375,57" />
+		<widget name="key_red" position=" 45,796" zPosition="2" size="375,57" font="Regular;36" halign="center" valign="center" foregroundColor="red" backgroundColor="black" transparent="1" />
+		<widget name="key_green" position="450,796" zPosition="2" size="375,57" font="Regular;36" halign="center" valign="center" foregroundColor="green" backgroundColor="black" transparent="1" />
+		<widget name="key_yellow" position="855,796" zPosition="2" size="375,57" font="Regular;36" halign="center" valign="center" foregroundColor="yellow" backgroundColor="black" transparent="1" />
+		<widget name="key_blue" position="1260,796" zPosition="2" size="375,57" font="Regular;36" halign="center" valign="center" foregroundColor="blue" backgroundColor="black" transparent="1" />
+	</screen>
+	<screen name="EPGSelection" position="center,135" size="1650,855" zPosition="10" title="EPG Selection">
+		<eLabel position="0,0" size="3,777" backgroundColor="grey" />
+		<eLabel position="1647,0" size="3,777" backgroundColor="grey" />
+		<eLabel position="0,0" size="1650,3" backgroundColor="grey" />
+		<widget name="list" position="15,30" size="1170,720" itemHeight="45" scrollbarMode="showOnDemand" selectionPixmap="dTV-HD-Reloaded/menu/select1080_30.png" transparent="1" />
+		<eLabel position="0,777" size="1650,3" backgroundColor="grey" />
+		<eLabel position="1200,0" size="3,777" backgroundColor="grey" />
+		<widget source="Event" render="Label" position="1215,30" size="420,696" font="Regular;30" foregroundColor="white" backgroundColor="black" transparent="1">
+			<convert type="EventName">ExtendedDescription</convert>
+		</widget>
+		<ePixmap pixmap="skin_default/icons/clock.png" position="1508,742" zPosition="1" size="21,21" alphatest="on" />
+		<widget source="global.CurrentTime" render="Label" position="1538,735" zPosition="1" size="105,30" font="Regular;33" halign="center">
+			<convert type="ClockToText" />
+		</widget>
+		<ePixmap pixmap="dTV-HD-Reloaded/button.png" position=" 30,798" zPosition="1" size="375,57" />
+		<ePixmap pixmap="dTV-HD-Reloaded/button.png" position="435,798" zPosition="1" size="375,57" />
+		<ePixmap pixmap="dTV-HD-Reloaded/button.png" position="840,798" zPosition="1" size="375,57" />
+		<ePixmap pixmap="dTV-HD-Reloaded/button.png" position="1245,798" zPosition="1" size="375,57" />
+		<widget name="key_red" position=" 30,796" zPosition="2" size="375,57" font="Regular;36" halign="center" valign="center" foregroundColor="red" backgroundColor="black" transparent="1" />
+		<widget name="key_green" position="435,796" zPosition="2" size="375,57" font="Regular;36" halign="center" valign="center" foregroundColor="green" backgroundColor="black" transparent="1" />
+		<widget name="key_yellow" position="840,796" zPosition="2" size="375,57" font="Regular;36" halign="center" valign="center" foregroundColor="yellow" backgroundColor="black" transparent="1" />
+		<widget name="key_blue" position="1245,796" zPosition="2" size="375,57" font="Regular;36" halign="center" valign="center" foregroundColor="blue" backgroundColor="black" transparent="1" />
+		<widget source="Service" render="Label" position="0,0" size="0,0">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+	</screen>
+	<screen name="EventView" position="center,135" size="1650,855" title="Eventview">
+		<eLabel position="0,0" size="1650,3" backgroundColor="grey" />
+		<eLabel position="0,0" size="3,777" backgroundColor="grey" />
+		<eLabel position="1647,0" size="3,777" backgroundColor="grey" />
+		<widget name="channel" position="60,15" size="510,38" font="Regular;33" backgroundColor="black" transparent="1" />
+		<widget name="datetime" position="570,15" size="510,38" font="Regular;33" halign="center" backgroundColor="black" transparent="1" />
+		<widget name="duration" position="1080,15" size="510,38" font="Regular;33" halign="right" backgroundColor="black" transparent="1" />
+		<eLabel position="0,60" size="1650,3" backgroundColor="grey" />
+		<widget name="epg_description" position="60,90" size="1560,687" font="Regular;33" backgroundColor="black" transparent="1" />
+		<eLabel position="0,777" size="1650,3" backgroundColor="grey" />
+		<ePixmap pixmap="dTV-HD-Reloaded/button.png" position=" 30,798" zPosition="1" size="375,57" />
+		<ePixmap pixmap="dTV-HD-Reloaded/button.png" position="435,798" zPosition="1" size="375,57" />
+		<ePixmap pixmap="dTV-HD-Reloaded/button.png" position="840,798" zPosition="1" size="375,57" />
+		<ePixmap pixmap="dTV-HD-Reloaded/button.png" position="1245,798" zPosition="1" size="375,57" />
+		<widget name="key_red" position="30,796" zPosition="2" size="375,57" font="Regular;36" halign="center" valign="center" foregroundColor="red" backgroundColor="black" transparent="1" />
+		<widget name="key_green" position="435,796" zPosition="2" size="375,57" font="Regular;36" halign="center" valign="center" foregroundColor="green" backgroundColor="black" transparent="1" />
+		<widget name="key_yellow" position="840,796" zPosition="2" size="375,57" font="Regular;36" halign="center" valign="center" foregroundColor="yellow" backgroundColor="black" transparent="1" />
+		<widget name="key_blue" position="1245,796" zPosition="2" size="375,57" font="Regular;36" halign="center" valign="center" foregroundColor="blue" backgroundColor="black" transparent="1" />
+	</screen>
+	<screen name="MoviePlayer" position="center,849" size="1713,198" backgroundColor="transparent2" title="InfoBar" flags="wfNoBorder">
+		<ePixmap pixmap="dTV-HD-Reloaded/infobar_movie.png" position="2,2" size="1710,234" zPosition="-5" alphatest="blend" />
+		<widget source="global.CurrentTime" render="Label" position="1518,10" size="120,38" font="Regular;36" valign="top" halign="right" backgroundColor="#333333" transparent="1">
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="1641,14" size="45,45" font="Regular;27" valign="top" halign="left" backgroundColor="#333333" transparent="1">
+			<convert type="ClockToText">Format::%S</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="1520,52" size="165,30" font="Regular;27" halign="right" backgroundColor="black" foregroundColor="grey" transparent="1">
+			<convert type="ClockToText">Format:%d.%m.%Y</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="22,9" size="1200,81" font="Regular;36" backgroundColor="black" transparent="1">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		<ePixmap pixmap="dTV-HD-Reloaded/ico_dolby_off.png" position="1335,15" size="86,30" zPosition="1" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="dTV-HD-Reloaded/ico_dolby_on.png" position="1335,15" size="86,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">IsMultichannel</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<ePixmap pixmap="dTV-HD-Reloaded/ico_format_off.png" position="1440,14" size="54,30" zPosition="1" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="dTV-HD-Reloaded/ico_format_on.png" position="1440,14" size="54,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">IsWidescreen</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.RecordState" render="FixedLabel" text="REC" position="1230,57" zPosition="5" size="64,26" font="Regular;24" valign="top" halign="center" foregroundColor="red" backgroundColor="black">
+			<convert type="ConditionalShowHide">Blink</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" font="Regular;27" position="1320,54" size="82,27" halign="right" foregroundColor="#e5b243" backgroundColor="black" transparent="1">
+			<convert type="ServiceInfo">VideoWidth</convert>
+		</widget>
+		<eLabel text="x" font="Regular;27" position="1402,54" size="22,27" halign="center" foregroundColor="#e5b243" backgroundColor="black" transparent="1" />
+		<widget source="session.CurrentService" render="Label" font="Regular;27" position="1425,54" size="82,27" halign="left" foregroundColor="#e5b243" backgroundColor="black" transparent="1">
+			<convert type="ServiceInfo">VideoHeight</convert>
+		</widget>
+		<eLabel position="15,90" zPosition="1" size="1680,3" backgroundColor="white" />
+		<widget source="session.CurrentService" render="Label" position="15,110" size="150,38" font="Regular;33" halign="right" valign="center" backgroundColor="black" transparent="1">
+			<convert type="ServicePosition">Position</convert>
+		</widget>
+		<ePixmap position="180,116" size="900,24" pixmap="dTV-HD-Reloaded/mpslider.png" zPosition="3" alphatest="blend" />
+		<widget source="session.CurrentService" render="PositionGauge" position="210,117" size="840,21" zPosition="2" pointer="dTV-HD-Reloaded/pointer.png:13,3">
+			<convert type="ServicePosition">Gauge</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="1095,110" size="150,38" font="Regular;33" halign="left" valign="center" backgroundColor="black" transparent="1">
+			<convert type="ServicePosition">Remaining</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="540,147" size="180,38" font="Regular;36" halign="center" valign="center" backgroundColor="black" transparent="1">
+			<convert type="ServicePosition">Length</convert>
+		</widget>
+		<ePixmap position="1268,120" zPosition="1" size="390,48" pixmap="dTV-HD-Reloaded/mp_buttons.png" alphatest="on" />
+	</screen>
+	<screen name="NumberZap" position="center,532" size="600,90" title="Channel">
+		<eLabel position="0,0" size="600,3" backgroundColor="grey" zPosition="5" />
+		<widget name="channel" position="45,22" size="195,42" font="Regular;38" />
+		<widget name="number" position="285,22" size="120,42" halign="right" font="Regular;38" />
+	</screen>
+	<screen name="Setup" position="center,111" size="1113,858" title="Setup" backgroundColor="transparent2" flags="wfNoBorder">
+		<ePixmap pixmap="dTV-HD-Reloaded/menu/menuback.png" position="2,2" size="1110,855" zPosition="-5" alphatest="on" />
+		<ePixmap position="196,16" size="720, 99" pixmap="dTV-HD-Reloaded/menu/db.png" alphatest="blend" />
+		<widget source="Title" render="Label" position=" 32,99" size="1050,48" font="Regular;38" halign="center" backgroundColor="black" transparent="1" />
+		<eLabel position=" 32, 148" size="1050, 3" backgroundColor="grey" zPosition="5" />
+		<eLabel position=" 32,152" size=" 3,600" backgroundColor="grey" zPosition="5" />
+		<eLabel position="1078,152" size=" 3,600" backgroundColor="grey" zPosition="5" />
+		<eLabel position=" 32,748" size="1050, 3" backgroundColor="grey" zPosition="5" />
+		<widget name="config" position="39,159" size="1035,585" itemHeight="45" scrollbarMode="showOnDemand" selectionPixmap="dTV-HD-Reloaded/menu/select1080_25.png" transparent="1" />
+		<ePixmap pixmap="dTV-HD-Reloaded/button.png" position="164,776" zPosition="1" size="375,57" />
+		<ePixmap pixmap="dTV-HD-Reloaded/button.png" position="568,776" zPosition="1" size="375,57" />
+		<widget source="key_red" render="Label" position="164,774" zPosition="2" size="375,57" font="Regular;36" halign="center" valign="center" foregroundColor="red" backgroundColor="black" transparent="1" />
+		<widget source="key_green" render="Label" position="568,774" zPosition="2" size="375,57" font="Regular;36" halign="center" valign="center" foregroundColor="green" backgroundColor="black" transparent="1" />
+	</screen>
+	<screen name="SkinSelector" position="center,111" size="1113,858" title="Skin Selector" backgroundColor="transparent2" flags="wfNoBorder">
+		<ePixmap pixmap="dTV-HD-Reloaded/menu/menuback.png" position="2,2" size="1110,855" zPosition="-5" alphatest="on" />
+		<ePixmap position="196,16" size="720, 99" pixmap="dTV-HD-Reloaded/menu/db.png" alphatest="blend" />
+		<widget source="Title" render="Label" position=" 32,99" size="1050,48" font="Regular;38" halign="center" backgroundColor="black" transparent="1" />
+		<eLabel position=" 32, 148" size="1050, 3" backgroundColor="grey" zPosition="5" />
+		<eLabel position="555,152" size=" 3,555" backgroundColor="grey" zPosition="5" />
+		<eLabel position=" 32,152" size=" 3,600" backgroundColor="grey" zPosition="5" />
+		<eLabel position="1078,152" size=" 3,600" backgroundColor="grey" zPosition="5" />
+		<eLabel position=" 32,704" size="1050, 3" backgroundColor="grey" zPosition="5" />
+		<eLabel position=" 32,748" size="1050, 3" backgroundColor="grey" zPosition="5" />
+		<widget name="SkinList" position="39,159" size="510,540" itemHeight="45" scrollbarMode="showOnDemand" selectionPixmap="dTV-HD-Reloaded/menu/select1080_25.png" transparent="1" />
+		<widget name="Preview" position="615,270" size="420,315" alphatest="on" />
+		<widget source="introduction" render="Label" position="32,704" size="1050,45" font="Regular;33" halign="center" valign="center" />
+		<ePixmap pixmap="dTV-HD-Reloaded/button.png" position="368,776" zPosition="1" size="375,57" />
+		<widget source="key_red" render="Label" position="368,774" zPosition="2" size="375,57" font="Regular;36" halign="center" valign="center" foregroundColor="red" backgroundColor="black" transparent="1" />
+	</screen>
+	<screen name="ChoiceBox" position="225,150" size="825,600" title="Input">
+		<eLabel position="0,0" size="1650,3" backgroundColor="grey" />
+		<widget name="text" position="15,15" size="825,38" font="Regular;33" />
+		<widget name="list" position="0,45" size="825,480" itemHeight="48" scrollbarMode="showOnDemand" selectionPixmap="dTV-HD-Reloaded/menu/select1080_28.png" backgroundPixmap="dTV-HD-Reloaded/menu/back1080.png" transparent="1" />
+		<applet type="onLayoutFinish" />
+	</screen>
+	</skin>

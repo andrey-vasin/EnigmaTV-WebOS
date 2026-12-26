@@ -1,0 +1,693 @@
+<?xml version='1.0' encoding='utf-8'?>
+<skin><output id="0">
+		<resolution xres="1920" yres="1080" bpp="32" />
+	</output>
+	<fonts>
+	    <font name="vmreg" filename="LiberationSans-Regular.ttf" scale="100" />
+		<font name="vmbold" filename="LiberationSans-Bold.ttf" scale="100" />
+	</fonts>
+	<colors>
+		<color name="foreground" value="#001c1c1c" />
+		<color name="background" value="#31000000" />
+		<color name="fullscreen-topbar-frgrnd" value="#00ffffff" />
+		<color name="fullscreen-topbar-bkgrnd" value="#00151515" />
+		<color name="fullscreen-buttons-bkgrnd" value="#00151515" />
+		<color name="infobar-frgrnd" value="#00b3b3b3" />
+		<color name="infobar-frgrnd-on" value="#004c7d3f" />
+		<color name="infobar-bkgrnd" value="#12151515" />
+		<color name="infobar_sunken" value="#12191919" />
+		<color name="infobar_sunken_frgnd_dark" value="#00666666" />
+		<color name="infobar_collab_back" value="#12131313" />
+		<color name="infobar_service_frgrnd" value="#00385896" />
+		<color name="menu-title-frgrnd" value="#00b3b3b3" />
+		<color name="menu-title-bkgrnd" value="#12151515" />
+		<color name="menu-time-bkgrnd" value="#12151515" />
+		<color name="menu-buttons-frgrnd" value="#00ffffff" />
+		<color name="menu-buttons-bkgrnd1" value="#12151515" />
+		<color name="menu-buttons-bkgrnd2" value="#12151515" />
+		<color name="pig-channel-name" value="#a0000000" />
+		<color name="window-frgrnd" value="#00b3b3b3" />
+		<color name="window-bg" value="#31000000" />
+		<color name="window-fg" value="#00ffffff" />
+		<color name="window-sel-bg" value="#00acacac" />
+		<color name="window-sel-fg" value="#00000000" />
+		<color name="event-frgrnd" value="#0012326d" />
+		<color name="event-bkgrnd" value="#00000000" />
+		<color name="orange" value="#00ffb300" />
+		<color name="transparent" value="#ffffffff" />
+		<color name="transpBlack" value="#80000000" />
+		<color name="transpWhite" value="#80ffffff" />
+		<color name="black" value="#00000000" />
+		<color name="red" value="#27d7361d" />
+		<color name="blue" value="#000064c7" />
+		<color name="bluetransparent" value="#08001e4b" />
+		<color name="dark" value="#25062748" />
+		<color name="darkgrey" value="#279e9fa4" />
+		<color name="verydarkgrey" value="#274e4e4e" />
+		<color name="green" value="#27307e13" />
+		<color name="grey" value="#00bbbbbb" />
+		<color name="white" value="#00ffffff" />
+		<color name="yellow" value="#00bab329" />
+		<color name="baleblue" value="#00b4c1d1" />
+		<color name="skywhite" value="#00a4bed9" />
+		<color name="skygold" value="#00f5cf24" />
+		<color name="skydarkgold" value="#00edaf1c" />
+		<color name="skydarkblue" value="#0012326d" />
+		<color name="skylightblue" value="#00224684" />		
+		<color name="skylighterblue" value="#00a4bed9" />
+		<color name="skylighterblue2" value="#0069b6ff" />
+		<color name="skylighterblue3" value="#00224684" />
+		<color name="vmgrey" value="#00919598" />
+		<color name="vmdarkred" value="#002f0e0e" />
+		<color name="vmlightred" value="#00a8757a" />
+        <color name="progressbargreen" value="#002b851d" />	
+		<color name="bbcpink" value="#00ff2a97" />
+		<color name="threepurple" value="#007848a1" />
+		<color name="4odblue" value="#00446173" />
+		<color name="itvgreen" value="#00148797" />
+		<color name="rteyellow" value="#00f7ce00" />
+		<color name="iviewlightblue" value="#0021bdba" />
+		<color name="radiolightblue" value="#00ffffff" />
+		<color name="shoutcastorange" value="#00f58812" />
+		<color name="tuneinwhite" value="#00ffffff" />
+
+	</colors>
+	<windowstyle type="skinned" id="0">
+		<title offset="52,15" font="vmbold;36" />
+		<color name="Background" color="vmdarkred" />
+		<color name="LabelForeground" color="white" />
+		<color name="ListboxBackground" color="vmdarkred" />
+		<color name="ListboxForeground" color="white" />
+		<color name="ListboxSelectedBackground" color="vmlightred" />
+		<color name="ListboxSelectedForeground" color="white" />
+		<color name="ListboxMarkedBackground" color="window-sel-bg" />
+		<color name="ListboxMarkedForeground" color="#00a08500" />
+		<color name="ListboxMarkedAndSelectedBackground" color="window-sel-bg" />
+		<color name="ListboxMarkedAndSelectedForeground" color="#00800000" />
+		<color name="WindowTitleForeground" color="white" />
+		<color name="WindowTitleBackground" color="vmdarkred" />
+		<borderset name="bsWindow">
+			<pixmap pos="bpTopLeft" filename="screens/b_tl.png" />
+			<pixmap pos="bpTop" filename="screens/b_t.png" />
+			<pixmap pos="bpTopRight" filename="screens/b_tr.png" />
+			<pixmap pos="bpLeft" filename="screens/b_l.png" />
+			<pixmap pos="bpRight" filename="screens/b_r.png" />
+			<pixmap pos="bpBottomLeft" filename="screens/b_bl.png" />
+			<pixmap pos="bpBottom" filename="screens/b_b.png" />
+			<pixmap pos="bpBottomRight" filename="screens/b_br.png" />
+		</borderset>
+	</windowstyle>	
+<screen name="Menu" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="transparent">
+		<panel name="MenuPanel" />
+		<panel name="MenuHomeText" />	
+		<widget source="menu" render="Listbox" position="210,322" size="900,741" selectionPixmap="selectionbars/SelectionBar_H38x600.png" foregroundColor="white" backgroundColor="vmdarkred" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="3">
+			<convert type="TemplatedMultiContent">
+				{"template": [	MultiContentEntryText(pos = (30,0), size = (832,54), flags = RT_HALIGN_CENTER|RT_VALIGN_CENTER, text = 0	) ],
+				"fonts": [gFont("vmreg",42)],
+				"itemHeight": 57
+				}
+			</convert>
+		</widget>
+	</screen>
+	
+	<screen name="Setup" position="0,0" size="1920,1080" backgroundColor="transparent" flags="wfNoBorder">
+		<ePixmap pixmap="infobar/menufullscreenbackground.png" position="0,0" size="1920,1080" alphatest="on" zPosition="-1" />
+		<panel name="FullScreenRedHDLogo" />
+		<panel name="MenuSetupText" />
+		<panel name="FullScreenPIGPanel" />
+		<panel name="FullScreenTimePanel" />
+		<panel name="MenuSourceTitle" />
+		<panel name="SetupButtonPanel" />
+		<panel name="MenuCONFIGWidget" />
+		<panel name="MenuDESCRIPTIONWidget" />	
+		<panel name="MenuTextButtonVkey" />
+		<panel name="MenuHelpWindow" />
+		<panel name="MenuFOOTNOTEWidget" />
+	</screen>
+
+
+	<screen name="InfoBar" flags="wfNoBorder" position="0,0" size="1920,1080" title="InfoBar" backgroundColor="transparent">
+		<ePixmap position="center,840" size="1460,126" pixmap="infobar/1stinfobar.png" alphatest="on" zPosition="-1" />
+		<widget source="session.CurrentService" render="Picon" position="240,850" size="165,99" alphatest="blend" backgroundColor="transparent" transparent="0" zPosition="1">
+			<convert type="ServiceName">Reference</convert>
+		</widget>
+		
+		<widget source="session.RecordState" render="Pixmap" pixmap="icons/icon_rec.png" position="428,858" size="38,38" zPosition="1" alphatest="blend">
+			<convert type="ConditionalShowHide">Blink</convert>
+		</widget>
+		
+		<widget source="global.OnlineStableUpdateState" render="Pixmap" pixmap="icons/icon_stableupdate.png" position="428,904" size="38,38" zPosition="1" alphatest="blend">
+			<convert type="ConditionalShowHide">Blink</convert>
+		</widget>
+		<widget source="global.OnlineUnstableUpdateState" render="Pixmap" pixmap="icons/icon_unstableupdate.png" position="428,904" size="38,38" zPosition="1" alphatest="blend">
+			<convert type="ConditionalShowHide">Blink</convert>
+		</widget>
+		<widget source="session.Event_Now" render="Label" position="486,843" size="975,60" font="vmreg;50" foregroundColor="white" backgroundColor="vmdarkred" transparent="1" halign="left" valign="center" noWrap="1">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="1575,840" zPosition="1" size="82,60" font="vmbold;38" foregroundColor="white" backgroundColor="black" transparent="1" noWrap="1" halign="right" valign="center">
+			<convert type="ClockToText">Format:%H:%M</convert>
+		</widget>			
+		<widget source="session.Event_Now" render="Label" position="464,908" size="105,52" font="vmreg;38" foregroundColor="vmlightred" backgroundColor="black" transparent="1" noWrap="1" halign="right" valign="center">
+			<convert type="EventTime">StartTime</convert>
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<widget source="session.Event_Now" render="Label" position="578,908" size="105,52" font="vmreg;38" foregroundColor="vmlightred" backgroundColor="black" transparent="1" noWrap="1" halign="left" valign="center">
+			<convert type="EventTime">EndTime</convert>
+			<convert type="ClockToText">Format:- %H:%M</convert>
+		</widget>
+		
+		<widget source="session.CurrentService" render="Pixmap" pixmap="icons/icon_crypt.png" position="712,916" size="45,34" zPosition="1" alphatest="blend">
+			<convert type="ServiceInfo">IsCrypted</convert>
+			<convert type="ConditionalShowHide" />
+		</widget> 	
+		
+		<widget source="session.CurrentService" render="Pixmap" pixmap="icons/icon_hd.png" position="765,916" size="45,34" zPosition="1" alphatest="blend">
+			<convert type="ServiceInfo">IsHD</convert>
+			<convert type="ConditionalShowHide" />
+		</widget> 	
+	    
+		<widget source="session.CurrentService" render="Pixmap" pixmap="icons/icon_hbbtv.png" position="818,916" size="78,34" zPosition="1" alphatest="blend">
+			<convert type="ServiceInfo">HasHBBTV</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="735,908" size="825,52" font="vmreg;38" foregroundColor="white" backgroundColor="vmdarkred" transparent="1" halign="right" valign="center" noWrap="1">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+        <ePixmap position="center,966" size="1460,50" pixmap="infobar/secondchannelpanel.png" alphatest="blend" zPosition="-1" />				
+		<eLabel text="UP NEXT" position="432,970" size="225,38" font="vmreg;33" foregroundColor="vmgrey" backgroundColor="black" halign="left" valign="center" transparent="1" zPosition="1" />
+		<widget source="session.Event_Next" render="Label" position="591,968" size="525,45" font="vmreg;33" foregroundColor="vmgrey" backgroundColor="black" transparent="1" halign="left" valign="center" noWrap="1">
+			<convert type="EventName">Name</convert>
+		</widget>
+        <panel name="InfobarTunerState" />		
+		<panel name="InfobarProgressBar" />
+	</screen>		
+	<screen name="SecondInfoBar" flags="wfNoBorder" position="0,0" size="1920,1080" backgroundColor="transparent">
+		<ePixmap position="center,638" size="1460,126" pixmap="infobar/1stinfobar.png" alphatest="on" zPosition="-1" />
+		<widget source="session.CurrentService" render="Picon" position="240,648" size="165,99" alphatest="blend" backgroundColor="transparent" transparent="0" zPosition="1">
+			<convert type="ServiceName">Reference</convert>
+		</widget>
+		
+		<widget source="session.RecordState" render="Pixmap" pixmap="icons/icon_rec.png" position="428,656" size="38,38" zPosition="1" alphatest="blend">
+			<convert type="ConditionalShowHide">Blink</convert>
+		</widget>
+		
+		<widget source="global.OnlineStableUpdateState" render="Pixmap" pixmap="icons/icon_stableupdate.png" position="428,702" size="38,38" zPosition="1" alphatest="blend">
+			<convert type="ConditionalShowHide">Blink</convert>
+		</widget>
+		<widget source="global.OnlineUnstableUpdateState" render="Pixmap" pixmap="icons/icon_unstableupdate.png" position="428,702" size="38,38" zPosition="1" alphatest="blend">
+			<convert type="ConditionalShowHide">Blink</convert>
+		</widget>
+		<widget source="session.Event_Now" render="Label" position="486,640" size="975,60" font="vmreg;50" foregroundColor="white" backgroundColor="vmdarkred" transparent="1" halign="left" valign="center" noWrap="1">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="1575,638" zPosition="1" size="82,60" font="vmbold;38" foregroundColor="white" backgroundColor="black" transparent="1" noWrap="1" halign="right" valign="center">
+			<convert type="ClockToText">Format:%H:%M</convert>
+		</widget>			
+		<widget source="session.Event_Now" render="Label" position="464,705" size="105,52" font="vmreg;38" foregroundColor="vmlightred" backgroundColor="black" transparent="1" noWrap="1" halign="right" valign="center">
+			<convert type="EventTime">StartTime</convert>
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<widget source="session.Event_Now" render="Label" position="578,705" size="105,52" font="vmreg;38" foregroundColor="vmlightred" backgroundColor="black" transparent="1" noWrap="1" halign="left" valign="center">
+			<convert type="EventTime">EndTime</convert>
+			<convert type="ClockToText">Format:- %H:%M</convert>
+		</widget>
+		
+		<widget source="session.CurrentService" render="Pixmap" pixmap="icons/icon_crypt.png" position="712,714" size="45,34" zPosition="1" alphatest="blend">
+			<convert type="ServiceInfo">IsCrypted</convert>
+			<convert type="ConditionalShowHide" />
+		</widget> 
+		
+		<widget source="session.CurrentService" render="Pixmap" pixmap="icons/icon_hd.png" position="765,714" size="45,34" zPosition="1" alphatest="blend">
+			<convert type="ServiceInfo">IsHD</convert>
+			<convert type="ConditionalShowHide" />
+		</widget> 
+	    
+		<widget source="session.CurrentService" render="Pixmap" pixmap="icons/icon_hbbtv.png" position="818,714" size="78,34" zPosition="1" alphatest="blend">
+			<convert type="ServiceInfo">HasHBBTV</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="735,705" size="825,52" font="vmreg;38" foregroundColor="white" backgroundColor="vmdarkred" transparent="1" halign="right" valign="center" noWrap="1">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		<ePixmap position="center,764" size="1460,252" pixmap="infobar/1stinfobarbox.png" alphatest="on" zPosition="-1" />
+		<widget source="session.CurrentService" render="Label" position="240,768" size="153,52" font="vmreg;33" foregroundColor="white" backgroundColor="vmdarkred" transparent="1" halign="center" valign="center">
+			<convert type="PliExtraInfo">OrbitalPositionOrTunerSystem</convert>
+		</widget>
+		<eLabel text="SNR" position="226,906" size="75,33" font="vmbold;28" foregroundColor="white" backgroundColor="black" transparent="1" halign="right" valign="center" noWrap="1" />
+		<widget source="session.FrontendStatus" render="Label" position="320,908" size="120,33" font="vmreg;28" foregroundColor="white" backgroundColor="black" halign="left" valign="center" transparent="1" noWrap="1">
+			<convert type="FrontendInfo">SNR</convert>
+		</widget>
+		<eLabel text="AGC" position="226,968" size="75,33" font="vmbold;28" foregroundColor="white" backgroundColor="black" transparent="1" halign="right" valign="center" noWrap="1" />
+		<widget source="session.FrontendStatus" render="Label" position="320,969" size="120,33" font="vmreg;28" foregroundColor="white" backgroundColor="black" halign="left" valign="center" transparent="1" noWrap="1">
+			<convert type="FrontendInfo">AGC</convert>
+		</widget>
+		<widget name="epg_description" position="432,772" size="615,188" font="vmreg;33" foregroundColor="white" backgroundColor="black" halign="left" valign="top" transparent="1" zPosition="2" />
+        <widget source="session.CurrentService" render="Label" position="1083,766" size="585,82" font="vmreg;33" foregroundColor="vmgrey" backgroundColor="black" transparent="1" halign="right" valign="center">
+			<convert type="PliExtraInfo">TransponderInfo2line</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="1323,842" size="135,45" font="vmreg;33" foregroundColor="vmgrey" backgroundColor="black" transparent="1" halign="right" valign="center">
+			<convert type="PliExtraInfo">VideoCodec</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="1452,842" size="210,45" font="vmreg;33" foregroundColor="vmgrey" backgroundColor="black" transparent="1" halign="right" valign="center">
+			<convert type="PliExtraInfo">ResolutionString</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" font="vmreg;33" position="1080,890" size="585,82" foregroundColor="vmgrey" backgroundColor="black" halign="right" valign="bottom" transparent="1" noWrap="1" zPosition="1">
+			<convert type="CryptoInfo">VerboseInfo</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="1112,968" size="555,45" font="vmreg;33" foregroundColor="vmgrey" backgroundColor="black" transparent="1" halign="right" valign="center">
+			<convert type="PliExtraInfo">CryptoSpecial</convert>
+		</widget>
+		<eLabel text="UP NEXT" position="432,970" size="225,38" font="vmreg;33" foregroundColor="vmgrey" backgroundColor="black" halign="left" valign="center" transparent="1" zPosition="1" />
+		<widget source="session.Event_Next" render="Label" position="591,968" size="525,45" font="vmreg;33" foregroundColor="vmgrey" backgroundColor="black" transparent="1" halign="left" valign="center" noWrap="1">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<panel name="InfobarTunerState" />
+		<panel name="InfobarProgressBar" />
+	</screen>
+    <screen name="MoviePlayer" flags="wfNoBorder" position="0,0" size="1920,1080" title="InfoBar" backgroundColor="transparent">
+		<ePixmap position="center,890" size="1460,126" pixmap="infobar/1stinfobar.png" alphatest="on" zPosition="-1" />
+		<widget source="session.CurrentService" render="Picon" position="240,900" size="165,99" alphatest="blend" backgroundColor="transparent" transparent="0" zPosition="1">
+			<convert type="ServiceName">Reference</convert>
+		</widget>
+		
+		<widget source="session.RecordState" render="Pixmap" pixmap="icons/icon_rec.png" position="428,908" size="38,38" zPosition="1" alphatest="blend">
+			<convert type="ConditionalShowHide">Blink</convert>
+		</widget>
+		
+		<widget source="global.OnlineStableUpdateState" render="Pixmap" pixmap="icons/icon_stableupdate.png" position="428,954" size="38,38" zPosition="1" alphatest="blend">
+			<convert type="ConditionalShowHide">Blink</convert>
+		</widget>
+		<widget source="global.OnlineUnstableUpdateState" render="Pixmap" pixmap="icons/icon_unstableupdate.png" position="428,954" size="38,38" zPosition="1" alphatest="blend">
+			<convert type="ConditionalShowHide">Blink</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="486,892" size="975,60" font="vmreg;50" foregroundColor="white" backgroundColor="vmdarkred" transparent="1" halign="left" valign="center" noWrap="1">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="1575,890" zPosition="1" size="82,60" font="vmbold;38" foregroundColor="white" backgroundColor="black" transparent="1" noWrap="1" halign="right" valign="center">
+			<convert type="ClockToText">Format:%H:%M</convert>
+		</widget>
+        <widget source="session.CurrentService" render="Label" position="488,962" size="150,38" font="vmreg;38" foregroundColor="vmlightred" backgroundColor="black" transparent="1" zPosition="2" valign="center" halign="left">
+			<convert type="ServicePosition">Length</convert>
+		</widget>
+		
+		<widget source="session.CurrentService" render="Pixmap" pixmap="icons/icon_crypt.png" position="712,968" size="45,34" zPosition="1" alphatest="blend">
+			<convert type="ServiceInfo">IsCrypted</convert>
+			<convert type="ConditionalShowHide" />
+		</widget> 
+        
+		<widget source="session.CurrentService" render="Pixmap" pixmap="icons/icon_hd.png" position="765,968" size="45,34" zPosition="1" alphatest="blend">
+			<convert type="ServiceInfo">IsHD</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+        <widget source="session.CurrentService" render="Label" position="1476,962" size="90,38" font="vmreg;36" foregroundColor="vmlightred" backgroundColor="black" halign="right" transparent="1" zPosition="1">
+			<convert type="ServiceInfo">VideoWidth</convert>
+		</widget>
+		<eLabel text="x" position="1574,962" size="22,38" font="vmreg;36" foregroundColor="vmlightred" backgroundColor="black" halign="center" transparent="1" zPosition="1" />
+		<widget source="session.CurrentService" render="Label" position="1599,962" size="90,38" font="vmreg;36" foregroundColor="vmlightred" backgroundColor="black" halign="left" transparent="1" zPosition="1">
+			<convert type="ServiceInfo">VideoHeight</convert>
+		</widget>		
+        <panel name="InfoBarMovieProgressBar" />
+	    <widget name="statusicon" position="375,1026" size="30,30" pixmaps="icons/play.png,icons/pause.png,icons/stop.png,icons/forward.png,icons/backward.png,icons/slow.png,icons/blank.png" zPosition="3" alphatest="blend" />
+		<widget name="speed" position="1470,1020" size="120,38" font="vmreg;33" foregroundColor="white" backgroundColor="vmdarkred" halign="center" valign="center" transparent="1" zPosition="1" />
+	</screen>
+    <screen name="EventView" position="center,0" size="1470,375" backgroundColor="transparent" flags="wfNoBorder" zPosition="1">
+		<panel name="EventInfoBackground" />
+		<panel name="EventInfoProgramName" />
+		<panel name="EventInfoTime" />
+		<panel name="EventInfoDateTime" />
+		<panel name="EventInfoDuration" />
+        <panel name="EventInfoFullDescription" />
+		<widget name="red" pixmap="buttons/red.png" position="150,327" size="38,38" alphatest="blend" zPosition="3" />
+		<widget name="key_red" position="207,327" size="195,38" font="vmreg;30" foregroundColor="white" backgroundColor="vmdarkred" halign="left" transparent="1" zPosition="1" />
+		<widget name="green" pixmap="buttons/green.png" position="450,327" size="38,38" alphatest="blend" />
+		<widget name="key_green" position="507,327" size="195,38" font="vmreg;30" foregroundColor="white" backgroundColor="vmdarkred" halign="left" transparent="1" zPosition="1" />
+		<widget name="yellow" pixmap="buttons/yellow.png" position="750,327" size="38,38" alphatest="blend" />
+		<widget name="key_yellow" position="807,327" size="195,38" font="vmreg;30" foregroundColor="white" backgroundColor="vmdarkred" halign="left" transparent="1" zPosition="1" />
+		<widget name="blue" pixmap="buttons/blue.png" position="1050,327" size="38,38" alphatest="blend" />
+		<widget name="key_blue" position="1107,327" size="195,38" font="vmreg;30" foregroundColor="white" backgroundColor="vmdarkred" halign="left" transparent="1" zPosition="1" />
+	</screen>
+	<screen name="EPGSelection" position="0,0" size="1920,1080" backgroundColor="transparent" transparent="0" flags="wfNoBorder">
+		<panel name="MenuPanel" />
+		<panel name="MenuMyChannelsText" />
+		<widget name="list" position="210,315" size="900,780" foregroundColor="white" backgroundColor="vmdarkred" selectionPixmap="selectionbars/SelectionBar_H25x600.png" transparent="1" scrollbarMode="showOnDemand" enableWrapAround="1" zPosition="3" />
+		<widget source="Event" render="Label" position="1170,510" size="675,300" font="vmreg;33" foregroundColor="white" backgroundColor="vmdarkred" transparent="1" halign="left" valign="top" zPosition="1">
+			<convert type="EventName">FullDescription</convert>
+		</widget>
+		<panel name="MenuMenuButton" />
+		<panel name="FullScreenMenuRed2Panel" />
+		<panel name="FullScreenMenuGreen2Panel" />
+		<panel name="FullScreenMenuYellow2Panel" />
+		<panel name="FullScreenMenuBlue2Panel" />
+		<applet type="onLayoutFinish" />
+	</screen>
+	<screen name="ChannelSelection" position="0,0" size="1920,1080" backgroundColor="vmdarkred" flags="wfNoBorder">
+	    <ePixmap pixmap="infobar/channelselectionfullscreenbackground.png" position="0,0" size="1920,1080" zPosition="-1" />
+		<panel name="FullScreenRedHDLogo" />
+		<panel name="FullScreenPicon2" />
+		<panel name="FullScreenPIGPanel" />
+        <panel name="FullScreenTimePanel" />
+		<panel name="MenuMyChannelsText" />
+		<panel name="ChannelSelectionRedButton" />
+		<panel name="ChannelSelectionGreenButton" />
+		<panel name="ChannelSelectionYellowButton" />
+		<panel name="ChannelSelectionBlueButton" />
+        <panel name="ChannelSelectionBouquetName" />
+        <widget source="ServiceEvent" render="Label" position="848,240" size="128,45" font="vmreg;33" foregroundColor="white" backgroundColor="black" zPosition="2" transparent="1" halign="right">
+			<convert type="ServiceOrbitalPosition">
+			</convert>
+		</widget>		
+		<widget name="list" position="75,285" size="900,795" selectionPixmap="selectionbars/SelectionBar_H35x600.png" foregroundColorService="white" backgroundColor="vmdarkred" foregroundColorSelected="white" foregroundColorEvent="vmlightred" backgroundColorService="vmdarkred" foregroundColorEventSelected="white" foregroundColorServiceNotAvail="vmgrey" foregroundColorMarked="white" foregroundColorMarkedSelected="progressbargreen" backgroundColorMarked="vmdarkred" backgroundColorMarkedSelected="vmdarkred" serviceItemHeight="54" serviceNumberFont="vmbold;33" serviceNameFont="vmbold;33" serviceInfoFont="vmreg;33" transparent="1" zPosition="3" scrollbarMode="showOnDemand" />
+		<panel name="ChannelSelectionProgramNowName" />		
+		<panel name="ChannelSelectionProgramNowStartTime" />
+		<panel name="ChannelSelectionProgramNowEndTime" />		
+		<panel name="ChannelSelectionProgramNowDescription" />
+		<panel name="ChannelSelectionProgramNextName" />
+		<panel name="ChannelSelectionProgramNextStartTime" />
+		<panel name="ChannelSelectionProgramNextEndTime" />	
+		<panel name="ChannelSelectionProgramNextDescription" />
+		<panel name="ChannelSelectionProgramLaterName" />
+		<panel name="ChannelSelectionProgramLaterStartTime" />
+		<panel name="ChannelSelectionProgramLaterEndTime" />
+        <panel name="ChannelSelectionProgramLaterDescription" />	
+	</screen>
+	<screen name="ChoiceBox" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="transparent" zPosition="5">
+	    <panel name="MenuPanel" />
+		<panel name="MenuSetupText" />
+		<widget name="text" position="210,240" size="900,45" font="vmreg;33" foregroundColor="white" backgroundColor="vmdarkred" zPosition="1" transparent="1" />
+		<panel name="MenuLISTWidget" />
+	</screen>
+	<screen name="NumberZap" position="center,center" size="651,164" backgroundColor="transparent" flags="wfNoBorder">
+		<widget name="number" position="0,0" size="651,75" foregroundColor="white" backgroundColor="transparent" transparent="1" font="vmreg;72" borderColor="black" borderWidth="3" valign="center" halign="center" />
+		<widget name="servicename" position="0,60" size="651,90" foregroundColor="white" backgroundColor="transparent" transparent="1" font="vmreg;45" borderColor="black" borderWidth="3" valign="center" halign="center" />
+	</screen>
+	
+	
+	<screen name="SkinSelector" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="transparent">
+		<panel name="MenuPanel" />
+		<panel name="MenuSetupText" />
+		<panel name="MenuRed1SourcePanel" />
+		<panel name="MenuGreen1SourcePanel" />
+		<widget name="preview" position="405,330" size="540,315" alphatest="blend" zPosition="3" />
+		<widget source="skins" render="Listbox" position="210,675" size="900,405" selectionPixmap="selectionbars/SelectionBar_H30x600.png" foregroundColor="white" backgroundColor="vmdarkred" transparent="1" scrollbarMode="showOnDemand" zPosition="3">
+			<convert type="TemplatedMultiContent">
+		{"template": [
+				MultiContentEntryText(pos = (15,0), size = (870,68), font = 0, flags = RT_HALIGN_LEFT | RT_VALIGN_TOP, text = 1)
+			],
+		"fonts": [gFont("vmreg",36)],
+		"itemHeight":45
+		}
+			</convert>
+		</widget>		
+		<panel name="MenuDESCRIPTIONWidget" />
+	</screen>
+	<screen name="ChannelSelectionRedButton">
+		<ePixmap pixmap="buttons/red.png" position="330,165" size="52,38" alphatest="blend" transparent="1" />
+		<widget name="key_red" position="382,165" size="75,38" zPosition="1" font="vmreg;33" foregroundColor="white" backgroundColor="vmdarkred" halign="left" transparent="1" valign="center" noWrap="1" />	
+	</screen>
+	<screen name="ChannelSelectionGreenButton">
+		<ePixmap pixmap="buttons/green.png" position="442,165" size="52,38" alphatest="blend" transparent="1" />
+		<widget name="key_green" position="488,165" size="150,38" zPosition="1" font="vmreg;33" foregroundColor="white" backgroundColor="vmdarkred" halign="left" transparent="1" valign="center" noWrap="1" />
+	</screen>
+	<screen name="ChannelSelectionYellowButton">
+		<ePixmap pixmap="buttons/yellow.png" position="630,165" size="52,38" alphatest="blend" transparent="1" />
+		<widget name="key_yellow" position="682,165" size="150,38" zPosition="1" font="vmreg;33" foregroundColor="white" backgroundColor="vmdarkred" halign="left" transparent="1" valign="center" noWrap="1" />	
+	</screen>
+	<screen name="ChannelSelectionBlueButton">
+		<ePixmap pixmap="buttons/blue.png" position="818,165" size="52,38" alphatest="blend" transparent="1" />
+		<widget name="key_blue" position="870,165" size="150,38" zPosition="1" font="vmreg;33" foregroundColor="white" backgroundColor="vmdarkred" halign="left" transparent="1" valign="center" noWrap="1" />	
+	</screen>
+	<screen name="ChannelSelectionBouquetName">
+		<widget source="Title" render="Label" position="75,240" size="1275,45" font="vmreg;36" transparent="1" foregroundColor="white" backgroundColor="black" zPosition="2" />	
+	</screen>
+	<screen name="ChannelSelectionProgramNowName">
+		<widget source="ServiceEvent" render="Label" position="1042,465" size="578,45" font="vmbold;34" foregroundColor="white" backgroundColor="vmdarkred" halign="left" valign="center" noWrap="1" transparent="1">
+			<convert type="EventName">NowName</convert>
+		</widget>	
+	</screen>
+	<screen name="ChannelSelectionProgramNowStartTime">
+		<widget source="ServiceEvent" render="Label" position="1642,465" size="90,38" font="vmbold;34" foregroundColor="white" backgroundColor="vmdarkred" noWrap="1" halign="right" valign="center" transparent="1">
+			<convert type="EventTime">StartTime</convert>
+			<convert type="ClockToText">
+			</convert>
+		</widget>	
+	</screen>
+	<screen name="ChannelSelectionProgramNowEndTime">
+		<widget source="ServiceEvent" render="Label" position="1740,465" size="120,38" font="vmbold;34" foregroundColor="white" backgroundColor="vmdarkred" noWrap="1" halign="left" valign="center" transparent="1">
+			<convert type="EventTime">EndTime</convert>
+			<convert type="ClockToText">Format:- %H:%M</convert>
+		</widget>	
+	</screen>
+	<screen name="ChannelSelectionProgramNowDescription">
+		<widget source="ServiceEvent" render="Label" position="1042,510" size="810,150" font="vmreg;32" foregroundColor="white" backgroundColor="vmdarkred" transparent="1" valign="top" zPosition="1">
+			<convert type="EventName">FullDescription</convert>
+		</widget>	
+	</screen>
+	<screen name="ChannelSelectionProgramNextName">
+		<widget source="ServiceEvent" render="Label" position="1042,668" size="578,45" font="vmbold;34" foregroundColor="white" backgroundColor="vmdarkred" halign="left" valign="center" noWrap="1" transparent="1">
+			<convert type="EventName">NextName</convert>
+		</widget>	
+	</screen>
+	<screen name="ChannelSelectionProgramNextStartTime">
+		<widget source="ServiceEvent" render="Label" position="1642,668" size="90,38" font="vmbold;34" foregroundColor="white" backgroundColor="vmdarkred" noWrap="1" halign="right" valign="center" transparent="1">
+			<convert type="EventTime">NextStartTime</convert>
+			<convert type="ClockToText">
+			</convert>
+		</widget>	
+	</screen>
+	<screen name="ChannelSelectionProgramNextEndTime">
+		<widget source="ServiceEvent" render="Label" position="1740,668" size="120,38" font="vmbold;34" foregroundColor="white" backgroundColor="vmdarkred" noWrap="1" halign="left" valign="center" transparent="1">
+			<convert type="EventTime">NextEndTime</convert>
+			<convert type="ClockToText">Format:- %H:%M</convert>
+		</widget>	
+	</screen>
+	<screen name="ChannelSelectionProgramNextDescription">
+		<widget source="ServiceEvent" render="Label" position="1042,712" size="810,150" font="vmreg;32" foregroundColor="white" backgroundColor="vmdarkred" transparent="1" valign="top" zPosition="1">
+			<convert type="EventName">NextDescription</convert>
+		</widget>	
+	</screen>
+	<screen name="ChannelSelectionProgramLaterName">
+		<widget source="ServiceEvent" render="Label" position="1042,876" size="578,45" font="vmbold;34" foregroundColor="white" backgroundColor="vmdarkred" halign="left" valign="center" noWrap="1" transparent="1">
+			<convert type="EventName">ThirdName</convert>
+		</widget>	
+	</screen>
+	<screen name="ChannelSelectionProgramLaterStartTime">
+		<widget source="ServiceEvent" render="Label" position="1642,876" size="90,38" font="vmbold;34" foregroundColor="white" backgroundColor="vmdarkred" noWrap="1" halign="right" valign="center" transparent="1">
+			<convert type="EventTime">ThirdStartTime</convert>
+			<convert type="ClockToText">
+			</convert>
+		</widget>	
+	</screen>
+	<screen name="ChannelSelectionProgramLaterEndTime">
+		<widget source="ServiceEvent" render="Label" position="1740,876" size="120,38" font="vmbold;34" foregroundColor="white" backgroundColor="vmdarkred" noWrap="1" halign="left" valign="center" transparent="1">
+			<convert type="EventTime">ThirdEndTime</convert>
+			<convert type="ClockToText">Format:- %H:%M</convert>
+		</widget>	
+	</screen>
+	<screen name="ChannelSelectionProgramLaterDescription">
+		<widget source="ServiceEvent" render="Label" position="1042,921" size="810,150" font="vmreg;32" foregroundColor="white" backgroundColor="vmdarkred" transparent="1" valign="top" zPosition="1">
+			<convert type="EventName">ThirdDescription</convert>
+		</widget>	
+	</screen>
+	
+	
+	<screen name="EventInfoBackground">
+	    <ePixmap position="0,0" size="1470,375" pixmap="infobar/eventinfobackground.png" alphatest="on" zPosition="-1" />
+	</screen>
+	<screen name="EventInfoProgramName">
+	    <widget source="Title" render="Label" position="75,4" size="600,52" font="vmreg;42" foregroundColor="white" backgroundColor="vmdarkred" transparent="1" zPosition="1" valign="center" halign="left" noWrap="1" />
+	</screen>
+	<screen name="EventInfoTime">
+	    <widget source="global.CurrentTime" render="Label" position="1275,21" size="150,38" font="vmreg;38" foregroundColor="white" backgroundColor="vmdarkred" halign="right" transparent="1" zPosition="1">
+			<convert type="ClockToText">Format:%H:%M</convert>
+		</widget>
+	</screen>
+	<screen name="EventInfoDateTime">
+	    <widget name="datetime" position="795,21" size="375,33" font="vmreg;33" foregroundColor="white" backgroundColor="vmdarkred" transparent="1" noWrap="1" valign="top" halign="left" />
+	</screen>
+	<screen name="EventInfoDuration">
+	    <widget name="duration" position="1125,21" size="225,33" font="vmreg;33" foregroundColor="white" backgroundColor="vmdarkred" transparent="1" noWrap="1" valign="top" halign="left" />
+	</screen>
+	<screen name="EventInfoFullDescription">
+	    <widget name="FullDescription" position="81,75" size="1305,240" font="vmreg;33" foregroundColor="white" backgroundColor="vmdarkred" transparent="1" valign="top" halign="left" />
+	</screen>
+	
+	
+	<screen name="InfobarTunerState">
+	    <eLabel text="Tuner:" position="237,1022" size="90,38" font="vmreg;33" foregroundColor="white" backgroundColor="vmdarkred" transparent="1" />
+		<widget source="session.TunerInfo" render="FixedLabel" text="A" position="320,1022" size="22,38" font="vmreg;33" foregroundColor="progressbargreen" backgroundColor="vmdarkred" halign="center" valign="center" zPosition="1" transparent="1">
+			<convert type="TunerInfo">TunerUseMask</convert>
+			<convert type="ValueBitTest">1</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.TunerInfo" render="FixedLabel" text="B" position="342,1022" size="22,38" font="vmreg;33" foregroundColor="progressbargreen" backgroundColor="vmdarkred" halign="center" valign="center" zPosition="1" transparent="1">
+			<convert type="TunerInfo">TunerUseMask</convert>
+			<convert type="ValueBitTest">2</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.TunerInfo" render="FixedLabel" text="C" position="364,1022" size="22,38" font="vmreg;33" foregroundColor="progressbargreen" backgroundColor="vmdarkred" halign="center" valign="center" zPosition="1" transparent="1">
+			<convert type="TunerInfo">TunerUseMask</convert>
+			<convert type="ValueBitTest">4</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.TunerInfo" render="FixedLabel" text="D" position="387,1022" size="22,38" font="vmreg;33" foregroundColor="progressbargreen" backgroundColor="vmdarkred" halign="center" valign="center" zPosition="1" transparent="1">
+			<convert type="TunerInfo">TunerUseMask</convert>
+			<convert type="ValueBitTest">8</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="A" position="320,1022" size="22,38" font="vmreg;33" foregroundColor="white" backgroundColor="vmdarkred" halign="center" valign="center" zPosition="2" transparent="1">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">0,0</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="B" position="342,1022" size="22,38" font="vmreg;33" foregroundColor="white" backgroundColor="vmdarkred" halign="center" valign="center" zPosition="2" transparent="1">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">1,1</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="C" position="364,1022" size="22,38" font="vmreg;33" foregroundColor="white" backgroundColor="vmdarkred" halign="center" valign="center" zPosition="2" transparent="1">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">2,2</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="D" position="387,1022" size="22,38" font="vmreg;33" foregroundColor="white" backgroundColor="vmdarkred" halign="center" valign="center" zPosition="2" transparent="1">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">3,3</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+	</screen>
+	<screen name="InfobarProgressBar">
+	    <ePixmap position="center,1016" size="1494,52" pixmap="infobar/infobarprogressbarbackground.png" alphatest="blend" zPosition="-1" />
+		<widget source="session.Event_Now" render="Progress" position="center,1034" size="1070,18" pixmap="infobar/infobarprogressbar.png" transparent="1" zPosition="1" alphatest="blend">
+			<convert type="EventTime">Progress</convert>
+		</widget>
+		<widget source="session.Event_Now" render="Label" position="1522,1022" size="180,38" font="vmreg;33" halign="left" valign="center" foregroundColor="white" backgroundColor="vmdarkred" transparent="1" noWrap="1">
+			<convert type="EventTime">Remaining</convert>
+			<convert type="RemainingToText">InMinutes</convert>
+		</widget>
+	</screen>
+	
+	
+	<screen name="MenuPanel">
+	    <ePixmap pixmap="infobar/menufullscreenbackground.png" position="0,0" size="1920,1080" alphatest="on" zPosition="-1" />
+		<panel name="FullScreenRedHDLogo" />
+		<panel name="FullScreenPIGPanel" />
+		<panel name="FullScreenTimePanel" />
+		<panel name="MenuSourceTitle" />
+	</screen>
+	<screen name="MenuHomeText">
+		<eLabel text="Home" position="255,52" size="255,82" font="vmbold;72" foregroundColor="white" backgroundColor="vmdarkred" halign="left" transparent="1" zPosition="1" />
+	</screen>
+	<screen name="MenuSetupText">
+		<eLabel text="Setup" position="255,52" size="255,82" font="vmbold;72" foregroundColor="white" backgroundColor="vmdarkred" halign="left" transparent="1" zPosition="1" />
+	</screen>
+	<screen name="MenuMyChannelsText">
+		<eLabel text="MyChannels" position="255,52" size="375,82" font="vmbold;72" foregroundColor="white" backgroundColor="vmdarkred" halign="left" transparent="1" zPosition="1" />
+	</screen>
+	<screen name="MenuSourceTitle">
+		<widget source="Title" render="Label" position="210,172" size="900,60" font="vmbold;42" foregroundColor="white" backgroundColor="vmdarkred" transparent="1" />
+	</screen>
+    <screen name="MenuRed1SourcePanel">
+		<ePixmap pixmap="buttons/red.png" position="832,240" size="52,38" alphatest="blend" transparent="1" />
+		<widget source="key_red" render="Label" position="885,240" size="90,38" zPosition="1" font="vmreg;33" foregroundColor="white" backgroundColor="vmdarkred" halign="left" transparent="1" valign="center" noWrap="1" />
+	</screen>
+	<screen name="MenuGreen1SourcePanel">
+		<ePixmap pixmap="buttons/green.png" position="1005,240" size="52,38" alphatest="blend" transparent="1" />
+		<widget source="key_green" render="Label" position="1058,240" size="90,38" zPosition="1" font="vmreg;33" foregroundColor="white" backgroundColor="vmdarkred" halign="left" transparent="1" valign="center" noWrap="1" />
+	</screen>	
+	<screen name="SetupButtonPanel">
+		<ePixmap pixmap="buttons/red.png" position="210,240" size="52,38" alphatest="blend" transparent="1" />
+		<widget source="key_red" render="Label" position="270,240" size="90,38" zPosition="1" font="vmreg;33" foregroundColor="white" backgroundColor="vmdarkred" halign="left" transparent="1" valign="center" noWrap="1" />
+		<ePixmap pixmap="buttons/green.png" position="368,240" size="52,38" alphatest="blend" transparent="1" />
+		<widget source="key_green" render="Label" position="428,240" size="90,38" zPosition="1" font="vmreg;33" foregroundColor="white" backgroundColor="vmdarkred" halign="left" transparent="1" valign="center" noWrap="1" />
+		<widget source="key_yellow" objectTypes="key_yellow,StaticText" render="Pixmap" pixmap="buttons/yellow.png" position="525,240" size="52,38" alphatest="blend" transparent="1">
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="key_yellow" render="Label" position="585,240" size="90,45" objectTypes="key_yellow,StaticText" zPosition="1" font="vmreg;33" halign="left" transparent="1" valign="center" noWrap="1" foregroundColor="white" backgroundColor="vmdarkred" />
+		<widget source="key_blue" objectTypes="key_blue,StaticText" render="Pixmap" pixmap="buttons/blue.png" position="645,240" size="52,38" alphatest="blend" transparent="1">
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="key_blue" render="Label" position="720,240" size="90,45" objectTypes="key_blue,StaticText" zPosition="1" font="vmreg;33" halign="left" transparent="1" valign="center" noWrap="1" foregroundColor="white" backgroundColor="vmdarkred" />
+	</screen>
+	<screen name="MenuMenuButton">
+		<ePixmap pixmap="buttons/key_menu.png" position="128,285" size="52,38" alphatest="blend" transparent="1" zPosition="3" />
+	</screen>
+	<screen name="MenuTextButtonVkey">
+		<widget source="VKeyIcon" render="Pixmap" pixmap="buttons/key_text.png" position="128,375" size="52,38" transparent="1" alphatest="blend" zPosition="3">
+			<convert type="ConditionalShowHide" />
+		</widget>
+	</screen>
+	<screen name="MenuHelpWindow">
+		<widget name="HelpWindow" pixmap="buttons/vkey_icon.png" position="1200,750" size="812,1080" transparent="1" alphatest="blend" zPosition="1" />
+	</screen>
+	<screen name="MenuLISTWidget">
+		<widget name="list" position="210,322" size="900,735" font="vmreg;36" selectionPixmap="selectionbars/SelectionBar_H35x600.png" foregroundColor="white" backgroundColor="vmdarkred" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="3" />
+	    <panel name="MenuAppletListItemHeight35" />
+	</screen>
+	<screen name="MenuCONFIGWidget">
+		<widget name="config" position="210,322" size="900,735" font="vmreg;36" selectionPixmap="selectionbars/SelectionBar_H35x600.png" foregroundColor="white" backgroundColor="vmdarkred" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="3" />
+	    <panel name="MenuAppletConfigItemHeight35" />
+	</screen>
+	<screen name="MenuDESCRIPTIONWidget">
+		<widget name="description" objectTypes="description,Button,Label" position="1170,510" size="675,165" font="vmreg;36" foregroundColor="white" backgroundColor="vmdarkred" halign="center" valign="top" transparent="1" zPosition="1" />
+		<widget source="description" render="Label" objectTypes="description,StaticText" position="1170,510" size="675,165" font="vmreg;36" foregroundColor="white" backgroundColor="vmdarkred" halign="center" valign="top" transparent="1" zPosition="1" />
+	</screen>
+	<screen name="MenuFOOTNOTEWidget">
+		<widget name="footnote" position="1140,1028" size="525,45" font="vmreg;33" foregroundColor="white" backgroundColor="vmdarkred" halign="left" transparent="1" valign="top" zPosition="1" />
+	</screen>	
+	<screen name="MenuAppletListItemHeight35">
+		<applet type="onLayoutFinish" />
+	</screen>
+	<screen name="MenuAppletConfigItemHeight35">
+		<applet type="onLayoutFinish" />
+	</screen>
+	<screen name="InfoBarMovieProgressBar">
+	    <ePixmap position="center,1016" size="1494,52" pixmap="infobar/moviebarprogressbarbackground.png" alphatest="blend" zPosition="-1" />
+		<widget source="session.CurrentService" render="PositionGauge" position="center,1032" size="1066,20" foregroundColor="black" backgroundColor="skygold" pointer="infobar/moviebarprogressbar.png:713,0" transparent="1" zPosition="2" alphatest="blend">
+			<convert type="ServicePosition">Gauge</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="1508,1020" size="180,38" font="vmreg;33" halign="right" valign="center" foregroundColor="white" backgroundColor="vmdarkred" transparent="1" noWrap="1">
+            <convert type="ServicePosition">Remaining</convert>
+        </widget>
+	</screen>
+	
+	
+	<screen name="FullScreenRedHDLogo">
+		<ePixmap pixmap="infobar/logo.png" position="69,45" size="165,99" transparent="1" alphatest="blend" zPosition="-1" />
+	</screen>
+	<screen name="FullScreenPicon2">
+		<widget source="Service" render="Picon" position="1050,45" size="165,99" alphatest="blend" backgroundColor="transparent" transparent="1" zPosition="1">
+			<convert type="ServiceName">Reference</convert>
+		</widget>
+	</screen>
+	<screen name="FullScreenPIGPanel">
+		<eLabel position="1278,0" size="648,380" zPosition="2" foregroundColor="window-bg" backgroundColor="vmgrey" />
+		<widget source="session.VideoPicture" render="Pig" position="1281,0" size="642,376" zPosition="3" backgroundColor="#ff000000" />
+		<eLabel position="1281,338" size="642,38" zPosition="4" backgroundColor="pig-channel-name" />
+		<widget source="session.CurrentService" render="Label" position="1298,336" size="642,38" font="vmreg;33" foregroundColor="white" backgroundColor="pig-channel-name" borderWidth="2" borderColor="black" transparent="1" halign="left" valign="center" noWrap="1" zPosition="5">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+	</screen>
+	<screen name="FullScreenTimePanel">
+		<widget source="global.CurrentTime" render="Label" position="1695,398" size="150,38" font="vmreg;38" foregroundColor="vmlightred" backgroundColor="vmdarkred" halign="right" transparent="1" zPosition="1">
+			<convert type="ClockToText">Format:%H:%M</convert>
+		</widget>
+	</screen>
+    <screen name="FullScreenMenuRed2Panel">
+		<ePixmap pixmap="buttons/red.png" position="202,240" size="52,38" alphatest="blend" transparent="1" />
+		<widget source="key_red" render="Label" position="255,240" size="195,38" zPosition="1" font="vmreg;33" foregroundColor="white" backgroundColor="vmdarkred" halign="left" transparent="1" valign="center" noWrap="1" />
+	</screen>
+	<screen name="FullScreenMenuGreen2Panel">
+		<ePixmap pixmap="buttons/green.png" position="435,240" size="52,38" alphatest="blend" transparent="1" />
+		<widget source="key_green" render="Label" position="480,240" size="210,38" zPosition="1" font="vmreg;33" foregroundColor="white" backgroundColor="vmdarkred" halign="left" transparent="1" valign="center" noWrap="1" />
+	</screen>
+	<screen name="FullScreenMenuYellow2Panel">
+		<ePixmap pixmap="buttons/yellow.png" position="675,240" size="52,38" alphatest="blend" transparent="1" />
+		<widget source="key_yellow" render="Label" position="728,240" size="195,38" zPosition="1" font="vmreg;33" foregroundColor="white" backgroundColor="vmdarkred" halign="left" transparent="1" valign="center" noWrap="1" />
+	</screen>
+	<screen name="FullScreenMenuBlue2Panel">
+		<ePixmap pixmap="buttons/blue.png" position="892,240" size="52,38" alphatest="blend" transparent="1" />
+		<widget source="key_blue" render="Label" position="945,240" size="210,38" zPosition="1" font="vmreg;33" foregroundColor="white" backgroundColor="vmdarkred" halign="left" transparent="1" valign="center" noWrap="1" />
+	</screen>
+
+	</skin>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Enigma TV</title>
+<meta name="viewport" content="width=1920">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; child-src 'self' file:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file:; img-src 'self' file: data: http: https:; media-src http: https: blob:; connect-src 'self' file: http: https:">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="clock.css"></head>
+<body>
+<video id="video" playsinline autoplay></video>
+<div id="black" hidden></div>
+<canvas id="osd" width="1920" height="1080"></canvas>
+<div id="splash">
+<img id="logo" src="runtime/logo.webp" alt="">
+<img id="title" src="runtime/title.webp" alt="Enigma TV">
+<div id="progress"><div id="load"></div></div>
+<div id="task">Запуск…</div><div id="version">0.1.4</div>
+</div>
+<form id="dialog" hidden>
+<label id="label" for="entry"></label>
+<input id="entry" autocomplete="off" spellcheck="false">
+<button>Сохранить</button><button type="button" id="cancel">Отмена</button>
+</form>
+<script src="runtime/catalog.js"></script>
+<script src="webos.js"></script>
+<script src="clock.js"></script>
+<script src="graphics.js"></script>
+<script src="stream-info.js"></script>
+<script src="player.js"></script>
+<script src="runtime/fflate.js"></script>
+<script src="data.js"></script>
+<script src="runtime/enigma.js"></script>
+</body></html>

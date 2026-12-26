@@ -1,0 +1,1000 @@
+<?xml version='1.0' encoding='utf-8'?>
+<skin><output id="0">
+		<resolution xres="1920" yres="1080" bpp="32" />
+	</output>
+	<colors>
+		<color name="foreground" value="#00ffffff" />
+		<color name="background" value="#40000000" />
+		<color name="rds_text_bg" value="#00003258" />
+		<color name="rssviewtop" value="#45005050" />
+		<color name="transparent" value="#ff111111" />
+		<color name="transpBlack" value="#80000000" />
+		<color name="transpWhite" value="#77ffffff" />
+		<color name="transpyellow" value="#33bab329" />
+		<color name="black" value="#00000000" />
+		<color name="dark" value="#00294a6b" />
+		<color name="darkgrey" value="#00999999" />
+		<color name="darkgray" value="#00999999" />
+		<color name="grey" value="#00bbbbbb" />
+		<color name="gray" value="#00bbbbbb" />
+		<color name="orange" value="#00f47d19" />
+		<color name="white" value="#00ffffff" />
+		<color name="blue" value="#000064c7" />										
+		<color name="green" value="#00389416" />									
+		<color name="red" value="#00f23d21" />										
+		<color name="yellow" value="#00e5b243" />									
+		<color name="layer-a-channelselection-foreground" value="#00FFFFFF" />		
+		<color name="layer-a-channelselection-foregroundColorSelected" value="#00FFFFFF" />					
+		<color name="layer-a-channelselection-foreground-ServiceDescription" value="#00BDBDBD" />			
+		<color name="layer-a-channelselection-foreground-ServiceDescriptionSelected" value="#00FFFFFF" />	
+		<color name="layer-a-channelselection-foreground-colorServiceRecorded" value="#00E51400" />			
+		<color name="layer-a-channelselection-foreground-colorServicePseudoRecorded" value="#000000CD" />	
+		<color name="layer-a-channelselection-foreground-colorServiceStreamed" value="#00C3461B" />			
+		<color name="layer-a-channelselection-progressbar" value="#00BDBDBD" />
+		<color name="layer-a-channelselection-progressbarborder" value="#00BDBDBD" />
+		<color name="layer-a-channelselection-primetime" value="#0000E0E0" />
+		<color name="layer-a-channelselection-primetime-selected" value="#0000FFFF" />
+		<color name="layer-a-foreground" value="#00FFFFFF" />						
+		<color name="layer-a-background" value="#1A0F0F0F" />						
+		<color name="layer-a-selection-foreground" value="#00FFFFFF" />				
+		<color name="layer-a-selection-background" value="#1A27408B" />				
+		<color name="layer-a-accent1" value="#00BDBDBD" />							
+		<color name="layer-a-accent2" value="#006E6E6E" />							
+		<color name="layer-a-extendedinfo1" value="#00BDBDBD" />					
+		<color name="layer-a-extendedinfo2" value="#006E6E6E" />					
+		<color name="layer-a-progress" value="#1A27408B" />							
+		<color name="layer-a-underline" value="#00BDBDBD" />						
+		<color name="layer-b-foreground" value="#00FFFFFF" />						
+		<color name="layer-b-background" value="#1A27408B" />						
+		<color name="layer-b-selection-foreground" value="#00FFFFFF" />				
+		<color name="layer-b-selection-background" value="#1A0F0F0F" />				
+		<color name="layer-b-accent1" value="#00BDBDBD" />							
+		<color name="layer-b-accent2" value="#006E6E6E" />							
+		<color name="layer-b-progress" value="#1AFFFFFF" />							
+		<color name="logo-color" value="#00FFFFFF" />								
+		<color name="background-text" value="#34FFFFFF" />							
+		<color name="text-background" value="#67FFFFFF" />							
+		<color name="title-foreground" value="#00FFFFFF" />							
+		<color name="title-background" value="#000F0F0F" />							
+		<color name="epg-eventdescription-foreground" value="#00FFFFFF" />			
+		<color name="epg-eventdescription-background" value="#1A27408B" />			
+		<color name="epg-background" value="#1A0F0F0F" />							
+		<color name="epg-event-foreground" value="#00FFFFFF" />						
+		<color name="epg-event-background" value="#1A0F0F0F" />						
+		<color name="epg-event-now-foreground" value="#00FFFFFF" />					
+		<color name="epg-event-now-background" value="#1A000000" />					
+		<color name="epg-event-selected-foreground" value="#00FFFFFF" />			
+		<color name="epg-event-selected-background" value="#1A27408B" />			
+		<color name="epg-service-foreground" value="#00FFFFFF" />					
+		<color name="epg-service-background" value="#1A0F0F0F" />					
+		<color name="epg-service-now-foreground" value="#00FFFFFF" />				
+		<color name="epg-service-now-background" value="#1A27408B" />				
+		<color name="epg-timeline-foreground" value="#00F0A30A" />					
+		<color name="epg-timeline-background" value="#1A000000" />					
+		<color name="epg-primetime-foreground" value="#00008A00" />					
+		<color name="epg-primetime-background" value="#1A0F0F0F" />					
+		<color name="epg-borderlines" value="#1ABDBDBD" />							
+		<color name="layer-a-title-foreground" value="#00FFFFFF" />					
+		<color name="layer-a-button-foreground" value="#00FFFFFF" />				
+		<color name="layer-a-clock-foreground" value="#00FFFFFF" />					
+		<color name="layer-b-clock-foreground" value="#00FFFFFF" />					
+		<color name="weather-borderlines" value="#00FFFFFF" />						
+		<color name="menubackground" value="#1A0F0F0F" />							
+		<color name="menusymbolbackground" value="#1A27408B" />						
+		<color name="menufont" value="#00FFFFFF" />									
+		<color name="menufontselected" value="#00FFFFFF" />							
+		<color name="infobarbackground" value="#1A0F0F0F" />						
+		<color name="infobarprogress" value="#1A27408B" />							
+		<color name="infobarfont1" value="#00FFFFFF" />								
+		<color name="infobarfont2" value="#00BDBDBD" />								
+		<color name="infobaraccent1" value="#00BDBDBD" />							
+		<color name="infobaraccent2" value="#006E6E6E" />							
+		<color name="scrollbarSlidercolor" value="#00FFFFFF" />
+		<color name="scrollbarSliderbordercolor" value="#0027408B" />
+		<color name="un18080911" value="#18080911" />
+		<color name="un1c202b" value="#001c202b" />
+		<color name="un1f771f" value="#001f771f" />
+		<color name="un240e1014" value="#240e1014" />
+		<color name="un44000000" value="#44000000" />
+		<color name="un444444" value="#00444444" />
+		<color name="un555555" value="#00555555" />
+		<color name="un5678a4" value="#005678a4" />
+		<color name="un56c856" value="#0056c856" />
+		<color name="un666666" value="#00666666" />
+		<color name="un800000" value="#00800000" />
+		<color name="un808888" value="#00808888" />
+		<color name="un9f1313" value="#009f1313" />
+		<color name="unbab329" value="#00bab329" />
+		<color name="und3d3d3" value="#00d3d3d3" />
+		<color name="undcaaaa" value="#00dcaaaa" />
+		<color name="undcdcdc" value="#00dcdcdc" />
+		<color name="unececec" value="#00ececec" />
+		<color name="unf0b400" value="#00f0b400" />
+		<color name="unfcc000" value="#00fcc000" />
+		<color name="unff" value="#000000ff" />
+		<color name="unff00" value="#0000ff00" />
+		<color name="unff0000" value="#00ff0000" />
+		<color name="unff000000" value="#ff000000" />
+		<color name="unff4a3c" value="#00ff4a3c" />
+		<color name="unffff00" value="#00ffff00" />
+		<color name="unffffff" value="#00ffffff" />
+		<color name="colorgradient_imageviewer" value="#FF000000,#00000000,horizontal,true" />
+		<color name="infobarbackground_gradient" value="#1A0F0F0F" />						
+		<color name="layer-a-background_gradient" value="#1A0F0F0F" />						
+		<color name="epg-background_gradient" value="#1A0F0F0F" />							
+	</colors>
+	<fonts>
+		<font filename="MetrixHD_OpenSans-Regular.ttf" name="LCD" scale="100" />
+		<font filename="MetrixHD_OpenSans-Regular.ttf" name="Replacement" scale="100" replacement="1" />
+		<font filename="MetrixHD_OpenSans-Regular.ttf" name="Console" scale="100" />
+		<font filename="MetrixHD_OpenSans-Regular.ttf" name="Fixed" scale="100" />
+		<font filename="MetrixHD_OpenSans-Regular.ttf" name="Arial" scale="100" />
+		<font filename="MetrixHD_OpenSans-Regular.ttf" name="DejaVuSans" scale="100" />
+		<font filename="MetrixHD_OpenSans-Regular.ttf" name="Regular" scale="94" />
+		<font filename="MetrixHD_OpenSans-Regular.ttf" name="RegularLight" scale="94" />
+		<font filename="MetrixHD_OpenSans-Regular.ttf" name="SetrixHD" scale="100" />
+		<font filename="MetrixHD_OpenSans-Regular.ttf" name="MetrixIcons" scale="100" />
+		<font filename="MetrixLogos.ttf" name="MetrixLogos" scale="100" />
+
+	
+		<font filename="MetrixHD_OpenSans-Regular.ttf" name="global_title" scale="100" />				
+		<font filename="MetrixHD_OpenSans-Regular.ttf" name="global_button" scale="90" />				
+		<font filename="OpenSans-Light.ttf" name="global_clock" scale="100" />				
+		<font filename="MetrixHD_OpenSans-Regular.ttf" name="global_weather_bold" scale="100" />	
+		<font filename="OpenSans-Light.ttf" name="global_large" scale="100" />				
+		<font filename="OpenSans-Light.ttf" name="global_large_screen" scale="100" />		
+		<font filename="OpenSans-Light.ttf" name="global_large_menu" scale="100" />			
+		<font filename="MetrixHD_OpenSans-Regular.ttf" name="global_small" scale="94" />		
+		<font filename="MetrixHD_OpenSans-Regular.ttf" name="global_menu" scale="100" />				
+	
+		<font filename="MetrixHD_OpenSans-Regular.ttf" name="screen_label" scale="94" />		
+		<font filename="MetrixHD_OpenSans-Regular.ttf" name="screen_text" scale="94" />		
+		<font filename="MetrixHD_OpenSans-Regular.ttf" name="screen_info" scale="100" />				
+	
+		<font filename="MetrixHD_OpenSans-Regular.ttf" name="epg_event" scale="94" />			
+		<font filename="MetrixHD_OpenSans-Regular.ttf" name="epg_text" scale="94" />			
+		<font filename="MetrixHD_OpenSans-Regular.ttf" name="epg_info" scale="94" />			
+	
+		<font filename="MetrixHD_OpenSans-Regular.ttf" name="infobar_event" scale="100" />				
+		<font filename="MetrixHD_OpenSans-Regular.ttf" name="infobar_text" scale="94" />		
+	
+		<alias name="Body" font="screen_text" size="45" height="45" />
+		<alias name="ChoiceList" font="screen_text" size="45" height="45" />
+		<alias name="Dreamexplorer" font="screen_text" size="45" height="45" />
+		<alias name="SelectionList" font="screen_text" size="45" height="45" />
+		<alias name="ServiceInfo" font="screen_text" size="45" height="45" />
+		<alias name="FileList" font="screen_text" size="45" height="45" />
+		<alias name="FileListMulti" font="screen_text" size="45" height="45" />
+		<alias name="TextNormal" font="screen_text" size="45" height="45" />
+		<alias name="PluginBrowser0" font="screen_text" size="45" height="45" />
+		<alias name="PluginBrowser1" font="screen_text" size="40" />
+		<alias name="PlayList" font="screen_text" size="40" height="45" />
+		<alias name="HelpMenuListExt0" font="screen_text" size="45" height="45" />
+		<alias name="HelpMenuListExt1" font="screen_text" size="40" />
+		<alias name="HelpMenuList" font="screen_text" size="45" height="45" />
+		<alias name="VirtualKeyBoard" font="screen_text" size="63" height="68" />
+	</fonts>
+	<windowstyle type="skinned" id="0">
+		<title offset="8,0" font="global_title;36" />
+		<configList entryLeftOffset="15" headerLeftOffset="5" headerFont="screen_text;28" entryFont="screen_text;28" valueFont="screen_text;27" />
+		<color name="Background" color="layer-a-background" />
+		<color name="LabelForeground" color="layer-a-foreground" />
+		<color name="ListboxBackground" color="layer-a-background" />
+		<color name="ListboxForeground" color="layer-a-foreground" />
+		<color name="ListboxSelectedBackground" color="layer-a-selection-background" />
+		<color name="ListboxSelectedForeground" color="layer-a-foreground" />
+		<color name="ListboxMarkedBackground" color="green" />
+		<color name="ListboxMarkedForeground" color="layer-a-foreground" />
+		<color name="ListboxMarkedAndSelectedBackground" color="blue" />
+		<color name="ListboxMarkedAndSelectedForeground" color="layer-a-foreground" />
+		<color name="WindowTitleForeground" color="title-foreground" />
+		<color name="WindowTitleBackground" color="title-background" />
+		<color name="ScrollbarForeground" color="scrollbarSlidercolor" />
+		<color name="ScrollbarBorder" color="scrollbarSliderbordercolor" />
+		<color name="SliderForeground" color="scrollbarSlidercolor" />
+		<color name="SliderBorder" color="scrollbarSliderbordercolor" />
+
+
+		<borderset name="bsWindow">
+			
+			<pixmap pos="bpTop" filename="MetrixHD/border/50px/0F0F0F.png" />
+			
+			<pixmap pos="bpLeft" filename="MetrixHD/border/5px/0F0F0F.png" />
+			<pixmap pos="bpRight" filename="MetrixHD/border/5px/0F0F0F.png" />
+			
+			<pixmap pos="bpBottom" filename="MetrixHD/border/5px/0F0F0F.png" />
+			
+		</borderset>
+		<borderset name="bsListboxEntry">
+			
+			
+			
+			
+		</borderset>
+
+		
+		<scrolllabel scrollbarWidth="10" scrollbarBorderWidth="1" scrollbarOffset="5" />
+		<listbox scrollbarWidth="10" scrollbarBorderWidth="1" pageSize="0" scrollbarOffset="5" />
+		
+
+	</windowstyle>
+	<screen name="INFOBARKEYSNONVISIBLE">
+			<widget name="key_red" position="158,1200" size="360,45" zPosition="1" valign="center" font="global_button;30" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" transparent="1" />
+			<widget name="key_green" position="592,1200" size="360,45" zPosition="1" valign="center" font="global_button;30" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" transparent="1" />
+			<widget name="key_yellow" position="1028,1200" size="360,45" zPosition="1" valign="center" font="global_button;30" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" transparent="1" />
+			<widget name="key_blue" position="1462,1200" size="360,45" zPosition="1" valign="center" font="global_button;30" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" transparent="1" />
+		</screen>
+
+		<screen name="T_Img_Logo">
+			<widget name="Image" position="1335,255" size="384,384" font="MetrixLogos;375" noWrap="1" transparent="1" foregroundColor="logo-color" valign="center" halign="center" />
+		</screen>
+
+		<screen name="T_Desc_810">
+			<widget name="description" position="1215,585" size="622,330" font="screen_info;30" conditional="description" foregroundColor="layer-b-foreground" halign="center" backgroundColor="layer-b-background" valign="center" transparent="1" />
+		</screen>
+
+		<screen name="T_Title">
+			<widget source="Title" render="Label" position="87,54" size="788,75" noWrap="1" valign="bottom" font="global_title;51" foregroundColor="layer-a-title-foreground" backgroundColor="layer-a-background" halign="left" transparent="1" />
+		</screen>
+
+		<screen name="T_HelpWindow">
+			<widget name="HelpWindow" position="1161,15" size="729,153" zPosition="1" transparent="1" alphatest="blend" />
+		</screen>
+
+		
+		<screen name="T_Col_B_R">
+			<widget source="key_red" render="Pixmap" pixmap="buttons/key_red.png" position="52,952" size="45,60" alphatest="blend" objectTypes="key_red,StaticText" transparent="1">
+				<convert type="ConditionalShowHide" />
+			</widget>
+			<widget source="key_red" render="Label" position="155,957" size="255,45" noWrap="1" zPosition="+1" valign="center" font="global_button;30" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" objectTypes="key_red,StaticText" transparent="1" />
+		</screen>
+		<screen name="T_Col_B_G">
+			<widget source="key_green" render="Pixmap" pixmap="buttons/key_green.png" position="327,952" size="45,60" alphatest="blend" objectTypes="key_green,StaticText" transparent="1">
+				<convert type="ConditionalShowHide" />
+			</widget>
+			<widget source="key_green" render="Label" position="380,957" size="255,45" noWrap="1" zPosition="+1" valign="center" font="global_button;30" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" objectTypes="key_green,StaticText" transparent="1" />
+		</screen>
+		<screen name="T_Col_B_Y">
+			<widget source="key_yellow" render="Pixmap" pixmap="buttons/key_yellow.png" position="602,952" size="45,60" alphatest="blend" objectTypes="key_yellow,StaticText" transparent="1">
+				<convert type="ConditionalShowHide" />
+			</widget>
+			<widget source="key_yellow" render="Label" position="654,957" size="255,45" noWrap="1" zPosition="+1" valign="center" font="global_button;30" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" objectTypes="key_yellow,StaticText" transparent="1" />
+		</screen>
+		<screen name="T_Col_B_B">
+			<widget source="key_blue" render="Pixmap" pixmap="buttons/key_blue.png" position="876,952" size="45,60" alphatest="blend" objectTypes="key_blue,StaticText" transparent="1">
+				<convert type="ConditionalShowHide" />
+			</widget>
+			<widget source="key_blue" render="Label" position="928,957" size="255,45" noWrap="1" zPosition="+1" valign="center" font="global_button;30" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" objectTypes="key_blue,StaticText" transparent="1" />
+		</screen>
+		<screen name="T_Col_B_A">
+			<panel name="T_Col_B_R" />
+			<panel name="T_Col_B_G" />
+			<panel name="T_Col_B_Y" />
+			<panel name="T_Col_B_B" />
+		</screen>
+		
+		<screen name="ScreenTemplateButtonRed_template1">
+			<ePixmap pixmap="buttons/key_red.png" position="52,952" size="45,60" alphatest="blend" objectTypes="key_red,Button,Label" transparent="1" />
+			<widget source="key_red" render="Pixmap" pixmap="buttons/key_red.png" position="52,952" size="45,60" alphatest="blend" objectTypes="key_red,StaticText" transparent="1">
+				<convert type="ConditionalShowHide" />
+			</widget>
+			<widget name="key_red" position="155,957" size="255,45" noWrap="1" zPosition="+1" valign="center" font="global_button;30" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" objectTypes="key_red,Button,Label" transparent="1" />
+			<widget source="key_red" render="Label" position="155,957" size="255,45" noWrap="1" zPosition="+1" valign="center" font="global_button;30" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" objectTypes="key_red,StaticText" transparent="1" />
+		</screen>
+		<screen name="ScreenTemplateButtonGreen_template1">
+			<ePixmap pixmap="buttons/key_green.png" position="327,952" size="45,60" alphatest="blend" objectTypes="key_green,Button,Label" transparent="1" />
+			<widget source="key_green" render="Pixmap" pixmap="buttons/key_green.png" position="327,952" size="45,60" alphatest="blend" objectTypes="key_green,StaticText" transparent="1">
+				<convert type="ConditionalShowHide" />
+			</widget>
+			<widget name="key_green" position="380,957" size="255,45" noWrap="1" zPosition="+1" valign="center" font="global_button;30" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" objectTypes="key_green,Button,Label" transparent="1" />
+			<widget source="key_green" render="Label" position="380,957" size="255,45" noWrap="1" zPosition="+1" valign="center" font="global_button;30" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" objectTypes="key_green,StaticText" transparent="1" />
+		</screen>
+		<screen name="ScreenTemplateButtonYellow_template1">
+			<ePixmap pixmap="buttons/key_yellow.png" position="602,952" size="45,60" alphatest="blend" objectTypes="key_yellow,Button,Label" transparent="1" />
+			<widget source="key_yellow" render="Pixmap" pixmap="buttons/key_yellow.png" position="602,952" size="45,60" alphatest="blend" objectTypes="key_yellow,StaticText" transparent="1">
+				<convert type="ConditionalShowHide" />
+			</widget>
+			<widget name="key_yellow" position="654,957" size="255,45" noWrap="1" zPosition="+1" valign="center" font="global_button;30" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" objectTypes="key_yellow,Button,Label" transparent="1" />
+			<widget source="key_yellow" render="Label" position="654,957" size="255,45" noWrap="1" zPosition="+1" valign="center" font="global_button;30" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" objectTypes="key_yellow,StaticText" transparent="1" />
+		</screen>
+		<screen name="ScreenTemplateButtonBlue_template1">
+			<ePixmap pixmap="buttons/key_blue.png" position="876,952" size="45,60" alphatest="blend" objectTypes="key_blue,Button,Label" transparent="1" />
+			<widget source="key_blue" render="Pixmap" pixmap="buttons/key_blue.png" position="876,952" size="45,60" alphatest="blend" objectTypes="key_blue,StaticText" transparent="1">
+				<convert type="ConditionalShowHide" />
+			</widget>
+			<widget name="key_blue" position="928,957" size="255,45" noWrap="1" zPosition="+1" valign="center" font="global_button;30" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" objectTypes="key_blue,Button,Label" transparent="1" />
+			<widget source="key_blue" render="Label" position="928,957" size="255,45" noWrap="1" zPosition="+1" valign="center" font="global_button;30" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" objectTypes="key_blue,StaticText" transparent="1" />
+		</screen>
+		<screen name="ScreenTemplateAllColorButtons_template1">
+			<panel name="ScreenTemplateButtonRed_template1" />
+			<panel name="ScreenTemplateButtonGreen_template1" />
+			<panel name="ScreenTemplateButtonYellow_template1" />
+			<panel name="ScreenTemplateButtonBlue_template1" />
+		</screen>
+		<screen name="SERVICEICONSMOVIEPLAYER">
+			<ePixmap alphatest="blend" pixmap="icons/ico_dolby_off.png" position="1623,1004" size="51,34" zPosition="1" />
+			<widget alphatest="blend" pixmap="icons/ico_dolby_on.png" position="1623,1004" render="Pixmap" size="51,34" source="session.CurrentService" zPosition="2">
+				<convert type="ServiceInfo">IsMultichannel</convert>
+				<convert type="ConditionalShowHide" />
+			</widget>
+			<widget alphatest="blend" pixmaps="icons/ico_hd_off.png,icons/ico_hd_on.png,icons/ico_uhd_on.png,icons/ico_hd_hdr_on.png,icons/ico_hdr_on.png,icons/ico_hdr10_on.png,icons/ico_hlg_on.png" position="1695,1004" render="Pixmap" size="74,36" source="session.CurrentService" zPosition="2">
+				<convert type="MetrixHDServiceInfo2">VideoInfo</convert>
+			</widget>
+			<ePixmap alphatest="blend" pixmap="icons/ico_format_off.png" position="1790,1004" size="64,34" zPosition="1" />
+			<widget alphatest="blend" pixmap="icons/ico_format_on.png" position="1790,1004" render="Pixmap" size="64,34" source="session.CurrentService" zPosition="2">
+				<convert type="ServiceInfo">IsWidescreen</convert>
+				<convert type="ConditionalShowHide" />
+			</widget>
+				<ePixmap alphatest="blend" pixmap="icons/ico_rec_off.png" position="1532,1005" size="68,34" zPosition="1" />
+			<widget alphatest="blend" pixmap="icons/ico_rec_on.png" position="1532,1005" render="Pixmap" size="68,34" source="session.RecordState" zPosition="2">
+				<convert type="ConditionalShowHide">Blink</convert>
+			</widget>
+		</screen>
+		<screen name="RESOLUTIONMOVIEPLAYER">
+			<widget source="session.CurrentService" render="Label" position="1280,999" size="105,44" font="infobar_text;36" halign="right" valign="center" backgroundColor="infobarbackground" foregroundColor="infobaraccent1" transparent="1">
+				<convert type="ServiceInfo">VideoWidth</convert>
+			</widget>
+			<eLabel text="x" position="1384,999" size="24,44" font="infobar_text;36" halign="center" valign="center" backgroundColor="infobarbackground" foregroundColor="infobaraccent1" transparent="1" />
+			<widget source="session.CurrentService" render="Label" position="1407,999" size="105,44" font="infobar_text;36" halign="left" valign="center" backgroundColor="infobarbackground" foregroundColor="infobaraccent1" transparent="1">
+				<convert type="ServiceInfo">VideoHeight</convert>
+			</widget>
+		</screen>
+		<screen name="MOVIENAME">
+			
+			<widget font="global_large;120" backgroundColor="text-background" foregroundColor="background-text" noWrap="1" position="45,698" render="Label" size="1878,158" source="session.CurrentService" transparent="1" valign="bottom" zPosition="-30">
+				<convert type="MetrixHDExtServiceInfo">ServiceNumberAndName</convert>
+			</widget>
+			
+		</screen>
+		
+		
+		<screen name="CLOCKWIDGET">
+			
+			<eLabel backgroundColor="layer-a-background" position="1614,60" size="246,106" transparent="0" zPosition="-1" />
+			<widget backgroundColor="layer-a-background" foregroundColor="layer-a-clock-foreground" font="global_clock;90" noWrap="1" valign="bottom" halign="center" position="1612,66" render="Label" size="246,105" source="global.CurrentTime" transparent="1">
+				<convert type="ClockToText">Default</convert>
+			</widget>
+			<eLabel backgroundColor="layer-b-background" position="1440,68" size="174,92" transparent="0" zPosition="-2" />
+			<widget backgroundColor="layer-b-background" font="global_small;24" foregroundColor="layer-b-clock-foreground" noWrap="1" valign="bottom" halign="right" position="1444,108" render="Label" size="156,45" source="global.CurrentTime" transparent="1">
+				<convert type="ClockToText">Format:%e %B</convert>
+			</widget>
+			<widget backgroundColor="layer-b-background" font="global_small;24" foregroundColor="layer-b-clock-foreground" valign="bottom" halign="right" noWrap="1" position="1444,63" render="Label" size="156,45" source="global.CurrentTime" transparent="1">
+				<convert type="ClockToText">Format:%A</convert>
+			</widget>
+			
+		</screen>
+		<screen name="CHANNELNAME">
+			
+			<widget font="global_large;120" backgroundColor="text-background" foregroundColor="background-text" noWrap="1" position="45,682" render="Label" size="1878,158" source="session.CurrentService" transparent="1" valign="bottom" zPosition="-30">
+				<convert type="MetrixHDExtServiceInfo">ServiceNumberAndName</convert>
+			</widget>
+			
+		</screen>
+		
+
+		<screen name="INFOBARSTYLEMODERN">
+			
+			<eLabel name="GRADIENT_BACKGROUND" backgroundColor="infobarbackground_gradient" position="0,840" size="1920,240" zPosition="-10" />
+			<widget backgroundColor="infobarbackground" foregroundColor="infobarfont1" font="global_small;28" halign="right" position="1606,846" render="Label" size="112,45" source="session.Event_Now" transparent="1">
+				<convert type="EventTime">StartTime</convert>
+				<convert type="ClockToText">Default</convert>
+			</widget>
+			<eLabel backgroundColor="infobarbackground" foregroundColor="infobarfont1" font="global_small;28" halign="center" position="1729,846" size="22,45" text="-" transparent="1" />
+			<widget backgroundColor="infobarbackground" foregroundColor="infobarfont1" font="global_small;28" halign="right" position="1747,846" render="Label" size="110,45" source="session.Event_Now" transparent="1">
+				<convert type="EventTime">EndTime</convert>
+				<convert type="ClockToText">Default</convert>
+			</widget>
+			<widget backgroundColor="infobarbackground" foregroundColor="infobarfont1" font="global_small;28" halign="right" position="1686,879" render="Label" size="170,45" source="session.Event_Now" transparent="1">
+				<convert type="EventTime">Remaining</convert>
+				<convert type="RemainingToText" />
+			</widget>
+			<eLabel backgroundColor="infobaraccent1" name="new eLabel" position="430,922" size="1426,2" />
+			<widget render="Progress" position="430,920" size="1426,8" source="session.Event_Now" foregroundColor="infobarprogress" transparent="1" zPosition="7">
+				<convert type="EventTime">Progress</convert>
+			</widget>
+			<widget backgroundColor="infobarbackground" font="global_small;27" foregroundColor="infobarfont2" halign="right" noWrap="1" position="1606,930" render="Label" size="112,42" source="session.Event_Next" transparent="1" valign="top">
+				<convert type="EventTime">StartTime</convert>
+				<convert type="ClockToText">Default</convert>
+			</widget>
+			<eLabel backgroundColor="infobarbackground" font="global_small;27" foregroundColor="infobarfont2" halign="center" noWrap="1" position="1729,930" size="22,42" text="-" transparent="1" valign="top" />
+			<widget backgroundColor="infobarbackground" font="global_small;27" foregroundColor="infobarfont2" halign="right" noWrap="1" position="1747,930" render="Label" size="110,42" source="session.Event_Next" transparent="1" valign="top">
+				<convert type="EventTime">EndTime</convert>
+				<convert type="ClockToText">Default</convert>
+			</widget>
+			<widget backgroundColor="infobarbackground" font="global_small;27" foregroundColor="infobarfont2" halign="right" position="1686,960" render="Label" size="170,42" source="session.Event_Next" transparent="1">
+				<convert type="EventTime">Duration</convert>
+				<convert type="ClockToText">InMinutes</convert>
+			</widget>
+			<panel name="InfoBar_Picon" />
+			<panel name="RT_INFOBARSTYLEMODERN" />
+			
+		</screen>
+		<screen name="INFOBARRESOLUTION">
+			
+			<widget source="session.CurrentService" render="Label" position="960,999" size="105,44" font="infobar_text;36" halign="right" valign="center" backgroundColor="infobarbackground" foregroundColor="infobaraccent1" transparent="1">
+				<convert type="ServiceInfo">VideoWidth</convert>
+			</widget>
+			<eLabel text="x" position="1065,999" size="24,44" font="infobar_text;36" halign="center" valign="center" backgroundColor="infobarbackground" foregroundColor="infobaraccent1" transparent="1" />
+			<widget source="session.CurrentService" render="Label" position="1088,999" size="105,44" font="infobar_text;36" halign="left" valign="center" backgroundColor="infobarbackground" foregroundColor="infobaraccent1" transparent="1">
+				<convert type="ServiceInfo">VideoHeight</convert>
+			</widget>
+			
+		</screen>
+		<screen name="INFOBARSNR">
+			
+			<widget source="session.FrontendStatus" render="Label" position="636,999" size="195,44" font="infobar_text;36" valign="center" noWrap="1" backgroundColor="infobarbackground" foregroundColor="infobaraccent1" transparent="1" halign="left">
+				<convert type="FrontendInfo">SNRStream</convert>
+			</widget>
+			
+		</screen>
+		<screen name="INFOBARORBITALPOSITION">
+			
+			<widget source="session.CurrentService" render="Label" position="831,999" size="150,44" font="infobar_text;36" halign="center" valign="center" backgroundColor="infobarbackground" foregroundColor="infobaraccent1" transparent="1">
+				<convert type="ServiceOrbitalPosition" />
+			</widget>
+			
+		</screen>
+		<screen name="INFOBARTUNERINFO-X">
+			
+			<widget position="405,999" source="session.FrontendInfo" render="Label" zPosition="2" size="240,44" font="infobar_text;36" halign="center" transparent="1" valign="center" backgroundColor="infobarbackground" foregroundColor="infobaraccent1">
+				<convert type="FrontendInfo">STRING,10</convert>
+			</widget>
+			
+		</screen>
+#19 Tuner
+		<screen name="INFOBARRECORDSTATE">
+			
+			<ePixmap alphatest="blend" pixmap="/usr/share/enigma2/MetrixHD/icons/ico_rec_off.png" position="1203,1005" size="68,34" zPosition="1" />
+			<widget alphatest="blend" pixmap="/usr/share/enigma2/MetrixHD/icons/ico_rec_on.png" position="1203,1005" render="Pixmap" size="68,34" source="session.RecordState" zPosition="2">
+				<convert type="ConditionalShowHide">Blink</convert>
+			</widget>
+			
+		</screen>
+		<screen name="INFOBARSERVICEINFO">
+			
+			<widget alphatest="blend" pixmap="icons/ico_dab-plus.png" position="368,861" render="Pixmap" size="38,38" source="session.CurrentService" transparent="1" zPosition="5">
+				<convert type="ServiceInfo">IsDAB</convert>
+				<convert type="ConditionalShowHide" />
+			</widget>
+			<ePixmap alphatest="blend" pixmap="icons/ico_hbbtv_off.png" position="1359,1002" size="96,36" zPosition="1" />
+			<widget alphatest="blend" pixmap="icons/ico_hbbtv_on.png" position="1359,1002" render="Pixmap" size="96,36" source="session.CurrentService" zPosition="2">
+				<convert type="ServiceInfo">HasHBBTV</convert>
+				<convert type="ConditionalShowHide" />
+			</widget>
+			<ePixmap alphatest="blend" pixmap="icons/ico_txt_off.png" position="1476,1004" size="45,34" zPosition="1" />
+			<widget alphatest="blend" pixmap="icons/ico_txt_on.png" position="1476,1004" render="Pixmap" size="45,34" source="session.CurrentService" zPosition="2">
+				<convert type="ServiceInfo">HasTelext</convert>
+				<convert type="ConditionalShowHide" />
+			</widget>
+			<ePixmap alphatest="blend" pixmap="icons/ico_dolby_off.png" position="1544,1004" size="51,34" zPosition="1" />
+			<widget alphatest="blend" pixmap="icons/ico_dolby_on.png" position="1544,1004" render="Pixmap" size="51,34" source="session.CurrentService" zPosition="2">
+				<convert type="ServiceInfo">IsMultichannel</convert>
+				<convert type="ConditionalShowHide" />
+			</widget>
+			<widget alphatest="blend" pixmaps="icons/ico_hd_off.png,icons/ico_hd_on.png,icons/ico_uhd_on.png,icons/ico_hd_hdr_on.png,icons/ico_hdr_on.png,icons/ico_hdr10_on.png,icons/ico_hlg_on.png" position="1616,1004" render="Pixmap" size="74,36" source="session.CurrentService" zPosition="2">
+				<convert type="MetrixHDServiceInfo2">VideoInfo</convert>
+			</widget>
+			<ePixmap alphatest="blend" pixmap="icons/ico_format_off.png" position="1710,1004" size="64,34" zPosition="1" />
+			<widget alphatest="blend" pixmap="icons/ico_format_on.png" position="1710,1004" render="Pixmap" size="64,34" source="session.CurrentService" zPosition="2">
+				<convert type="ServiceInfo">IsWidescreen</convert>
+				<convert type="ConditionalShowHide" />
+			</widget>
+			<ePixmap alphatest="blend" pixmap="icons/ico_crypt_off.png" position="1800,1004" size="56,34" zPosition="1" />
+			<widget alphatest="blend" pixmap="icons/ico_crypt_on.png" position="1800,1004" render="Pixmap" size="56,34" source="session.CurrentService" zPosition="2">
+				<convert type="ServiceInfo">IsCrypted</convert>
+				<convert type="ConditionalShowHide" />
+			</widget>
+			<widget alphatest="blend" pixmap="icons/ico_softcsa.png" position="1800,1004" render="Pixmap" size="56,34" source="session.CurrentService" zPosition="3">
+				<convert type="ServiceInfo">IsSoftCSA</convert>
+				<convert type="ConditionalShowHide" />
+			</widget>
+			
+		</screen>
+		<screen name="INFOBAREPGWIDGET_Layer-1">
+			<eLabel backgroundColor="layer-a-background" name="NowBG" position="90,222" size="870,564" zPosition="-1" />
+			<eLabel backgroundColor="layer-b-background" name="NextBG" position="960,261" size="870,492" zPosition="-1" />
+		</screen>
+		<screen name="INFOBAREPGWIDGET">
+			
+			<widget backgroundColor="layer-a-background" foregroundColor="layer-a-accent1" font="epg_event;39" halign="left" noWrap="1" position="105,720" render="Label" size="832,52" source="session.Event_Now" transparent="1" valign="bottom" zPosition="2">
+				<convert type="EventName">Name</convert>
+			</widget>
+			<widget backgroundColor="layer-b-background" foregroundColor="layer-b-accent1" font="epg_event;39" halign="left" noWrap="1" position="982,687" render="Label" size="832,52" source="session.Event_Next" transparent="1" valign="bottom" zPosition="2">
+				<convert type="EventName">Name</convert>
+			</widget>
+			<panel name="RTSB_Infobarepgwidget_description" />
+			<panel name="INFOBAREPGWIDGET_Layer" />
+			
+		</screen>
+
+		<screen name="CLOCKWIDGET_2layer-1">
+			<widget source="global.CurrentTime" render="Label" position="978,45" size="210,90" font="global_clock;75" noWrap="1" halign="center" valign="bottom" foregroundColor="layer-a-clock-foreground" backgroundColor="layer-a-background" transparent="1">
+				<convert type="ClockToText">Default</convert>
+			</widget>
+			<widget source="global.CurrentTime" render="Label" position="768,45" size="210,40" font="global_small;24" noWrap="1" halign="right" valign="bottom" foregroundColor="layer-a-clock-foreground" backgroundColor="layer-a-background" transparent="1">
+				<convert type="ClockToText">Format:%A</convert>
+			</widget>
+			<widget source="global.CurrentTime" render="Label" position="768,81" size="210,40" font="global_small;24" noWrap="1" halign="right" valign="bottom" foregroundColor="layer-a-clock-foreground" backgroundColor="layer-a-background" transparent="1">
+				<convert type="ClockToText">Format:%e %b</convert>
+			</widget>
+		</screen>
+		<screen name="template1_2layer-1">
+			<panel name="ul-layer1_2" />
+			<eLabel name="layer1" position="60,38" zPosition="-10" size="1132,975" backgroundColor="layer-a-background" />
+			<eLabel name="layer2" position="1192,90" zPosition="-10" size="668,870" backgroundColor="layer-b-background" />
+			<panel name="CLOCKWIDGET_2layer-1" />
+			<panel name="SKINPART_screens" />
+		</screen>
+		<screen name="MENUCLOCKWIDGET_screen_pos265_410_size_340_70">
+			
+			<eLabel position="398,615" zPosition="-1" size="510,105" backgroundColor="layer-a-background" transparent="0" />
+			<widget source="global.CurrentTime" render="Label" position="622,620" size="285,105" font="global_clock;90" noWrap="1" halign="center" foregroundColor="layer-a-clock-foreground" backgroundColor="layer-a-background" transparent="1" valign="bottom">
+				<convert type="ClockToText">Default</convert>
+			</widget>
+			<widget source="global.CurrentTime" render="Label" position="398,666" size="225,45" font="global_clock;30" noWrap="1" halign="right" foregroundColor="layer-a-clock-foreground" backgroundColor="layer-a-background" transparent="1" valign="bottom">
+				<convert type="ClockToText">Format:%e %B</convert>
+			</widget>
+			<widget source="global.CurrentTime" render="Label" position="398,621" size="225,45" font="global_clock;30" noWrap="1" halign="right" foregroundColor="layer-a-clock-foreground" backgroundColor="layer-a-background" transparent="1" valign="bottom">
+				<convert type="ClockToText">Format:%A</convert>
+			</widget>
+			
+		</screen>
+		
+
+		<screen name="MenuButtons_template_greenold">
+			<ePixmap pixmap="buttons/key_green.png" position="672,0" size="45,30" alphatest="blend" />
+			<widget name="green" position="724,0" size="255,33" zPosition="1" valign="center" font="global_button;27" halign="left" noWrap="1" foregroundColor="layer-a-button-foreground" backgroundColor="menubackground" transparent="1" />
+		</screen>
+
+		<screen name="MenuButtons_template_yellowold">
+			<ePixmap pixmap="buttons/key_yellow.png" position="946,0" size="45,30" alphatest="blend" />
+			<widget name="yellow" position="999,0" size="255,33" zPosition="1" valign="center" font="global_button;27" halign="left" noWrap="1" foregroundColor="layer-a-button-foreground" backgroundColor="menubackground" transparent="1" />
+		</screen>
+
+		<screen name="MenuButtons_template_blueold">
+			<ePixmap pixmap="buttons/key_blue.png" position="1221,0" size="45,30" alphatest="blend" />
+			<widget name="blue" position="1274,0" size="255,33" zPosition="1" valign="center" font="global_button;27" halign="left" noWrap="1" foregroundColor="layer-a-button-foreground" backgroundColor="menubackground" transparent="1" />
+		</screen>
+
+		<screen name="MenuButtons_template_red">
+			<widget source="key_red" render="Pixmap" pixmap="buttons/key_red.png" position="398,0" size="45,30" alphatest="blend">
+ 				<convert type="ConditionalShowHide" />
+	 		</widget>
+			<widget source="key_red" render="Label" position="450,0" size="255,33" zPosition="1" valign="center" font="global_button;27" halign="left" noWrap="1" foregroundColor="layer-a-button-foreground" backgroundColor="menubackground" transparent="1">
+				<convert type="ConditionalShowHide" />
+			</widget>
+		</screen>
+
+		<screen name="MenuButtons_template_green">
+			<widget source="key_green" render="Pixmap" pixmap="buttons/key_green.png" position="672,0" size="45,30" alphatest="blend">
+ 				<convert type="ConditionalShowHide" />
+	 		</widget>
+			<widget source="key_green" render="Label" position="724,0" size="255,33" zPosition="1" valign="center" font="global_button;27" halign="left" noWrap="1" foregroundColor="layer-a-button-foreground" backgroundColor="menubackground" transparent="1">
+				<convert type="ConditionalShowHide" />
+			</widget>
+		</screen>
+
+		<screen name="MenuButtons_template_yellow">
+			<widget source="key_yellow" render="Pixmap" pixmap="buttons/key_yellow.png" position="946,0" size="45,30" alphatest="blend">
+ 				<convert type="ConditionalShowHide" />
+	 		</widget>
+			<widget source="key_yellow" render="Label" position="999,0" size="255,33" zPosition="1" valign="center" font="global_button;27" halign="left" noWrap="1" foregroundColor="layer-a-button-foreground" backgroundColor="menubackground" transparent="1">
+				<convert type="ConditionalShowHide" />
+			</widget>
+		</screen>
+
+		<screen name="MenuButtons_template_blue">
+			<widget source="key_blue" render="Pixmap" pixmap="buttons/key_blue.png" position="1221,0" size="45,30" alphatest="blend">
+ 				<convert type="ConditionalShowHide" />
+	 		</widget>
+			<widget source="key_blue" render="Label" position="1274,0" size="255,33" zPosition="1" valign="center" font="global_button;27" halign="left" noWrap="1" foregroundColor="layer-a-button-foreground" backgroundColor="menubackground" transparent="1">
+				<convert type="ConditionalShowHide" />
+			</widget>
+		</screen>
+
+		<screen name="MenuButtons_template">
+			<eLabel backgroundColor="menubackground" position="0,0" size="1920,33" transparent="0" zPosition="-1" />
+			<panel name="MenuButtons_template_red" conditional="key_red" />
+			<panel name="MenuButtons_template_greenold" conditional="green" />
+			<panel name="MenuButtons_template_green" conditional="key_green" />
+			<panel name="MenuButtons_template_yellowold" conditional="yellow" />
+			<panel name="MenuButtons_template_yellow" conditional="key_yellow" />
+			<panel name="MenuButtons_template_blueold" conditional="blue" />
+			<panel name="MenuButtons_template_blue" conditional="key_blue" />
+		</screen>
+
+		<screen name="MENU_template-1">
+			<eLabel position="968,76" zPosition="-11" size="843,837" backgroundColor="menubackground" transparent="0" />
+			<eLabel position="396,76" zPosition="-1" size="510,480" backgroundColor="menusymbolbackground" transparent="0" />
+			<widget source="menu" render="Listbox" position="968,90" size="843,810" foregroundColor="menufont" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="menufontselected" scrollbarMode="showNever" enableWrapAround="1" transparent="1">
+				<templates>
+					<template name="Default" fonts="global_menu;29,global_menu;28,global_menu;27,MetrixLogos;40" itemWidth="580" itemHeight="81">
+						<mode name="default" itemHeight="75">
+							<text index="0" position="30,3" size="810,75" font="0" verticalAlignment="center" horizontalAlignment="left" />
+						</mode>
+						<mode name="text">
+							<text index="3" position="30,3" size="810,75" font="0" verticalAlignment="center" horizontalAlignment="left" />
+						</mode>
+						<mode name="number">
+							<text index="2" position="30,3" size="45,75" font="1" verticalAlignment="center" horizontalAlignment="left" />
+							<text index="3" position="75,3" size="765,75" font="1" verticalAlignment="center" horizontalAlignment="left" />
+						</mode>
+						<mode name="image">
+							<text index="Image" position="30,6" size="75,75" font="3" horizontalAlignment="center" verticalAlignment="center" />
+							<text index="3" position="112,3" size="728,75" font="1" verticalAlignment="center" horizontalAlignment="left" />
+						</mode>
+						<mode name="both">
+							<text index="Image" position="30,6" size="75,75" font="3" horizontalAlignment="center" verticalAlignment="center" />
+							<text index="2" position="112,3" size="45,75" font="2" verticalAlignment="center" horizontalAlignment="left" />
+							<text index="3" position="150,3" size="698,75" font="2" verticalAlignment="center" horizontalAlignment="left" />
+						</mode>
+					</template>
+				</templates>
+			</widget>
+
+			<panel name="MENUCLOCKWIDGET_screen_pos265_410_size_340_70" />
+			<widget source="description" render="Label" position="398,750" size="510,165" conditional="description" font="SetrixHD;27" valign="center" halign="center" foregroundColor="layer-a-clock-foreground" backgroundColor="layer-a-background">
+				<convert type="MetrixMenuDescription" />
+			</widget>
+			<panel name="SKINPART_menu" />
+		</screen>
+				
+		
+	<screen name="CHANNELSELECTION-TOP">
+	</screen>
+	<screen name="CHANNELSELECTION-Title-1">
+		<panel name="CHANNELSELECTION-TOP" />
+		<panel name="T_Title" />
+	</screen>
+	<screen name="CHANNELSELECTION-Event-1">
+		<panel name="CHANNELSELECTION-Title-1" />
+		<widget source="ServiceEvent" render="Label" position="1230,120" size="592,98" font="epg_event;24" backgroundColor="layer-b-background" foregroundColor="layer-b-foreground" transparent="0" halign="center" valign="center">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="1264,228" size="96,38" font="screen_text;28" backgroundColor="layer-b-background" foregroundColor="layer-b-foreground" transparent="0" halign="right" valign="center">
+			<convert type="EventTime">StartTime</convert>
+			<convert type="ClockToText">Format:%H:%M</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="1692,228" size="116,38" font="screen_text;28" backgroundColor="layer-b-background" foregroundColor="layer-b-foreground" transparent="0" valign="center">
+			<convert type="EventTime">EndTime</convert>
+			<convert type="ClockToText">Format:%H:%M</convert>
+		</widget>
+		<eLabel position="1371,248" size="309,2" backgroundColor="layer-b-accent1" />
+		<widget source="ServiceEvent" render="Progress" position="1371,244" size="309,8" foregroundColor="layer-b-progress" transparent="1" zPosition="1">
+			<convert type="EventTime">Progress</convert>
+		</widget>
+		<panel name="template1_2layer" />
+		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="SKINPART_channelselection-1" />
+	</screen>
+
+	<screen name="CHANNELSELECTION-1">
+		<panel name="CHANNELSELECTION-Event-1" />
+		<panel name="RTSB_ChannelSelection-1_list_plus_description" />
+		<widget source="ServiceEvent" render="MetrixHDSingleEpgList" position="1238,726" size="578,168" font="epg_info;27" backgroundColor="layer-b-background" foregroundColor="layer-b-accent1" transparent="0" />
+	</screen>
+	
+	<screen name="SKINPART_menu">
+		
+	</screen>
+	<screen name="SKINPART_screens">
+		
+	</screen>
+	<screen name="SKINPART_infobar">
+		
+	</screen>
+	<screen name="SKINPART_secondinfobar">
+		
+	</screen>
+	<screen name="SKINPART_channelselection">
+		
+	</screen>
+	<screen name="SKINPART_channelselection-1">
+		
+	</screen>
+	<screen name="SKINPART_movieplayer">
+		
+	</screen>
+	<screen name="SkinDesign-s">
+		
+		
+		
+		
+		
+		
+	</screen>
+	<screen name="SkinDesign-m">
+		
+		
+		
+		
+		
+		
+	</screen>
+
+	<screen name="ul-layer1_2">
+		
+	</screen>
+	<screen name="ul-layer1_2_overlay">
+		<eLabel name="underline" position="60,132" size="1132,2" backgroundColor="layer-a-background" zPosition="0" />
+	</screen>
+	<screen name="template1_2layer">
+		<panel name="SkinDesign-s" />
+		<panel name="template1_2layer-1" />
+	</screen>
+	<screen name="INFOBAREPGWIDGET_Layer">
+		<panel name="INFOBAREPGWIDGET_Layer-1" />
+	</screen>
+	<screen name="T_B_OK">
+		<ePixmap position="1568,900" size="122,60" zPosition="10" pixmap="buttons/ok.png" transparent="1" alphatest="blend" />
+	</screen>
+	<screen name="T_B_EXIT">
+		<ePixmap position="1710,900" size="122,60" zPosition="10" pixmap="buttons/key_exit.png" transparent="1" alphatest="blend" />
+	</screen>
+	<screen name="T_B_MENU">
+		<ePixmap position="1425,900" size="122,60" zPosition="10" pixmap="buttons/menu.png" transparent="1" alphatest="blend" />
+	</screen>
+	<screen name="ime-buttons_template1">
+		<ePixmap position="1425,900" size="122,60" zPosition="10" pixmap="buttons/info.png" transparent="1" alphatest="blend" />
+		<ePixmap position="1568,900" size="122,60" zPosition="10" pixmap="buttons/menu.png" transparent="1" alphatest="blend" />
+		<panel name="T_B_EXIT" />
+	</screen>
+	<screen name="_oe-buttons_template1">
+		<panel name="T_B_OK" />
+		<panel name="T_B_EXIT" />
+	</screen>
+	<screen name="moe-buttons_template1">
+		<panel name="T_B_MENU" />
+		<panel name="T_B_OK" />
+		<panel name="T_B_EXIT" />
+	</screen>
+	<screen name="toe-buttons_template1">
+		<ePixmap position="1425,900" size="122,60" zPosition="10" pixmap="buttons/text.png" transparent="1" alphatest="blend" />
+		<panel name="T_B_OK" />
+		<panel name="T_B_EXIT" />
+	</screen>
+	<screen name="MENU_template_title">
+	</screen>
+
+	<screen name="MENU_template">
+		<panel name="SkinDesign-m" />
+		<panel name="MENU_template-1" />
+		<panel name="MENU_template_title" />
+	</screen>
+	<screen name="IB_XPicon">
+
+		<widget alphatest="blend" position="50,861" size="330,198" render="MetrixHDXPicon" source="session.CurrentService" transparent="1" zPosition="4">
+			<convert type="ServiceName">Reference</convert>
+		</widget>
+	</screen>
+
+	<screen name="InfoBar_Picon">
+		<panel name="IB_XPicon" />
+	</screen>
+
+	<screen name="RTSB_EPGselectionMulti_description">
+		<widget source="Event" render="MetrixHDRunningText" options="movetype=none,startdelay=600,steptime=60,direction=top,startpoint=0,wrap=1,always=0,repeat=2,oneshot=1" position="1238,120" size="578,784" font="epg_info;28" backgroundColor="layer-b-background" foregroundColor="layer-b-foreground" transparent="1" valign="top" condition="!config.plugins.e2mdb.epgMetaEnabled.value">
+			<convert type="EventName">FullDescription</convert>
+		</widget>
+		<widget source="Event" render="MetrixHDRunningText" options="movetype=none,startdelay=600,steptime=60,direction=top,startpoint=0,wrap=1,always=0,repeat=2,oneshot=1" position="1238,120" size="578,784" font="epg_info;28" backgroundColor="layer-b-background" foregroundColor="layer-b-foreground" transparent="1" valign="top" condition="config.plugins.e2mdb.epgMetaEnabled.value">
+			<convert type="E2MDBEventInfo">AdvDescription</convert>
+		</widget>
+	</screen>
+	<screen name="RTSB_EPGSelection_description">
+		<panel name="RTSB_EPGselectionMulti_description" />
+	</screen>
+	<screen name="RTSB_ChannelList_StandardList_LEFT">
+		<widget name="list" position="105,150" size="1050,792" listMarginLeft="5" listMarginRight="5" scrollbarMode="showNever" fieldMargins="8" itemsDistances="8" progressbarHeight="12" progressBarWidth="75" progressbarBorderWidth="1" colorServiceRecorded="layer-a-channelselection-foreground-colorServiceRecorded" colorServicePseudoRecorded="layer-a-channelselection-foreground-colorServicePseudoRecorded" colorServiceStreamed="layer-a-channelselection-foreground-colorServiceStreamed" colorServiceDescription="layer-a-channelselection-foreground-ServiceDescription" colorServiceDescriptionSelected="layer-a-channelselection-foreground-ServiceDescriptionSelected" colorEventProgressbar="layer-a-channelselection-progressbar" colorEventProgressbarBorder="layer-a-channelselection-progressbarborder" colorEventProgressbarBorderSelected="layer-a-channelselection-foregroundColorSelected" foregroundColorServiceNotAvail="#00555555" serviceItemHeight="45" serviceNumberFont="epg_event;33" serviceNameFont="epg_event;33" serviceInfoFont="epg_text;30" progressInfoFont="epg_info;27" transparent="0" backgroundColor="layer-a-background" foregroundColor="layer-a-channelselection-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-channelselection-foregroundColorSelected" />
+	</screen>
+
+	<screen name="RTSB_ChannelSelection-1_list_plus_description">
+		<panel name="RTSB_ChannelList_StandardList_LEFT" />
+		<widget source="ServiceEvent" render="MetrixHDRunningText" options="movetype=none,startdelay=600,steptime=60,direction=top,startpoint=0,wrap=1,always=0,repeat=2,oneshot=1" position="1238,292" size="578,429" font="epg_info;27" backgroundColor="layer-b-background" foregroundColor="layer-b-foreground" transparent="0" halign="left" valign="top">
+			<convert type="EventName">FullDescription</convert>
+		</widget>
+	</screen>
+
+	<screen name="RTSB_Infobarepgwidget_description">
+		<widget source="session.Event_Now" render="MetrixHDRunningText" options="movetype=none,startdelay=600,steptime=60,direction=top,startpoint=0,wrap=1,always=0,repeat=2,oneshot=1" size="832,472" position="105,237" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" font="epg_info;30" halign="left" transparent="1" zPosition="1">
+			<convert type="EventName">FullDescription</convert>
+		</widget>
+		<widget source="session.Event_Next" render="MetrixHDRunningText" options="movetype=none,startdelay=600,steptime=60,direction=top,startpoint=0,wrap=1,always=0,repeat=2,oneshot=1" size="832,398" position="982,276" backgroundColor="layer-b-background" foregroundColor="layer-b-foreground" font="epg_info;30" halign="left" transparent="1" zPosition="1">
+			<convert type="EventName">FullDescription</convert>
+		</widget>
+	</screen>
+
+	<screen name="RT_MoviePlayer_2">
+		<widget source="session.CurrentService" render="MetrixHDRunningText" options="movetype=none,startdelay=900,steptime=1,step=3,direction=left,startpoint=0,wrap=1,always=0,repeat=2,oneshot=1" position="280,852" size="1395,84" font="infobar_event;40" valign="center" noWrap="1" backgroundColor="infobarbackground" transparent="1">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+	</screen>
+	<screen name="RT_INFOBARSTYLEMODERN">
+		<widget backgroundColor="infobarbackground" render="MetrixHDRunningText" options="movetype=none,startdelay=900,steptime=1,step=3,direction=left,startpoint=0,wrap=1,always=0,repeat=2,oneshot=1" foregroundColor="infobarfont1" font="infobar_event;40" halign="left" noWrap="1" position="429,837" size="1208,84" source="session.Event_Now" transparent="1" valign="center">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<widget backgroundColor="infobarbackground" render="MetrixHDRunningText" options="movetype=none,startdelay=900,steptime=1,step=3,direction=left,startpoint=0,wrap=1,always=0,repeat=2,oneshot=1" font="infobar_event;35" foregroundColor="infobarfont2" halign="left" noWrap="1" position="429,926" size="1208,84" source="session.Event_Next" transparent="1" valign="top">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<widget backgroundColor="infobarbackground" render="MetrixHDRunningText" options="movetype=none,startdelay=900,steptime=1,step=3,direction=left,startpoint=0,wrap=1,always=0,repeat=2,oneshot=1" foregroundColor="infobarfont1" font="infobar_event;48" halign="left" noWrap="1" position="429,837" size="1208,84" source="RdsDecoder" transparent="1" valign="center" zPosition="5">
+			<convert type="RdsInfo">RadioTextIfNoEvent</convert>
+		</widget>
+		<widget backgroundColor="infobarbackground" render="MetrixHDRunningText" options="movetype=none,startdelay=900,steptime=1,step=3,direction=left,startpoint=0,wrap=1,always=0,repeat=2,oneshot=1" foregroundColor="infobarfont2" font="infobar_event;36" halign="left" noWrap="1" position="429,930" size="1208,63" source="RdsDecoder" transparent="1" valign="top" zPosition="5">
+			<convert type="RdsInfo">RtpTextIfNoEvent</convert>
+		</widget>
+	</screen>
+
+
+	<screen name="MenuButtons">
+		<panel name="MenuButtons_template" />
+	</screen>
+
+<screen name="InfoBar" backgroundColor="transparent" flags="wfNoBorder" position="0,0" size="1920,1080" title="InfoBar">
+		<panel name="INFOBARKEYSNONVISIBLE" />
+		<panel name="INFOBARSTYLEMODERN" />
+		<panel name="CLOCKWIDGET" />
+		<panel name="CHANNELNAME" />
+		<panel name="INFOBARSERVICEINFO" />
+		<panel name="INFOBARRECORDSTATE" />
+		<panel name="INFOBARRESOLUTION" />
+		<panel name="INFOBARSNR" />
+		<panel name="INFOBARTUNERINFO-X" />
+		
+		
+		
+		<panel name="SKINPART_infobar" />
+
+	<widget source="session.Event_Now" render="Pixmap" position="1680,502" size="210,300" zPosition="210" alphatest="blend" scaleFlags="centerScaled" backgroundColor="#000000" transparent="1" condition="config.plugins.e2mdb.epgMetaEnabled.value">
+			<convert type="E2MDBEventInfo">Cover</convert>
+	</widget>
+
+	</screen>
+	<screen name="SecondInfoBar" backgroundColor="transparent" flags="wfNoBorder" position="0,0" size="1920,1080" title="SecondInfoBar">
+		<panel name="INFOBARKEYSNONVISIBLE" />
+		<panel name="INFOBARSTYLEMODERN" />
+		<panel name="CLOCKWIDGET" />
+		<panel name="INFOBARSERVICEINFO" />
+		<panel name="INFOBARRECORDSTATE" />
+		<panel name="INFOBARRESOLUTION" />
+		<panel name="INFOBARSNR" />
+		<panel name="INFOBARTUNERINFO-X" />
+		<panel name="INFOBAREPGWIDGET" />
+		
+		<panel name="SKINPART_secondinfobar" />
+	</screen>
+<screen name="ChannelSelection" position="0,0" size="1920,1080" title="Channel Selection" flags="wfNoBorder" backgroundColor="transparent">
+		<panel name="CHANNELSELECTION-1" />
+		<panel name="SKINPART_channelselection" />
+	</screen>
+	<screen name="Menu" position="0,0" size="1920,1080" title="Main menu" flags="wfNoBorder" backgroundColor="transparent">
+		<panel name="MENU_template" />
+		<eLabel text="&#xE9B6;" position="465,120" size="384,384" font="MetrixLogos;375" noWrap="1" transparent="1" foregroundColor="layer-a-foreground" valign="center" halign="center" />
+	</screen>
+	
+	<screen name="setup_common">
+		<panel name="T_Title" />
+		<widget name="config" position="105,150" size="1050,765" itemHeight="45" font="screen_text;30" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
+		<panel name="T_Desc_810" />
+		<panel name="T_HelpWindow" />
+		<widget name="footnote" position="105,915" size="1050,38" font="screen_text;24" halign="right" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
+		<panel name="template1_2layer" />
+		<panel name="T_Col_B_A" />
+	</screen>
+	<screen name="Setup" position="0,0" size="1920,1080" title="Setup" flags="wfNoBorder" backgroundColor="transparent">
+		<panel name="setup_common" />
+		<panel name="T_Img_Logo" />
+	</screen>
+	<screen name="NumberZap" position="center,center" size="390,120" title="QuickZap" flags="wfNoBorder" backgroundColor="transparent">
+		<eLabel name="a" position="8,8" size="225,105" backgroundColor="layer-a-background" zPosition="-10" />
+		<eLabel name="b" position="232,15" size="150,90" backgroundColor="layer-b-background" zPosition="-10" />
+		<widget name="channel" position="8,30" size="225,60" font="screen_info;45" halign="center" valign="bottom" backgroundColor="layer-a-background" foregroundColor="layer-a-accent1" conditional="channel" />
+		<widget name="serviceLabel" position="8,30" size="225,60" font="screen_info;45" halign="center" valign="bottom" backgroundColor="layer-a-background" foregroundColor="layer-a-accent1" conditional="serviceLabel" />
+		<widget name="number" position="232,39" size="150,60" halign="center" valign="bottom" font="screen_info;60" backgroundColor="layer-b-background" foregroundColor="layer-b-foreground" conditional="number" />
+		<widget name="serviceNumber" position="232,39" size="150,60" halign="center" valign="bottom" font="screen_info;60" backgroundColor="layer-b-background" foregroundColor="layer-b-foreground" conditional="serviceNumber" />
+	</screen>
+	<screen name="ChoiceBoxBase" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="transparent">
+		<widget source="windowtitle" render="Label" position="87,54" foregroundColor="layer-a-title-foreground" size="788,75" noWrap="1" valign="bottom" font="global_title;51" backgroundColor="layer-a-background" transparent="1" />
+		<widget source="Title" render="Label" position="105,150" size="1050,45" noWrap="0" font="screen_text;36" transparent="1" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" />
+		<widget name="list" position="105,225" size="1050,702" itemHeight="54" font="screen_text;30" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
+		<widget name="text" position="1215,585" size="622,330" font="screen_info;30" conditional="text" foregroundColor="layer-b-foreground" halign="center" backgroundColor="layer-b-background" valign="center" transparent="1" />
+		<panel name="template1_2layer" />
+	</screen>
+	<screen name="ChoiceBox" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="transparent">
+		<panel name="ChoiceBoxBase" />
+		<panel name="T_Img_Logo" />
+	</screen>
+	<screen name="EPGSelection" position="0,0" size="1920,1080" title="EPG Selection" flags="wfNoBorder" backgroundColor="transparent">
+		<panel name="ul-layer1_2_overlay" />
+
+		<widget alphatest="blend" position="105,75" render="MetrixHDXPicon" size="330,198" source="Service" transparent="1" zPosition="2" condition="!config.plugins.e2mdb.epgMetaEnabled.value">
+			<convert type="ServiceName">Reference</convert>
+		</widget>
+
+		<widget source="Event" render="Pixmap" position="105,75" size="330,198" alphatest="blend" scaleFlags="centerScaled" backgroundColor="#000000" transparent="1" zPosition="2" condition="config.plugins.e2mdb.epgMetaEnabled.value">
+			<convert type="E2MDBEventInfo">ImageOrPicon</convert>
+		</widget>
+		<widget source="Event" render="Label" position="450,68" size="750,75" font="global_title;45" foregroundColor="layer-a-title-foreground" backgroundColor="layer-a-background" transparent="1" condition="config.plugins.e2mdb.epgMetaEnabled.value">
+			<convert type="E2MDBEventInfo">Genres</convert>
+		</widget>
+
+		<widget source="Service" render="Label" position="435,180" size="750,75" valign="bottom" font="global_title;51" halign="center" foregroundColor="layer-a-title-foreground" backgroundColor="layer-a-background" transparent="1">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		<widget name="list" position="105,300" size="1050,630" itemHeight="45" EventFontSingle="epg_text;20" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" EntryForegroundColor="layer-a-foreground" EntryForegroundColorSelected="layer-a-selection-foreground" EntryForegroundColorNow="layer-a-accent1" EntryForegroundColorNowSelected="layer-a-selection-foreground" EntryForegroundColorPast="layer-a-accent2" EntryForegroundColorPastSelected="layer-a-selection-foreground" scrollbarMode="showOnDemand" enableWrapAround="1" transparent="0" />
+		<panel name="RTSB_EPGSelection_description" />
+		<panel name="template1_2layer" />
+		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<eLabel position="928,998" size="255,15" zPosition="2" backgroundColor="layer-a-background" />
+		<widget name="lab1" position="15,158" size="938,52" font="Regular;36" halign="center" valign="center" zPosition="20" foregroundColor="layer-a-foreground" backgroundColor="epg-background" transparent="1" conditional="lab1" />
+		<widget name="number" position="15,158" size="938,52" font="Regular;36" halign="center" valign="center" zPosition="20" foregroundColor="layer-a-foreground" backgroundColor="epg-background" transparent="1" />
+	</screen>
+	<screen name="EventView" position="0,0" size="1920,1080" title="Eventview" flags="wfNoBorder" backgroundColor="transparent">
+
+		<widget source="Service" render="MetrixHDXPicon" position="1360,120" size="330,198" zPosition="5" transparent="1" alphatest="blend">
+			<convert type="ServiceName">Reference</convert>
+		</widget>
+		<widget name="epg_description" position="105,150" size="1050,780" font="epg_info;33" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
+		<widget name="channel" position="1248,318" size="555,105" font="epg_event;39" halign="center" valign="bottom" backgroundColor="layer-b-background" foregroundColor="layer-b-foreground" transparent="1" />
+		<eLabel position="1288,465" size="472,2" backgroundColor="layer-b-accent1" />
+		<widget source="Service" render="Progress" position="1288,462" size="472,8" foregroundColor="layer-b-progress" transparent="1" zPosition="1">
+			<convert type="EventTime">Progress</convert>
+		</widget>
+		<widget name="datetime" position="1323,506" size="405,60" font="screen_info;36" halign="center" backgroundColor="layer-b-background" foregroundColor="layer-b-foreground" transparent="1" />
+		<widget name="duration" position="1323,588" size="405,60" font="screen_info;36" halign="center" backgroundColor="layer-b-background" foregroundColor="layer-b-foreground" transparent="1" />
+		<panel name="template1_2layer" />
+		<panel name="ScreenTemplateAllColorButtons_template1" />
+	</screen>
+	
+	<screen name="MoviePlayer_2">
+		<eLabel name="GRADIENT_BACKGROUND" position="0,855" zPosition="-2" size="1922,225" backgroundColor="infobarbackground_gradient" />
+		<ePixmap position="64,892" zPosition="1" size="150,150" alphatest="blend" pixmap="icons/movie_small.png" />
+		<eLabel backgroundColor="infobaraccent1" position="282,938" size="1575,2" zPosition="3" />
+		<widget source="session.CurrentService" render="PositionGauge" position="282,932" size="1575,14" zPosition="6" transparent="1">
+			<convert type="ServicePosition">Gauge</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Progress" position="282,934" size="1575,8" foregroundColor="infobarprogress" transparent="1" zPosition="5">
+			<convert type="ServicePosition">Position</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="1562,852" size="300,84" font="infobar_event;40" halign="right" valign="center" backgroundColor="infobarbackground" transparent="1" foregroundColor="infobaraccent2">
+			<convert type="ServicePosition">Length</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="280,945" size="150,42" font="infobar_text;30" halign="left" valign="center" backgroundColor="infobarbackground" foregroundColor="infobarfont1" transparent="1">
+			<convert type="ServicePosition">Position</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="1708,945" size="150,42" font="infobar_text;30" halign="right" valign="center" backgroundColor="infobarbackground" foregroundColor="infobarfont1" transparent="1">
+			<convert type="ServicePosition">Remaining,Negate</convert>
+		</widget>
+		<panel name="RT_MoviePlayer_2" />
+		<panel name="SERVICEICONSMOVIEPLAYER" />
+		<panel name="RESOLUTIONMOVIEPLAYER" />
+	</screen>
+	
+	<screen name="MoviePlayer_2_time">
+		<widget source="session.CurrentService" render="Label" backgroundColor="infobarbackground" foregroundColor="infobaraccent1" font="infobar_text;30" halign="right" position="966,945" size="90,45" transparent="1">
+			<convert type="MetrixHDServiceTime">StartTime</convert>
+		</widget>
+		<eLabel backgroundColor="infobarbackground" foregroundColor="infobaraccent1" font="infobar_text;30" halign="center" position="1059,945" size="30,45" text="-" transparent="1" />
+		<widget source="session.CurrentService" render="Label" backgroundColor="infobarbackground" foregroundColor="infobaraccent1" font="infobar_text;30" halign="left" position="1089,945" size="90,45" transparent="1">
+			<convert type="MetrixHDServiceTime">EndTime</convert>
+		</widget>
+	</screen>
+	<screen name="MoviePlayer" position="0,0" size="1920,1080" title="InfoBar" flags="wfNoBorder" backgroundColor="transparent">
+		<panel name="MoviePlayer_2" />
+		<panel name="MoviePlayer_2_time" />
+		<panel name="CLOCKWIDGET" />
+		<panel name="MOVIENAME" />
+		
+		
+		<panel name="SKINPART_movieplayer" />
+		<panel name="AMLNativePlayerArtwork" />
+	</screen>
+	
+	<screen name="AMLNativePlayerArtwork">
+		<widget source="MoviePoster" render="Pixmap" position="66,867" size="144,204" scaleFlags="centerScaled" alphatest="blend" transparent="1" />
+	</screen>
+	
+<screen name="SkinSelector" position="0,0" size="1920,1080" title="Setup" flags="wfNoBorder" backgroundColor="transparent">
+		<panel name="setup_common" />
+		<widget name="Image" position="0,0" size="0,0" alphatest="blend" conditional="Image" transparent="1" zPosition="2" />
+		<widget name="preview" position="1335,202" size="384,384" alphatest="blend" conditional="preview" transparent="1" zPosition="3" />
+	</screen>
+	</skin>

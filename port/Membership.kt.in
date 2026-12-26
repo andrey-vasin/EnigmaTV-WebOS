@@ -1,0 +1,25 @@
+    // Extra memberships never replace the provider group or its live updates.
+    // Use the same non-secret key as favorites, never a playback URL.
+    private fun providerChannels(g: String): List<Channel> {
+        val base = all.filter { it.group == g && !locked(it) }
+        val added = prefs.getStringSet("extra:$g", emptySet())!!
+        if (added.isEmpty()) return base
+        val available = HashMap<String, Channel>()
+        for (c in all) if (c.key in added && c.group != g && !locked(c)) available.putFirst(c.key,c)
+        return base + added.mapNotNull { available[it] }
+    }
+
+    fun addToGroup(c: Channel, g: String) {
+        when {
+            g == ALL || g == FOUND || locked(c) -> return
+            g == FAV -> if (!isFav(c)) toggleFav(c)
+            isOwn(g) -> add(c,g)
+            g != c.group -> {
+                val key = "extra:$g"
+                val added = prefs.getStringSet(key, emptySet())!!
+                if (c.key in added) return
+                prefs.edit().putStringSet(key, added + c.key).apply()
+                invalidateChannels()
+            }
+        }
+    }

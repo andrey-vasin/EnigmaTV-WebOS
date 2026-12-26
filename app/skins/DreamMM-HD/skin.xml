@@ -1,0 +1,429 @@
+<?xml version='1.0' encoding='utf-8'?>
+<skin><output id="0">
+		<resolution xres="1920" yres="1080" bpp="32" />
+	</output>
+	
+	<colors>
+		<color name="white" value="#ffffff" />
+		<color name="black" value="#000000" />
+		<color name="dark" value="#25062748" />
+		<color name="menu" value="#25062748" />
+		<color name="red" value="#f23d21" />
+		<color name="green" value="#389416" />
+		<color name="blue" value="#0064c7" />
+		<color name="yellow" value="#bab329" />
+		<color name="yellow1" value="#cc9329" />
+		<color name="grey" value="#aaaaaa" />
+		<color name="transparent" value="#ffffffff" />
+		<color name="transpBlack" value="#80000000" />
+		<color name="transpWhite" value="#80ffffff" />
+		<color name="background" value="#2518252e" />
+		<color name="background1" value="#25080808" />
+		<color name="background2" value="#2538454e" />
+		<color name="background3" value="#2048555e" />
+		<color name="foreground" value="#ffffff" />
+		<color name="listback" value="#254f7497" />
+	</colors>
+	
+	<windowstyle type="skinned" id="0">
+		<title offset="315,21" font="Regular;40" />
+		<color name="Background" color="#2518252e" />
+		<color name="LabelForeground" color="#ffffff" />
+		<color name="ListboxBackground" color="#2518252e" />
+		<color name="ListboxForeground" color="#ffffff" />
+		<color name="ListboxSelectedBackground" color="#202e3a48" />
+		<color name="ListboxSelectedForeground" color="#ffffff" />
+		<color name="ListboxMarkedBackground" color="#202e3a48" />
+		<color name="ListboxMarkedForeground" color="#ee9329" />
+		<color name="ListboxMarkedAndSelectedBackground" color="#202e3a48" />
+		<color name="ListboxMarkedAndSelectedForeground" color="#cc9329" />
+		<color name="WindowTitleForeground" color="#ffffff" />
+		<color name="WindowTitleBackground" color="#25232a33" />
+		
+		<borderset name="bsWindow">
+			<pixmap pos="bpTopLeft" filename="DreamMM-HD/b_tl.png" />
+			<pixmap pos="bpTop" filename="DreamMM-HD/b_t.png" />
+			<pixmap pos="bpTopRight" filename="DreamMM-HD/b_tr.png" />
+			<pixmap pos="bpLeft" filename="DreamMM-HD/b_l.png" />
+			<pixmap pos="bpRight" filename="DreamMM-HD/b_r.png" />
+			<pixmap pos="bpBottomLeft" filename="DreamMM-HD/b_bl.png" />
+			<pixmap pos="bpBottom" filename="DreamMM-HD/b_b.png" />
+			<pixmap pos="bpBottomRight" filename="DreamMM-HD/b_br.png" />
+		</borderset>
+	</windowstyle>
+	
+	<fonts>
+		
+		<font filename="nmsbd.ttf" name="Regular" scale="95" />
+		<font filename="LiberationSans-Regular.ttf" name="LCD" scale="100" />
+		<font filename="LiberationSans-Regular.ttf" name="Replacement" scale="90" replacement="1" />
+		<font filename="LiberationSans-Regular.ttf" name="Console" scale="100" />
+	</fonts>
+	
+	<screen name="InfoBar" position="0,758" size="1920,322" title="InfoBar" backgroundColor="transparent" flags="wfNoBorder">
+		
+		<ePixmap position="0,2" zPosition="-1" size="1920,321" pixmap="DreamMM-HD/info-bg.png" />
+		
+		<widget source="session.CurrentService" render="Label" position="180,16" size="1050,45" font="Regular;40" halign="center" noWrap="1" backgroundColor="background1" shadowColor="black" shadowOffset="-3,-3" transparent="1">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		
+		<ePixmap pixmap="DreamMM-HD/icons/ico_dolby_off.png" position="1270,22" size="86,30" zPosition="1" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="DreamMM-HD/icons/ico_dolby_on.png" position="1270,22" size="86,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">IsMultichannel</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		
+		<ePixmap pixmap="DreamMM-HD/icons/ico_format_off.png" position="1376,22" size="54,30" zPosition="1" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="DreamMM-HD/icons/ico_format_on.png" position="1376,22" size="54,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">IsWidescreen</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		
+		<ePixmap pixmap="DreamMM-HD/icons/ico_txt_off.png" position="1450,22" size="50,30" zPosition="1" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="DreamMM-HD/icons/ico_txt_on.png" position="1450,22" size="50,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">HasTelext</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		
+		<widget source="session.CurrentService" render="Pixmap" pixmap="DreamMM-HD/icons/ico_hd_off.png" position="1521,22" size="44,30" zPosition="1" alphatest="blend">
+			<convert type="ServiceInfo">VideoWidth</convert>
+			<convert type="ValueRange">0,720</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Pixmap" pixmap="DreamMM-HD/icons/ico_hd_on.png" position="1521,22" size="44,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">VideoWidth</convert>
+			<convert type="ValueRange">721,1980</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		
+		<ePixmap pixmap="DreamMM-HD/icons/ico_crypt_off.png" position="1586,22" size="39,30" zPosition="1" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="DreamMM-HD/icons/ico_crypt_on.png" position="1586,22" size="39,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">IsCrypted</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		
+		<ePixmap pixmap="DreamMM-HD/icons/clock.png" position="1668,24" size="27,27" alphatest="blend" />
+		<widget source="global.CurrentTime" render="Label" position="1695,16" size="120,40" font="Regular;40" halign="right" backgroundColor="background1" shadowColor="black" shadowOffset="-2,-2" transparent="1">
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		
+		<ePixmap position="618,138" size="1016,24" pixmap="DreamMM-HD/prog_bg.png" zPosition="1" />
+		<widget source="session.Event_Now" render="Progress" position="620,138" size="1012,24" pixmap="DreamMM-HD/prog.png" zPosition="2" transparent="1">
+			<convert type="EventTime">Progress</convert>
+		</widget>
+		
+		<widget source="session.RecordState" render="Pixmap" position="1653,9" size="57,57" zPosition="1" pixmap="DreamMM-HD/rec.png" alphatest="blend">
+			<convert type="ConditionalShowHide">Blink</convert>
+		</widget>
+		
+		<ePixmap pixmap="DreamMM-HD/icons/icon_event.png" position=" 465, 100" size=" 30,20" alphatest="on" />
+		<widget source="session.Event_Now" render="Label" position=" 510, 90" size=" 112,39" font="Regular;38" backgroundColor="background" shadowColor="black" shadowOffset="-2,-2" transparent="1">
+			<convert type="EventTime">StartTime</convert>
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<widget source="session.Event_Now" render="Label" position=" 622, 90" size="1005,39" font="Regular;38" backgroundColor="background" shadowColor="black" shadowOffset="-2,-2" transparent="1">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<widget source="session.Event_Now" render="Label" position="1635, 90" size="180,39" font="Regular;38" backgroundColor="background" shadowColor="black" shadowOffset="-2,-2" halign="right" transparent="1">
+			<convert type="EventTime">Remaining</convert>
+			<convert type="RemainingToText">InMinutes</convert>
+		</widget>
+		
+		<widget source="session.Event_Next" render="Label" position=" 510,170" size=" 112,39" font="Regular;38" backgroundColor="background1" foregroundColor="#a3a3a9" shadowColor="black" shadowOffset="-2,-2" transparent="1">
+			<convert type="EventTime">StartTime</convert>
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<widget source="session.Event_Next" render="Label" position=" 622,170" size="1005,39" font="Regular;38" backgroundColor="background1" foregroundColor="#a3a3a9" shadowColor="black" shadowOffset="-2,-2" transparent="1">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<widget source="session.Event_Next" render="Label" position="1635,170" size="180,39" font="Regular;38" backgroundColor="background1" foregroundColor="#a3a3a9" shadowColor="black" shadowOffset="-2,-2" halign="right" transparent="1">
+			<convert type="EventTime">Duration</convert>
+			<convert type="ClockToText">InMinutes</convert>
+		</widget>
+		
+		<ePixmap position="690,240" size="30,30" pixmap="DreamMM-HD/buttons/button_red_off.png" alphatest="on" />
+		<widget source="RecordingPossible" render="Pixmap" position="690,240" size="30,30" pixmap="DreamMM-HD/buttons/button_red.png" zPosition="1" alphatest="on">
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="ShowRecordOnRed" render="FixedLabel" position="735,242" size="225,33" text="Record" zPosition="1" font="Regular;28" foregroundColor="#7f848d" backgroundColor="background1" transparent="1">
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="RecordingPossible" render="FixedLabel" position="735,242" size="225,33" text="Record" zPosition="1" font="Regular;28" backgroundColor="background1" shadowColor="black" shadowOffset="-1,-1" transparent="1">
+			<convert type="ConditionalShowHide" />
+		</widget>
+		
+		<widget source="HbbtvApplication" render="Pixmap" pixmap="DreamMM-HD/buttons/button_red.png" position="690,240" size="30,30" zPosition="1" alphatest="on">
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="HbbtvApplication" render="Label" position="735,242" size="225,33" zPosition="1" font="Regular;28" backgroundColor="background1" shadowColor="black" shadowOffset="-1,-1" transparent="1">
+			<convert type="HbbtvApplicationInfo">Name</convert>
+		</widget>
+		
+		<ePixmap position="975,240" size="30,30" pixmap="DreamMM-HD/buttons/button_green_off.png" alphatest="on" />
+		<widget source="session.CurrentService" render="Pixmap" position="975,240" size="30,30" pixmap="DreamMM-HD/buttons/button_green.png" zPosition="1" alphatest="on">
+			<convert type="ServiceInfo">SubservicesAvailable</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<eLabel text="Subservices" position="1020,242" size="225,33" font="Regular;28" foregroundColor="#5f646d" backgroundColor="background1" transparent="1" />
+		<widget source="session.CurrentService" render="FixedLabel" position="1020,242" size="225,33" text="Subservices" zPosition="1" font="Regular;28" backgroundColor="background1" shadowColor="black" shadowOffset="-1,-1" transparent="1">
+			<convert type="ServiceInfo">SubservicesAvailable</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		
+		<ePixmap position="1260,240" size="30,30" pixmap="DreamMM-HD/buttons/button_yellow_off.png" alphatest="on" />
+		<widget source="TimeshiftPossible" render="Pixmap" position="1260,240" size="30,30" pixmap="DreamMM-HD/buttons/button_yellow.png" zPosition="1" alphatest="on">
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="ShowTimeshiftOnYellow" render="FixedLabel" position="1320,242" size="225,33" text="Timeshift" zPosition="1" font="Regular;28" foregroundColor="#7f848d" backgroundColor="background1" shadowOffset="-1,-1" transparent="1">
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="TimeshiftPossible" render="FixedLabel" position="1320,242" size="225,33" text="Timeshift" zPosition="1" font="Regular;28" backgroundColor="background1" shadowColor="black" shadowOffset="-1,-1" transparent="1">
+			<convert type="ConditionalShowHide" />
+		</widget>
+		
+		<widget source="ShowAudioOnYellow" render="Pixmap" position="1260,240" size="30,30" pixmap="DreamMM-HD/buttons/button_yellow.png" zPosition="1" alphatest="on">
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="ShowAudioOnYellow" render="FixedLabel" position="1305,242" size="225,33" text="Audio" zPosition="1" font="Regular;28" backgroundColor="background1" shadowColor="black" shadowOffset="-1,-1" transparent="1">
+			<convert type="ConditionalShowHide" />
+		</widget>
+		
+		<ePixmap position="1545,240" size="30,30" pixmap="DreamMM-HD/buttons/button_blue_off.png" alphatest="on" />
+		<widget source="ExtensionsAvailable" render="Pixmap" position="1545,240" size="30,30" pixmap="DreamMM-HD/buttons/button_blue.png" zPosition="1" alphatest="on">
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<eLabel position="1590,242" size="225,33" text="Extensions" font="Regular;28" foregroundColor="#7f848d" backgroundColor="background1" transparent="1" />
+		<widget source="ExtensionsAvailable" render="FixedLabel" position="1590,242" size="225,33" text="Extensions" zPosition="1" font="Regular;28" backgroundColor="background1" shadowColor="black" shadowOffset="-1,-1" transparent="1">
+			<convert type="ConditionalShowHide" />
+		</widget>
+		
+		<widget source="session.CurrentService" render="Picon" position=" 90,128" size="150,90" zPosition="1">
+			<convert type="ServiceName">Reference</convert>
+		</widget>
+		
+		<eLabel text="SNR:" position=" 90,240" size="75,30" font="Regular;28" backgroundColor="black" foregroundColor="#999999" transparent="1" />
+		<widget source="session.FrontendStatus" render="Label" position="165,240" size="135,30" font="Regular;28" backgroundColor="black" foregroundColor="#cccccc" transparent="1">
+			<convert type="FrontendInfo">SNRdB</convert>
+		</widget>
+		
+		<eLabel text="BER:" position="300,240" size="75,30" font="Regular;28" backgroundColor="black" foregroundColor="#999999" transparent="1" noWrap="1" />
+		<widget source="session.FrontendStatus" render="Label" position="375,240" size="135,30" font="Regular;28" backgroundColor="black" foregroundColor="#cccccc" transparent="1" noWrap="1">
+			<convert type="FrontendInfo">BER</convert>
+		</widget>
+		
+		<widget source="session.TunerInfo" render="FixedLabel" text="A" position=" 90, 10" size="22,26" font="Regular;27" backgroundColor="#4e5a74" transparent="1">
+			<convert type="TunerInfo">TunerUseMask</convert>
+			<convert type="ValueBitTest">1</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.TunerInfo" render="FixedLabel" text="B" position=" 90,38" size="22,26" font="Regular;27" backgroundColor="#4e5a74" transparent="1">
+			<convert type="TunerInfo">TunerUseMask</convert>
+			<convert type="ValueBitTest">2</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="Pixmap" position=" 112,16" size=" 12, 14" pixmap="DreamMM-HD/nim_active.png" alphatest="on">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">0,0</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="Pixmap" position=" 112,42" size=" 12, 14" pixmap="DreamMM-HD/nim_active.png" alphatest="on">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">1,1</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.TunerInfo" render="FixedLabel" text="C" position=" 135, 10" size="22,26" font="Regular;27" backgroundColor="#4e5a74" transparent="1">
+			<convert type="TunerInfo">TunerUseMask</convert>
+			<convert type="ValueBitTest">4</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.TunerInfo" render="FixedLabel" text="D" position=" 135,38" size="22,26" font="Regular;27" backgroundColor="#4e5a74" transparent="1">
+			<convert type="TunerInfo">TunerUseMask</convert>
+			<convert type="ValueBitTest">8</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="Pixmap" position="158,16" size=" 12, 14" pixmap="DreamMM-HD/nim_active.png" alphatest="on">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">2,2</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="Pixmap" position="158,42" size=" 12, 14" pixmap="DreamMM-HD/nim_active.png" alphatest="on">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">3,3</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+	</screen>
+	
+	<screen name="Menu" position="center,center" size="930,630" title="Menu">
+		<ePixmap position="309,36" size="612,48" pixmap="DreamMM-HD/head.png" />
+		<widget source="title" render="Label" position="309,40" size="612,40" zPosition="1" halign="center" font="Regular;38" backgroundColor="background" shadowColor="black" shadowOffset="-3,-3" transparent="1" />
+		<eLabel position="309,84" size="612,537" zPosition="-2" backgroundColor="background1" />
+		<eLabel position="315,90" size="606,531" zPosition="-1" backgroundColor="background2" />
+		<widget source="menu" render="Listbox" position="315,90" size="600,525" scrollbarMode="showOnDemand" selectionPixmap="DreamMM-HD/selpic/sel25.png">
+			<convert type="StringList" />
+		</widget>
+		<ePixmap pixmap="DreamMM-HD/menu/setup.png" position="60,210" size="192,192" />
+	</screen>
+	<screen name="ChannelSelection" zPosition="1000" position="center,165" size="1560,795" title="Channel Selection">
+		<ePixmap pixmap="DreamMM-HD/buttons/red.png" position=" 0,3" size="390,60" alphatest="on" />
+		<ePixmap pixmap="DreamMM-HD/buttons/green.png" position="390,3" size="390,60" alphatest="on" />
+		<ePixmap pixmap="DreamMM-HD/buttons/yellow.png" position="780,3" size="390,60" alphatest="on" />
+		<ePixmap pixmap="DreamMM-HD/buttons/blue.png" position="1170,3" size="390,60" alphatest="on" />
+		<widget name="key_red" position=" 0,3" zPosition="1" size="390,57" font="Regular;38" halign="center" valign="center" backgroundColor="#9f1313" transparent="1" />
+		<widget name="key_green" position="390,3" zPosition="1" size="390,57" font="Regular;38" halign="center" valign="center" backgroundColor="#1f771f" transparent="1" />
+		<widget name="key_yellow" position="780,3" zPosition="1" size="390,57" font="Regular;38" halign="center" valign="center" backgroundColor="#a08500" transparent="1" />
+		<widget name="key_blue" position="1170,3" zPosition="1" size="390,57" font="Regular;38" halign="center" valign="center" backgroundColor="#18188b" transparent="1" />
+		<eLabel position="15,63" size="1095,732" zPosition="-2" backgroundColor="background1" />
+		<eLabel position="21,69" size="1089,726" zPosition="-1" backgroundColor="background2" />
+		<widget name="list" position="21,69" size="1083,720" scrollbarMode="showOnDemand" backgroundColor="background" selectionPixmap="DreamMM-HD/selpic/sel32.png" foregroundColorServiceNotAvail="#737373" serviceItemHeight="48" serviceNumberFont="Regular;38" serviceNameFont="Regular;38" serviceInfoFont="Regular;30" />
+		<widget source="ServiceEvent" render="Label" position="1125,82" zPosition="1" size="420,39" font="Regular;36" noWrap="1" transparent="1">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="1125,135" zPosition="1" size="420,102" font="Regular;32" valign="center" foregroundColor="yellow1" transparent="1">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="1125,250" zPosition="1" size="90,36" font="Regular;33" transparent="1">
+			<convert type="EventTime">StartTime</convert>
+			<convert type="ClockToText" />
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="1215,250" zPosition="1" size="120,36" font="Regular;33" transparent="1">
+			<convert type="EventTime">EndTime</convert>
+			<convert type="ClockToText">Format:- %H:%M</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Progress" position="1342,256" zPosition="1" pixmap="DreamMM-HD/progress_small.png" size="180,16" borderWidth="3" borderColor="background2" transparent="1">
+			<convert type="EventTime">Progress</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="1125,304" zPosition="1" size="420,429" font="Regular;30" foregroundColor="#cccccc" transparent="1">
+			<convert type="EventName">ExtendedDescription</convert>
+		</widget>
+		<ePixmap pixmap="DreamMM-HD/buttons/info.png" position="1140,750" size="105,45" />
+		<ePixmap pixmap="DreamMM-HD/buttons/menu.png" position="1260,750" size="105,45" />
+		<ePixmap pixmap="DreamMM-HD/icons/clock.png" position="1410,758" size="27,27" alphatest="blend" />
+		<widget source="global.CurrentTime" render="Label" position="1440,753" size="105,36" font="Regular;36" halign="right" backgroundColor="#4e5a74" transparent="1">
+			<convert type="ClockToText">Default</convert>
+		</widget>
+	</screen>
+	
+	<screen name="ChoiceBox" position="195,210" size=" 825,600" title="Input">
+		<widget name="text" position="15,15" size="825,38" font="Regular;36" />
+		<widget name="list" position="0,45" size="825,480" itemHeight="48" scrollbarMode="showOnDemand" selectionPixmap="DreamMM-HD/selpic/sel32.png" transparent="1" />
+		<applet type="onLayoutFinish" />
+	</screen>
+	
+	<screen name="EPGSelection" position="center,165" size="1560,795" zPosition="10" title="EPG Selection">
+		<ePixmap pixmap="DreamMM-HD/buttons/red.png" position=" 0,3" size="390,60" alphatest="on" />
+		<ePixmap pixmap="DreamMM-HD/buttons/green.png" position="390,3" size="390,60" alphatest="on" />
+		<ePixmap pixmap="DreamMM-HD/buttons/yellow.png" position="780,3" size="390,60" alphatest="on" />
+		<ePixmap pixmap="DreamMM-HD/buttons/blue.png" position="1170,3" size="390,60" alphatest="on" />
+		<widget name="key_red" position=" 0,3" zPosition="1" size="390,57" font="Regular;38" halign="center" valign="center" backgroundColor="#9f1313" transparent="1" />
+		<widget name="key_green" position="390,3" zPosition="1" size="390,57" font="Regular;38" halign="center" valign="center" backgroundColor="#1f771f" transparent="1" />
+		<widget name="key_yellow" position="780,3" zPosition="1" size="390,57" font="Regular;38" halign="center" valign="center" backgroundColor="#a08500" transparent="1" />
+		<widget name="key_blue" position="1170,3" zPosition="1" size="390,57" font="Regular;38" halign="center" valign="center" backgroundColor="#18188b" transparent="1" />
+		<eLabel position="15,69" size="1095,732" zPosition="-2" backgroundColor="background1" />
+		<eLabel position="21,75" size="1089,726" zPosition="-1" backgroundColor="background2" />
+		<widget name="list" position="21,75" size="1083,720" itemHeight="48" backgroundColor="background" scrollbarMode="showOnDemand" selectionPixmap="DreamMM-HD/selpic/sel32.png" />
+		<widget source="Event" render="Label" position="1125,75" size="420,664" font="Regular;30" foregroundColor="#cccccc" transparent="1">
+			<convert type="EventName">ExtendedDescription</convert>
+		</widget>
+		<ePixmap pixmap="DreamMM-HD/buttons/info.png" position="1140,750" size="105,45" />
+	</screen>
+	
+	<screen name="EventView" position="center,165" size="1560,795" zPosition="10" title="Eventview">
+		<ePixmap pixmap="DreamMM-HD/buttons/red.png" position=" 0,3" size="390,60" alphatest="on" />
+		<ePixmap pixmap="DreamMM-HD/buttons/green.png" position="390,3" size="390,60" alphatest="on" />
+		<ePixmap pixmap="DreamMM-HD/buttons/yellow.png" position="780,3" size="390,60" alphatest="on" />
+		<ePixmap pixmap="DreamMM-HD/buttons/blue.png" position="1170,3" size="390,60" alphatest="on" />
+		<widget name="key_red" position=" 0,3" zPosition="1" size="390,57" font="Regular;38" halign="center" valign="center" backgroundColor="#9f1313" transparent="1" />
+		<widget name="key_green" position="390,3" zPosition="1" size="390,57" font="Regular;38" halign="center" valign="center" backgroundColor="#1f771f" transparent="1" />
+		<widget name="key_yellow" position="780,3" zPosition="1" size="390,57" font="Regular;38" halign="center" valign="center" backgroundColor="#a08500" transparent="1" />
+		<widget name="key_blue" position="1170,3" zPosition="1" size="390,57" font="Regular;38" halign="center" valign="center" backgroundColor="#18188b" transparent="1" />
+		<widget name="epg_description" position="15,75" size="1530,660" font="Regular;38" />
+		<eLabel position=" 0,742" size="1560,52" backgroundColor="background3" />
+		<widget name="datetime" position=" 15,750" size="300,45" zPosition="1" font="Regular;39" shadowColor="black" shadowOffset="-3,-3" transparent="1" />
+		<widget name="duration" position="315,750" size="300,45" zPosition="1" font="Regular;39" shadowColor="black" shadowOffset="-3,-3" transparent="1" />
+		<widget name="channel" position="945,750" size="600,45" zPosition="1" font="Regular;39" halign="right" shadowColor="black" shadowOffset="-3,-3" transparent="1" />
+	</screen>
+	
+	<screen name="MoviePlayer" position="0,816" size="1920,264" title="InfoBar" backgroundColor="transparent" flags="wfNoBorder">
+		
+		<ePixmap position="0,2" zPosition="-1" size="1920,321" pixmap="DreamMM-HD/movie-bg.png" />
+		
+		<ePixmap pixmap="DreamMM-HD/icons/clock.png" position="1668,24" size="27,27" alphatest="blend" />
+		<widget source="global.CurrentTime" render="Label" position="1695,16" size="120,40" font="Regular;40" halign="right" backgroundColor="background1" shadowColor="black" shadowOffset="-2,-2" transparent="1">
+			<convert type="ClockToText">Default</convert>
+		</widget>
+
+		
+		<widget source="session.CurrentService" render="Label" position="150,16" size="1305,45" font="Regular;40" noWrap="1" backgroundColor="background1" shadowColor="black" shadowOffset="-3,-3" transparent="1">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+
+		
+		<ePixmap pixmap="DreamMM-HD/icons/ico_dolby_off.png" position="1470,22" size="86,30" zPosition="1" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="DreamMM-HD/icons/ico_dolby_on.png" position="1470,22" size="86,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">IsMultichannel</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		
+		<ePixmap pixmap="DreamMM-HD/icons/ico_format_off.png" position="1575,22" size="54,30" zPosition="1" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="DreamMM-HD/icons/ico_format_on.png" position="1575,22" size="54,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">IsWidescreen</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+
+
+		
+		<widget source="session.CurrentService" render="PositionGauge" position="622,105" size="1006,22" transparent="1">
+			<convert type="ServicePosition">Gauge</convert>
+		</widget>
+
+		
+		<ePixmap position="618,138" size="1016,24" pixmap="DreamMM-HD/prog_bg.png" zPosition="1" />
+		<widget source="session.CurrentService" render="Progress" position="620,138" size="1012,24" pixmap="DreamMM-HD/prog.png" zPosition="2" transparent="1">
+			<convert type="ServicePosition">Position</convert>
+		</widget>
+
+		
+		<widget source="session.CurrentService" render="Label" position=" 618,171" size="1016,45" font="Regular;38" halign="center" backgroundColor="background" shadowColor="black" shadowOffset="-2,-2" transparent="1">
+			<convert type="ServicePosition">Length</convert>
+		</widget>
+
+		
+		<widget source="session.CurrentService" render="Label" position=" 420, 130" size="180,42" font="Regular;38" halign="right" backgroundColor="background" shadowColor="black" shadowOffset="-2,-2" transparent="1">
+			<convert type="ServicePosition">Position</convert>
+		</widget>
+		
+		<widget source="session.CurrentService" render="Label" position="1652, 130" size="180,42" font="Regular;38" halign="left" backgroundColor="background" shadowColor="black" shadowOffset="-2,-2" transparent="1">
+			<convert type="ServicePosition">Remaining</convert>
+		</widget>
+	</screen>
+	
+	<screen name="NumberZap" position="center,center" size="600,90" title="Channel">
+		<widget name="channel" position="150,22" size="210,52" font="Regular;38" />
+		<widget name="number" position="360,22" size="120,38" halign="right" font="Regular;38" />
+	</screen>
+	
+	<screen name="Setup" position="center,center" size="1050,630" title="Setup">
+		<ePixmap pixmap="DreamMM-HD/buttons/red.png" position=" 0,3" size="390,60" alphatest="on" />
+		<ePixmap pixmap="DreamMM-HD/buttons/green.png" position="390,3" size="390,60" alphatest="on" />
+		<widget source="key_red" render="Label" position=" 0,3" zPosition="1" size="390,57" font="Regular;38" halign="center" valign="center" backgroundColor="#9f1313" transparent="1" />
+		<widget source="key_green" render="Label" position="390,3" zPosition="1" size="390,57" font="Regular;38" halign="center" valign="center" backgroundColor="#1f771f" transparent="1" />
+		<eLabel position="15,68" size="1020,561" zPosition="-2" backgroundColor="background1" />
+		<eLabel position="21,74" size="1014,555" zPosition="-1" backgroundColor="background2" />
+		<eLabel position="21,74" size="1008,549" backgroundColor="background" />
+		<widget name="config" position="36,84" size="978,528" zPosition="1" itemHeight="48" scrollbarMode="showOnDemand" selectionPixmap="DreamMM-HD/selpic/sel32.png" />
+	</screen>
+	
+	<screen name="SkinSelector" position="center,center" size="1275,630" title="Choose your Skin">
+		<ePixmap pixmap="DreamMM-HD/buttons/red.png" position=" 0,3" size="390,60" alphatest="on" />
+		<widget source="key_red" render="Label" position=" 0,3" zPosition="1" size="390,57" font="Regular;38" halign="center" valign="center" backgroundColor="#9f1313" transparent="1" />
+		<eLabel position="15,69" size="570,492" zPosition="-2" backgroundColor="background1" />
+		<eLabel position="21,75" size="564,486" zPosition="-1" backgroundColor="background2" />
+		<eLabel position="21,75" size="558,480" backgroundColor="background" />
+		<widget name="SkinList" position="36,90" size="528,450" zPosition="1" scrollbarMode="showOnDemand" selectionPixmap="DreamMM-HD/selpic/sel25.png" />
+		<widget name="Preview" position="728,158" size="420,315" alphatest="on" />
+		<eLabel position="15,578" size="1245,52" backgroundColor="background3" />
+		<widget source="introduction" render="Label" position="30,585" size="1215,45" zPosition="1" font="Regular;39" halign="center" valign="center" shadowColor="black" shadowOffset="-3,-3" transparent="1" />
+	</screen>
+	
+	</skin>

@@ -1,0 +1,70 @@
+    // Inline skin keys use a shared baseline. Keep skin backgrounds and vertical
+    // key columns in their native layout. Only measure the active commands.
+    private class HintPair(val icon:El, val caption:El, val key:String)
+    private class HintRow(val pairs:List<HintPair>,val left:Int,val right:Int,val cy:Int)
+    private fun hintRow(els:List<El>,width:Int):HintRow? {
+        if(look.noButtons)return null
+        val colors=listOf("red","green","yellow","blue")
+        val pairs=ArrayList<HintPair>()
+        for(color in colors){
+            val key="key_"+color
+            val caption=els.firstOrNull{(it.n["name"]?:it.n["source"])==key}?:continue
+            val icon=els.firstOrNull{it.colorKey && it.n["pixmap"].orEmpty().lowercase().contains(color)}?:return null
+            val r=icon.r
+            if(r.width()>r.height()*2 || caption.r.left<r.centerX() ||
+               kotlin.math.abs(r.centerY()-caption.r.centerY())>r.height()/3)return null
+            pairs.add(HintPair(icon,caption,key))
+        }
+        if(pairs.isEmpty())return null
+        pairs.sortBy{it.icon.r.left}
+        val first=pairs.first().icon.r
+        val cy=first.centerY()
+        if(pairs.any{kotlin.math.abs(it.icon.r.centerY()-cy)>first.height()/4})return null
+        val last=pairs.last().icon.r
+        var right=width-12
+        for(e in els){
+            if(e.r.left<=last.right || cy !in e.r.top until e.r.bottom)continue
+            if(pairs.any{it.caption===e} || e.n["name"]=="footnote")continue
+            right=min(right,e.r.left-12)
+        }
+        // Keep the entire group inside the list column when the video is alongside it.
+        val left=first.left
+        if(right-left<=pairs.sumOf{it.icon.r.width()*2})return null
+        return HintRow(pairs,left,right,cy)
+    }
+    private fun drawHints(c:Canvas,row:HintRow,scr:Scr){
+        val live=row.pairs.mapNotNull{pair->
+            scr.text(pair.key)?.takeIf{it.isNotBlank()}?.let{pair to it}
+        }
+        if(live.isEmpty())return
+        val base=skin.font(live.first().first.caption.n["font"])
+        val h=live.minOf{it.first.caption.r.height()}
+        val icons=live.sumOf{it.first.icon.r.width()}
+        val available=row.right-row.left-icons
+        var size=min(base.size*look.font,h*1.05f)
+        tp.typeface=base.face
+        // One space after the icon, two between actions as in OTT-Play FOSS.
+        fun measure():Float{
+            tp.textSize=size
+            var total=tp.measureText(" ")*(3*live.size-2)
+            for((_,s) in live)total+=tp.measureText(s)+2f
+            return total
+        }
+        val wanted=measure()
+        if(wanted>available)size*=available/wanted
+        tp.textSize=size
+        val gap=tp.measureText(" ")
+        var x=row.left.toFloat()
+        for((pair,s) in live){
+            val old=pair.icon.r
+            val icon=Rect(old)
+            icon.offset(iround(x)-old.left,row.cy-old.centerY())
+            pixmap(c,pair.icon.n,icon)
+            val left=iround(icon.right+gap)
+            val w=kotlin.math.ceil(tp.measureText(s)).toInt()+1
+            val area=Rect(left,row.cy-h/2,left+w,row.cy-h/2+h)
+            val col=skin.color(pair.caption.n["foregroundColor"],skin.styleColor("LabelForeground",Color.WHITE))
+            text(c,s,area,Skin.Font(base.face,size),col,"left","center",true)
+            x=area.right+2*gap
+        }
+    }

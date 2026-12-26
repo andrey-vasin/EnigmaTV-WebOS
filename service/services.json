@@ -1,0 +1,16 @@
+{
+  "id": "ru.e2tv.webos.data",
+  "description": "Enigma TV playlists and guide",
+  "services": [
+    {
+      "name": "ru.e2tv.webos.data",
+      "description": "TV guide",
+      "commands": [
+        {
+          "name": "fetch",
+          "public": true
+        }
+      ]
+    }
+  ]
+}

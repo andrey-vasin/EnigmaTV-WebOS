@@ -1,0 +1,402 @@
+<?xml version='1.0' encoding='utf-8'?>
+<skin><output id="0">
+		<resolution xres="1920" yres="1080" bpp="32" />
+	</output>
+	<colors>
+		<color name="white" value="#ffffff" />
+		<color name="grey" value="#999999" />
+		<color name="darkgrey" value="#666666" />
+		<color name="black" value="#000000" />
+		<color name="dark" value="#294a6b" />
+		<color name="red" value="#ff2525" />
+		<color name="green" value="#389416" />
+		<color name="yellow" value="#bab329" />
+		<color name="blue" value="#6565ff" />
+		<color name="transparent" value="#ffffffff" />
+		<color name="transparent2" value="#ff000000" />
+		<color name="transpBlack" value="#30000000" />
+		<color name="background" value="#25000000" />
+		<color name="foreground" value="#dddddd" />
+		<color name="rssviewtop" value="#005050" />
+		<color name="transpWhite" value="#77ffffff" />
+		<color name="rds_text_bg" value="#003258" />
+		<color name="rssviewtop" value="#38465b" />
+		<color name="transpyellow" value="#33bab329" />
+		<color name="crypt_back" value="#999999" />
+		<color name="crypt_emm" value="#bab329" />
+		<color name="crypt_ecm" value="#389416" />
+		<color name="listbox" value="#0f56a4" />
+	</colors>
+	<fonts>
+		<font filename="LiberationSans-Regular.ttf" name="LCD" scale="100" />
+		<font filename="nmsbd.ttf" name="Regular" scale="100" />
+		<font filename="LiberationSans-Regular.ttf" name="Replacement" scale="100" replacement="1" />
+		<font filename="LiberationSans-Regular.ttf" name="Console" scale="100" />
+	</fonts>
+	<windowstyle type="skinned" id="0">
+		<title offset="38,16" font="Regular;36" />
+		<color name="Background" color="#30000000" />
+		<color name="LabelForeground" color="#ffffff" />
+		<color name="ListboxBackground" color="#30000000" />
+		<color name="ListboxForeground" color="#ffffff" />
+		<color name="ListboxSelectedBackground" color="#15034793" />
+		<color name="ListboxSelectedForeground" color="#ffffff" />
+		<color name="ListboxMarkedBackground" color="#253658a4" />
+		<color name="ListboxMarkedForeground" color="#ff0000" />
+		<color name="ListboxMarkedAndSelectedBackground" color="#253658a4" />
+		<color name="ListboxMarkedAndSelectedForeground" color="#800000" />
+		<color name="WindowTitleForeground" color="#ffffff" />
+		<color name="WindowTitleBackground" color="#30000000" />
+		<borderset name="bsWindow">
+			<pixmap pos="bpTopLeft" filename="dreamTV-HD/bs_tl.png" />
+			<pixmap pos="bpTop" filename="dreamTV-HD/bs_t.png" />
+			<pixmap pos="bpTopRight" filename="dreamTV-HD/bs_tr.png" />
+			<pixmap pos="bpLeft" filename="dreamTV-HD/bs_l.png" />
+			<pixmap pos="bpRight" filename="dreamTV-HD/bs_r.png" />
+			<pixmap pos="bpBottomLeft" filename="dreamTV-HD/bs_bl.png" />
+			<pixmap pos="bpBottom" filename="dreamTV-HD/bs_b.png" />
+			<pixmap pos="bpBottomRight" filename="dreamTV-HD/bs_br.png" />
+		</borderset>
+		<borderset name="bsListboxEntry">
+			<pixmap pos="bpTop" filename="dreamTV-HD/h-white.png" />
+			<pixmap pos="bpBottom" filename="dreamTV-HD/h-white.png" />
+		</borderset>
+	</windowstyle>
+	<screen name="InfoBar" position="104,789" size="1713,258" title="InfoBar" backgroundColor="transparent2" flags="wfNoBorder">
+		<eLabel position="2,2" zPosition="-1" size="1710,255" backgroundColor="transpBlack" />
+		<eLabel position="2,2" zPosition="1" size="1710,3" backgroundColor="grey" />
+		<eLabel position="2,254" zPosition="1" size="1710,3" backgroundColor="grey" />
+		<eLabel position="2,4" zPosition="1" size="3,249" backgroundColor="grey" />
+		<eLabel position="1708,4" zPosition="1" size="3,249" backgroundColor="grey" />
+		<widget source="session.CurrentService" render="Label" position="22,9" size="900,39" font="Regular;36" backgroundColor="transpBlack" transparent="1">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="26,51" size="600,33" font="Regular;27" backgroundColor="transpBlack" foregroundColor="grey" transparent="1">
+			<convert type="ServiceName">Provider</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="1518,10" size="120,38" font="Regular;36" valign="top" halign="right" backgroundColor="#333333" transparent="1">
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="1641,14" size="45,45" font="Regular;27" valign="top" halign="left" backgroundColor="#333333" transparent="1">
+			<convert type="ClockToText">Format::%S</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="1520,52" size="165,30" font="Regular;27" halign="right" backgroundColor="transpBlack" foregroundColor="grey" transparent="1">
+			<convert type="ClockToText">Format:%d.%m.%Y</convert>
+		</widget>
+		<ePixmap pixmap="dreamTV-HD/ico_dolby_off.png" position="1215,15" size="86,30" zPosition="1" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="dreamTV-HD/ico_dolby_on.png" position="1215,15" size="86,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">IsMultichannel</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<ePixmap pixmap="dreamTV-HD/ico_format_off.png" position="1320,14" size="54,30" zPosition="1" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="dreamTV-HD/ico_format_on.png" position="1320,14" size="54,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">IsWidescreen</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<ePixmap pixmap="dreamTV-HD/ico_txt_off.png" position="1395,14" size="50,30" zPosition="1" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="dreamTV-HD/ico_txt_on.png" position="1395,14" size="50,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">HasTelext</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<ePixmap pixmap="dreamTV-HD/ico_crypt_off.png" position="1466,14" size="39,30" zPosition="1" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="dreamTV-HD/ico_crypt_on.png" position="1466,14" size="39,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">IsCrypted</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Label" font="Regular;27" position="1268,54" size="82,27" halign="right" foregroundColor="#e5b243" backgroundColor="transpBlack" transparent="1">
+			<convert type="ServiceInfo">VideoWidth</convert>
+		</widget>
+		<eLabel text="x" font="Regular;27" position="1350,54" size="22,27" halign="center" foregroundColor="#e5b243" backgroundColor="transpBlack" transparent="1" />
+		<widget source="session.CurrentService" render="Label" font="Regular;27" position="1372,54" size="82,27" halign="left" foregroundColor="#e5b243" backgroundColor="transpBlack" transparent="1">
+			<convert type="ServiceInfo">VideoHeight</convert>
+		</widget>
+		<eLabel position="15,90" zPosition="1" size="1680,3" backgroundColor="white" />
+		<widget source="session.CurrentService" render="Picon" position="45,110" size="150,90" zPosition="10" transparent="1" alphatest="blend">
+			<convert type="ServiceName">Reference</convert>
+		</widget>
+		<widget source="session.Event_Now" render="Label" position="210,100" size="98,38" halign="right" font="Regular;33" backgroundColor="background" transparent="1">
+			<convert type="EventTime">StartTime</convert>
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<eLabel text="-" position="308,100" size="30,38" halign="center" font="Regular;33" backgroundColor="background" transparent="1" />
+		<widget source="session.Event_Now" render="Label" position="338,100" size="98,38" halign="left" font="Regular;33" backgroundColor="background" transparent="1">
+			<convert type="EventTime">EndTime</convert>
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<ePixmap position="1230,100" size="75,38" zPosition="20" pixmap="dreamTV-HD/endback.png" />
+		<widget source="session.Event_Now" render="Label" position="450,100" size="855,38" zPosition="21" halign="left" font="Regular;33" backgroundColor="background" transparent="1" noWrap="1">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<ePixmap position="1230,100" size="75,38" zPosition="22" pixmap="dreamTV-HD/end.png" alphatest="blend" />
+		<widget source="session.Event_Now" render="Label" position="1305,100" size="180,38" halign="right" font="Regular;33" backgroundColor="background" transparent="1">
+			<convert type="EventTime">Remaining</convert>
+			<convert type="RemainingToText">InMinutes</convert>
+		</widget>
+		<ePixmap position="225,146" size="1260,22" zPosition="1" pixmap="dreamTV-HD/slider_back.png" alphatest="blend" />
+		<widget source="session.Event_Now" render="Progress" pixmap="dreamTV-HD/slider.png" position="225,146" size="1260,22" zPosition="2" transparent="1">
+			<convert type="EventTime">Progress</convert>
+		</widget>
+		<widget source="session.Event_Next" render="Label" position="210,171" size="98,38" halign="right" font="Regular;33" foregroundColor="grey" backgroundColor="background" transparent="1">
+			<convert type="EventTime">StartTime</convert>
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<eLabel text="-" position="308,171" size="30,38" halign="center" font="Regular;33" foregroundColor="grey" backgroundColor="background" transparent="1" />
+		<widget source="session.Event_Next" render="Label" position="338,171" size="98,38" halign="left" font="Regular;33" foregroundColor="grey" backgroundColor="background" transparent="1">
+			<convert type="EventTime">EndTime</convert>
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<ePixmap position="1230,171" size="75,38" zPosition="20" pixmap="dreamTV-HD/endback.png" />
+		<widget source="session.Event_Next" render="Label" position="450,171" size="855,38" zPosition="21" halign="left" font="Regular;33" foregroundColor="grey" backgroundColor="background" transparent="1" noWrap="1">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<ePixmap position="1230,171" size="75,38" zPosition="22" pixmap="dreamTV-HD/end.png" alphatest="blend" />
+		<widget source="session.Event_Next" render="Label" position="1305,171" size="180,38" halign="right" font="Regular;33" foregroundColor="grey" backgroundColor="background" transparent="1">
+			<convert type="EventTime">Duration</convert>
+			<convert type="ClockToText">InMinutes</convert>
+		</widget>
+		<eLabel text="SNR:" position="1500,102" size="75,30" font="Regular;27" backgroundColor="background" foregroundColor="#e5b243" transparent="1" />
+		<widget source="session.FrontendStatus" render="Label" position="1575,102" size="120,30" font="Regular;27" backgroundColor="background" transparent="1">
+			<convert type="FrontendInfo">SNRdB</convert>
+		</widget>
+		<eLabel text="AGC:" position="1500,140" size="75,30" font="Regular;27" backgroundColor="background" foregroundColor="#e5b243" transparent="1" />
+		<widget source="session.FrontendStatus" render="Label" position="1575,140" size="120,30" font="Regular;27" backgroundColor="background" transparent="1">
+			<convert type="FrontendInfo">AGC</convert>
+		</widget>
+		<eLabel text="BER:" position="1500,177" size="75,30" font="Regular;27" backgroundColor="background" foregroundColor="#e5b243" transparent="1" />
+		<widget source="session.FrontendStatus" render="Label" position="1575,177" size="120,30" font="Regular;27" backgroundColor="background" transparent="1">
+			<convert type="FrontendInfo">BER</convert>
+		</widget>
+		<eLabel position="15,216" zPosition="1" size="1680,2" backgroundColor="white" />
+		<widget source="session.RecordState" render="FixedLabel" text="Record" position="15,219" zPosition="5" size="195,30" font="Regular;27" valign="top" halign="center" foregroundColor="red" backgroundColor="transpBlack">
+			<convert type="ConditionalShowHide">Blink</convert>
+		</widget>
+		<widget source="session.CurrentService" render="FixedLabel" text="Subservices" position="210,219" zPosition="1" size="195,30" font="Regular;27" valign="top" halign="center" foregroundColor="green" backgroundColor="transpBlack">
+			<convert type="ServiceInfo">SubservicesAvailable</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="TimeshiftPossible" render="FixedLabel" text="Timeshift" position="405,219" zPosition="1" size="195,30" font="Regular;27" valign="top" halign="center" foregroundColor="yellow" backgroundColor="transpBlack">
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="ShowAudioOnYellow" render="FixedLabel" text="Audio" position="405,219" zPosition="1" size="195,30" font="Regular;27" valign="top" halign="center" foregroundColor="yellow" backgroundColor="transpBlack">
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<eLabel text="Plugins" position="600,219" zPosition="1" size="195,30" font="Regular;27" valign="top" halign="center" foregroundColor="blue" backgroundColor="transpBlack" />
+		<widget source="session.FrontendInfo" render="FixedLabel" text="DVB-S" position="1065,220" size="90,30" font="Regular;27" halign="right" foregroundColor="green" backgroundColor="transpBlack" transparent="1">
+			<convert type="FrontendInfo">TYPE</convert>
+			<convert type="ValueRange">0,0</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="DVB-C" position="1065,220" size="90,30" font="Regular;27" halign="right" foregroundColor="green" backgroundColor="transpBlack" transparent="1">
+			<convert type="FrontendInfo">TYPE</convert>
+			<convert type="ValueRange">1,1</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="DVB-T" position="1065,220" size="90,30" font="Regular;27" halign="right" foregroundColor="green" backgroundColor="transpBlack" transparent="1">
+			<convert type="FrontendInfo">TYPE</convert>
+			<convert type="ValueRange">2,2</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<eLabel text="Tuner A" position="1216,220" zPosition="1" size="120,30" font="Regular;27" halign="center" foregroundColor="darkgrey" backgroundColor="transpBlack" transparent="1" />
+		<eLabel text="Tuner B" position="1336,220" zPosition="1" size="120,30" font="Regular;27" halign="center" foregroundColor="darkgrey" backgroundColor="transpBlack" transparent="1" />
+		<eLabel text="Tuner C" position="1456,220" zPosition="1" size="120,30" font="Regular;27" halign="center" foregroundColor="darkgrey" backgroundColor="transpBlack" transparent="1" />
+		<eLabel text="Tuner D" position="1576,220" zPosition="1" size="120,30" font="Regular;27" halign="center" foregroundColor="darkgrey" backgroundColor="transpBlack" transparent="1" />
+		<widget source="session.TunerInfo" render="FixedLabel" text="Tuner A" position="1216,220" zPosition="2" size="120,30" font="Regular;27" halign="center" foregroundColor="yellow" backgroundColor="transpBlack" transparent="1">
+			<convert type="TunerInfo">TunerUseMask</convert>
+			<convert type="ValueBitTest">1</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.TunerInfo" render="FixedLabel" text="Tuner B" position="1336,220" zPosition="2" size="120,30" font="Regular;27" halign="center" foregroundColor="yellow" backgroundColor="transpBlack" transparent="1">
+			<convert type="TunerInfo">TunerUseMask</convert>
+			<convert type="ValueBitTest">2</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.TunerInfo" render="FixedLabel" text="Tuner C" position="1456,220" zPosition="2" size="120,30" font="Regular;27" halign="center" foregroundColor="yellow" backgroundColor="transpBlack" transparent="1">
+			<convert type="TunerInfo">TunerUseMask</convert>
+			<convert type="ValueBitTest">4</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.TunerInfo" render="FixedLabel" text="Tuner D" position="1576,220" zPosition="2" size="120,30" font="Regular;27" halign="center" foregroundColor="yellow" backgroundColor="transpBlack" transparent="1">
+			<convert type="TunerInfo">TunerUseMask</convert>
+			<convert type="ValueBitTest">8</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="Tuner A" position="1216,220" zPosition="3" size="120,30" font="Regular;27" halign="center" foregroundColor="green" backgroundColor="transpBlack" transparent="1">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">0,0</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="Tuner B" position="1336,220" zPosition="3" size="120,30" font="Regular;27" halign="center" foregroundColor="green" backgroundColor="transpBlack" transparent="1">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">1,1</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="Tuner C" position="1456,220" zPosition="3" size="120,30" font="Regular;27" halign="center" foregroundColor="green" backgroundColor="transpBlack" transparent="1">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">2,2</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="Tuner D" position="1576,220" zPosition="3" size="120,30" font="Regular;27" halign="center" foregroundColor="green" backgroundColor="transpBlack" transparent="1">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">3,3</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+	</screen>
+	<screen name="Menu" position="510,201" size="900,753" title="Main menu">
+		<eLabel position="0,0" size="900,3" backgroundColor="grey" zPosition="5" />
+		<widget source="title" render="Label" position="15,15" size="870,52" font="Regular;40" halign="center" />
+		<eLabel position="15,75" size="870,3" backgroundColor="grey" zPosition="5" />
+		<widget source="menu" render="Listbox" enableWrapAround="1" position="15,82" size="870,675" scrollbarMode="showOnDemand" selectionPixmap="dreamTV-HD/menu/select1080_25.png">
+			<convert type="StringList" />
+		</widget>
+	</screen>
+	<screen name="ChannelSelection" zPosition="1000" position="120,150" size="1680,840" title="Channel Selection">
+		<eLabel position="0,0" size="1710,3" backgroundColor="grey" />
+		<eLabel position="1200,0" size="3,777" backgroundColor="grey" />
+		<widget name="list" position="15,30" size="1170,720" scrollbarMode="showOnDemand" selectionPixmap="dreamTV-HD/menu/select780_30.png" foregroundColorServiceNotAvail="#666666" serviceItemHeight="45" serviceNumberFont="Regular;36" serviceNameFont="Regular;36" serviceInfoFont="Regular;33" />
+		<eLabel position="0,777" size="1680,3" backgroundColor="grey" />
+		<widget name="key_red" position="45,788" size="375,45" font="Regular;36" halign="center" valign="center" foregroundColor="red" />
+		<widget name="key_green" position="450,788" size="375,45" font="Regular;36" halign="center" valign="center" foregroundColor="green" />
+		<widget name="key_yellow" position="855,788" size="375,45" font="Regular;36" halign="center" valign="center" foregroundColor="yellow" />
+		<widget name="key_blue" position="1260,788" size="375,45" font="Regular;36" halign="center" valign="center" foregroundColor="blue" />
+		<widget source="ServiceEvent" render="Label" position="1215,15" zPosition="1" size="450,75" font="Regular;36" halign="center" foregroundColor="white">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="1215,105" zPosition="1" size="450,72" font="Regular;33" halign="center">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="1340,195" zPosition="1" size="90,33" font="Regular;30" halign="right">
+			<convert type="EventTime">StartTime</convert>
+			<convert type="ClockToText" />
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="1437,195" zPosition="1" size="105,33" font="Regular;30" halign="left">
+			<convert type="EventTime">EndTime</convert>
+			<convert type="ClockToText">Format:- %H:%M</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Progress" position="1215,237" zPosition="1" pixmap="dreamTV-HD/progress.png" size="450,22" borderWidth="2" borderColor="#cccccc">
+			<convert type="EventTime">Progress</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="1215,270" zPosition="1" size="450,450" font="Regular;30" foregroundColor="#dddddd">
+			<convert type="EventName">ExtendedDescription</convert>
+		</widget>
+		<ePixmap pixmap="skin_default/icons/clock.png" position="1530,742" zPosition="1" size="21,21" alphatest="on" />
+		<widget source="global.CurrentTime" render="Label" position="1560,735" zPosition="1" size="105,30" font="Regular;33" halign="center">
+			<convert type="ClockToText" />
+		</widget>
+	</screen>
+	<screen name="ChoiceBox" position="225,150" size="825,600" title="Input">
+		<eLabel position="0,0" size="1650,3" backgroundColor="grey" />
+		<widget name="text" position="15,15" size="825,38" font="Regular;30" />
+		<widget name="list" position="0,45" size="825,502" scrollbarMode="showOnDemand" selectionPixmap="dreamTV-HD/menu/select1080_25.png" />
+		<applet type="onLayoutFinish" />
+	</screen>
+	<screen name="EPGSelection" position="135,135" size="1650,840" zPosition="10" title="EPG Selection">
+		<eLabel position="0,0" size="1650,3" backgroundColor="grey" />
+		<widget name="list" position="15,30" size="1170,712" scrollbarMode="showOnDemand" selectionPixmap="dreamTV-HD/menu/select1080_25.png" transparent="1" />
+		<eLabel position="0,777" size="1650,3" backgroundColor="grey" />
+		<eLabel position="1200,0" size="3,777" backgroundColor="grey" />
+		<widget source="Event" render="Label" position="1215,30" size="420,696" font="Regular;30" foregroundColor="white" backgroundColor="black" transparent="1">
+			<convert type="EventName">ExtendedDescription</convert>
+		</widget>
+		<ePixmap pixmap="skin_default/icons/clock.png" position="1515,742" zPosition="1" size="21,21" alphatest="on" />
+		<widget source="global.CurrentTime" render="Label" position="1545,735" zPosition="1" size="105,30" font="Regular;33" halign="center">
+			<convert type="ClockToText" />
+		</widget>
+		<widget name="key_red" position=" 30,788" size="375,45" font="Regular;36" halign="center" valign="center" foregroundColor="red" />
+		<widget name="key_green" position="435,788" size="375,45" font="Regular;36" halign="center" valign="center" foregroundColor="green" />
+		<widget name="key_yellow" position="840,788" size="375,45" font="Regular;36" halign="center" valign="center" foregroundColor="yellow" />
+		<widget name="key_blue" position="1245,788" size="375,45" font="Regular;36" halign="center" valign="center" foregroundColor="blue" />
+		<widget source="Service" render="Label" position="0,0" size="0,0">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+	</screen>
+	<screen name="EventView" position="135,150" size="1650,840" title="Eventview">
+		<eLabel position="0,0" size="1650,3" backgroundColor="grey" />
+		<widget name="channel" position="60,15" size="510,38" font="Regular;33" backgroundColor="transpBlack" transparent="1" />
+		<widget name="datetime" position="570,15" size="510,38" font="Regular;33" halign="center" backgroundColor="transpBlack" transparent="1" />
+		<widget name="duration" position="1080,15" size="510,38" font="Regular;33" halign="right" backgroundColor="transpBlack" transparent="1" />
+		<eLabel position="0,60" size="1650,3" backgroundColor="grey" />
+		<widget name="epg_description" position="60,90" size="1560,687" font="Regular;33" backgroundColor="transpBlack" transparent="1" />
+		<eLabel position="0,777" size="1650,3" backgroundColor="grey" />
+		<widget name="key_red" position=" 30,788" size="375,45" font="Regular;36" halign="center" valign="center" foregroundColor="red" />
+		<widget name="key_green" position="435,788" size="375,45" font="Regular;36" halign="center" valign="center" foregroundColor="green" />
+		<widget name="key_yellow" position="840,788" size="375,45" font="Regular;36" halign="center" valign="center" foregroundColor="yellow" />
+		<widget name="key_blue" position="1245,788" size="375,45" font="Regular;36" halign="center" valign="center" foregroundColor="blue" />
+	</screen>
+	<screen name="MoviePlayer" position="104,849" size="1713,198" title="InfoBar" backgroundColor="transparent2" flags="wfNoBorder">
+		<eLabel position="2,2" zPosition="-1" size="1710,195" backgroundColor="transpBlack" />
+		<eLabel position="2,2" zPosition="1" size="1710,3" backgroundColor="grey" />
+		<eLabel position="2,194" zPosition="1" size="1710,3" backgroundColor="grey" />
+		<eLabel position="2,4" zPosition="1" size="3,189" backgroundColor="grey" />
+		<eLabel position="1708,4" zPosition="1" size="3,189" backgroundColor="grey" />
+		<widget source="global.CurrentTime" render="Label" position="1518,10" size="120,38" font="Regular;36" valign="top" halign="right" backgroundColor="#333333" transparent="1">
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="1641,14" size="45,45" font="Regular;27" valign="top" halign="left" backgroundColor="#333333" transparent="1">
+			<convert type="ClockToText">Format::%S</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="1520,52" size="165,30" font="Regular;27" halign="right" backgroundColor="transpBlack" foregroundColor="grey" transparent="1">
+			<convert type="ClockToText">Format:%d.%m.%Y</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="22,9" size="1200,81" font="Regular;36" backgroundColor="transpBlack" transparent="1">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		<ePixmap pixmap="dreamTV-HD/ico_dolby_off.png" position="1335,15" size="86,30" zPosition="1" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="dreamTV-HD/ico_dolby_on.png" position="1335,15" size="86,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">IsMultichannel</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<ePixmap pixmap="dreamTV-HD/ico_format_off.png" position="1440,14" size="54,30" zPosition="1" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="dreamTV-HD/ico_format_on.png" position="1440,14" size="54,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">IsWidescreen</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.RecordState" render="FixedLabel" text="REC" position="1230,57" zPosition="5" size="64,26" font="Regular;24" valign="top" halign="center" foregroundColor="red" backgroundColor="transpBlack">
+			<convert type="ConditionalShowHide">Blink</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" font="Regular;27" position="1320,54" size="82,27" halign="right" foregroundColor="#e5b243" backgroundColor="transpBlack" transparent="1">
+			<convert type="ServiceInfo">VideoWidth</convert>
+		</widget>
+		<eLabel text="x" font="Regular;27" position="1402,54" size="22,27" halign="center" foregroundColor="#e5b243" backgroundColor="transpBlack" transparent="1" />
+		<widget source="session.CurrentService" render="Label" font="Regular;27" position="1425,54" size="82,27" halign="left" foregroundColor="#e5b243" backgroundColor="transpBlack" transparent="1">
+			<convert type="ServiceInfo">VideoHeight</convert>
+		</widget>
+		<eLabel position="15,90" zPosition="1" size="1680,3" backgroundColor="white" />
+		<widget source="session.CurrentService" render="Label" position="15,110" size="150,38" font="Regular;33" halign="right" valign="center" backgroundColor="transpBlack" transparent="1">
+			<convert type="ServicePosition">Position</convert>
+		</widget>
+		<ePixmap position="180,116" size="900,24" pixmap="dreamTV-HD/mpslider.png" zPosition="3" alphatest="blend" />
+		<widget source="session.CurrentService" render="PositionGauge" position="210,117" size="840,21" zPosition="2" pointer="dreamTV-HD/pointer.png:13,3">
+			<convert type="ServicePosition">Gauge</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="1095,110" size="150,38" font="Regular;33" halign="left" valign="center" backgroundColor="transpBlack" transparent="1">
+			<convert type="ServicePosition">Remaining</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="540,147" size="180,38" font="Regular;36" halign="center" valign="center" backgroundColor="transpBlack" transparent="1">
+			<convert type="ServicePosition">Length</convert>
+		</widget>
+		<ePixmap position="1268,120" zPosition="1" size="390,48" pixmap="dreamTV-HD/mp_buttons.png" alphatest="on" />
+	</screen>
+	<screen name="NumberZap" position="660,532" size="600,90" title="Channel">
+		<eLabel position="0,0" size="600,3" backgroundColor="grey" zPosition="5" />
+		<widget name="channel" position="45,22" size="195,42" font="Regular;38" />
+		<widget name="number" position="285,22" size="120,42" halign="right" font="Regular;38" />
+	</screen>
+	<screen name="Setup" position="285,150" size="1350,840" title="Setup">
+		<eLabel position="0,0" size="1350,3" backgroundColor="grey" />
+		<widget source="Title" render="Label" position="30,15" size="870,52" font="Regular;34" />
+		<eLabel position="0,68" size="1350,3" backgroundColor="grey" />
+		<widget name="config" position="30,98" size="1290,638" scrollbarMode="showOnDemand" selectionPixmap="dreamTV-HD/menu/select1080_25.png" />
+		<eLabel position="0,777" size="1350,3" backgroundColor="grey" />
+		<widget source="key_red" render="Label" position="285,788" size="375,45" font="Regular;36" halign="center" valign="center" foregroundColor="red" />
+		<widget source="key_green" render="Label" position="690,788" size="375,45" font="Regular;36" halign="center" valign="center" foregroundColor="green" />
+	</screen>
+	<screen name="SkinSelector" position="360,150" size="1200,840" title="Choose your Skin">
+		<eLabel position="0,0" size="1200,3" backgroundColor="grey" zPosition="5" />
+		<widget name="SkinList" position="15,15" size="675,712" scrollbarMode="showOnDemand" selectionPixmap="dreamTV-HD/menu/select1080_25.png" />
+		<eLabel position="705,3" size="3,774" backgroundColor="grey" zPosition="5" />
+		<widget name="Preview" position="750,210" size="420,315" alphatest="on" />
+		<eLabel position="0,777" size="1200,3" backgroundColor="grey" />
+		<widget source="key_red" render="Label" position="15,788" size="375,45" font="Regular;36" halign="center" valign="center" foregroundColor="red" />
+		<widget source="introduction" render="Label" position="450,788" size="735,45" zPosition="10" font="Regular;36" halign="center" valign="center" backgroundColor="#25062748" transparent="1" />
+	</screen>
+	</skin>

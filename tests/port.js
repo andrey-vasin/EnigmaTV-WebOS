@@ -1,0 +1,399 @@
+'use strict'
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('path')
+;(async()=>{
+ const b=await chromium.launch({channel:'chrome',headless:true})
+ try{
+ const page=await b.newPage({viewport:{width:1920,height:1080}})
+ const errors=[]
+ page.on('pageerror',e=>{errors.push(e.message);console.error(String(e.stack).slice(0,600))})
+ page.on('console',m=>{if(m.type()==='error'&&!m.text().startsWith('Failed to load resource')){errors.push(m.text());console.log(m.text().slice(0,610))}})
+ await page.route('**/*',route=>{
+ const u=new URL(route.request().url()),p=path.resolve('app','.'+decodeURIComponent(u.pathname))
+ if(process.env.RESERVE&&u.host==='test.invalid'&&u.pathname==='/data.js'){
+  const code=require('fs').readFileSync(p,'utf8')+'\n;const startGuide=TV.guide;TV.guide=(u,w,f,d,e)=>startGuide(u,w,f,g=>{TV.db=g;d(g)},e)'
+  return route.fulfill({body:code,contentType:'text/javascript'})
+ }
+ if(process.env.MATRIX&&u.host==='test.invalid'&&u.pathname==='/runtime/enigma.js'){
+  const code=require('fs').readFileSync(p,'utf8').replace('(new Host()).','(TV.host=new Host()).')
+  return route.fulfill({body:code,contentType:'text/javascript'})
+ }
+ if(u.host==='test.invalid'&&p.startsWith(path.resolve('app')+path.sep))return route.fulfill({path:p})
+ return route.abort()
+ })
+ await page.addInitScript(({skin,scale,setup,edem,colors,category,reserve})=>{
+ const t=Math.floor(Date.now()/1000),names=['Первый канал HD','Россия 1 HD','ТВ Центр HD','НТВ HD','Пятый канал','Матч ТВ HD','Домашний HD','СТС HD','РЕН ТВ HD','МУЗ-ТВ','ТНТ HD','Пятница! HD','ТВ-3 HD','Че!','Тестовый канал']
+ if(reserve)names[9]='РЕН ТВ +2'
+ const list='#EXTM3U x-tvg-url="https://guide.invalid/epg"\n'+names.map((n,i)=>'#EXTINF:0 group-title="'+(category&&i===names.length-1?'Другие':'Общественные')+'" tvg-id="'+(reserve&&i===9?8:i)+'" tvg-rec="7",'+n+'\nhttps://video.invalid/'+i).join('\n')
+ const epg=names.map((n,i)=>[String(i),n])
+ names.forEach((n,i)=>epg.push([String(i),t-3900,t-300,'Вчера',''],[String(i),t-300,t+600,i===0?'Художественный фильм «Большое путешествие на север»':'Концерт','Описание передачи для проверки. Длинный текст, который должен переноситься по словам и не вылезать за края окна скина.'],[String(i),t+600,t+2400,'Время','Вечерние новости']))
+ const extra=[['ren','РЕН ТВ HD'],['ren','РенТВ'],['ren2','РЕН ТВ (+2)'],['a','ТНТ'],['b','ТНТ HD'],['p','Первый канал'],
+ ...['ren','ren2','a','b','p'].map(id=>[id,t-300,t+600,id,'']),['ren',t+600,t+1800,'overlap','']]
+ if(reserve)for(let i=epg.length-1;i>=0;i--){
+  const r=epg[i]
+  if(['8','9','10'].includes(r[0])&&r[3]==='Концерт')epg.splice(i,1)
+ }
+ if(edem)localStorage.e2=JSON.stringify({source:{type:'iLook',set:1,key:'sample',host:'example.invalid'}})
+ if(!edem&&!setup&&!localStorage.e2tv)localStorage.e2tv=JSON.stringify({provider:'M3U',playlist:'https://test.invalid/list',skin,o_colors:colors,o_font:scale,group:'Общественные'})
+ const delay=window.setTimeout
+ window.setTimeout=function(f,ms,...a){return delay(f,ms===20000?1:ms,...a)}
+ window.PalmServiceBridge=class{
+ cancel(){}
+ call(method,body){let rows=JSON.parse(body).guide?epg:edem?[edem]:[btoa(unescape(encodeURIComponent(list)))]
+ if(JSON.parse(body).url==='https://iptvx.one/EPG_NOARCH'){
+  rows=extra;window.externalAgent=JSON.parse(body).agent
+ }
+ setTimeout(()=>this.onservicecallback(JSON.stringify({returnValue:true,rows,done:true})),10)}
+ }
+ HTMLMediaElement.prototype.play=function(){setTimeout(()=>window.TV.hideSplash(),5);return Promise.resolve()}
+ HTMLMediaElement.prototype.load=function(){}
+ Object.defineProperty(HTMLMediaElement.prototype,'src',{get(){return this.dataset.src},set(s){this.dataset.src=s}})
+ },{skin:process.env.SKIN||'MX_Titanium_C',reserve:!!process.env.RESERVE,category:!!process.env.CATEGORY,colors:Number(process.env.COLORS||0),scale:Number(process.env.SCALE||3),setup:!!process.env.SETUP,edem:process.env.EDEM?require("fs").readFileSync("app/edem1.txt","base64"):null})
+ const hit=async(...keys)=>{for(const k of keys)await page.keyboard.press(k);await page.waitForTimeout(70)}
+ const state=()=>page.evaluate(()=>TV.status)
+ const check=async name=>assert.equal((await state()).screen,name)
+ const snap=async name=>{if(process.env.SNAP===name){const im=await page.screenshot();require('child_process').execFileSync('wsl.exe',['-d','Ubuntu-24.04','--','tee',process.env.CAPTURE],{input:im,stdio:['pipe','ignore','inherit']})}}
+ page.setDefaultTimeout(7500)
+ await page.goto('https://test.invalid/index.html')
+ for(let i=0;i<30&&!await page.evaluate(()=>window.TV&&TV.status);i++)await page.waitForTimeout(100)
+ if(process.env.EDEM){
+  for(let n=0;n<2;n++){
+   for(let i=0;i<60&&!await page.evaluate(()=>window.TV&&TV.status&&TV.status.channels);i++)await page.waitForTimeout(100)
+   assert((await state()).channels>3000)
+   assert(await page.evaluate(()=>TV.video.src.includes('/SAMPLE/')))
+   console.log('iLook',n?'cached':'initial',(await state()).channels)
+   await page.waitForTimeout(300)
+   if(!n)await page.reload()
+  }
+  assert.deepEqual(errors,[]);return
+ }
+ if(process.env.SETUP){
+ await check('Setup');await hit('ArrowDown','Enter')
+ await page.fill('input','https://list.invalid/test');await hit('Enter','Escape')
+ }
+ for(let i=0;i<30&&!(await state()).events;i++)await page.waitForTimeout(100)
+ await hit('Enter');await page.waitForTimeout(600)
+ console.log(await state())
+ if(process.env.RESERVE){
+  const waitForGuide=async fn=>{for(let i=0;i<80;i++){if(await page.evaluate(fn))return;await page.waitForTimeout(100)}throw Error(JSON.stringify(await page.evaluate(()=>TV.guideStatus)))}
+  for(let n=0;n<2;n++){
+   await waitForGuide(()=>TV.guideStatus&&TV.guideStatus.reserve&&['cache','done'].includes(TV.guideStatus.reserve.phase)&&localStorage.guideNow)
+   const result=await page.evaluate(()=>{
+    const db=TV.db,t=Date.now()/1000
+    return [['8','РЕН ТВ HD'],['8','РЕН ТВ +2'],['10','ТНТ'],['0','Первый канал']].map(([id,name])=>{
+     const k=TV.match(db,id,null,TV.norm(name))
+     return TV.events(db,k,t-4100,0).map(r=>r[3])
+    })
+   })
+   assert.deepEqual(result[0],['Вчера','ren','Время'])
+   assert.deepEqual(result[1],['Вчера','ren2','Время'])
+   assert.deepEqual(result[2],['Вчера','Время'])
+   assert(result[3][1].includes('фильм'))
+   if(!n){
+    assert.equal(await page.evaluate(()=>window.externalAgent),'EnigmaTV/0.1')
+    await waitForGuide(()=>{let s=atob(localStorage.guideNow);return !!JSON.parse(fflate.strFromU8(fflate.inflateSync(Uint8Array.from(s,c=>c.charCodeAt(0)))))[5]})
+    await page.reload()
+   }else assert.equal(await page.evaluate(()=>TV.guideStatus.reserve.phase),'cache')
+  }
+  assert.deepEqual(errors,[]);console.log('OK: guide gaps, regions, ambiguity, archive, overlaps, cache');return
+ }
+ if(process.env.CATEGORY){
+  const long=async()=>{
+   await page.keyboard.down('Enter');await page.waitForTimeout(600)
+   await page.keyboard.up('Enter');await page.waitForTimeout(120)
+  }
+  const labels=()=>page.evaluate(()=>{
+   const labels=[],paint=TV.text
+   TV.text=function(s,...args){labels.push(s);paint(s,...args)}
+   try{TV.draw()}finally{TV.text=paint}
+   return labels
+  })
+  const own=()=>page.evaluate(()=>JSON.parse(JSON.parse(localStorage.e2tv).own))
+  const pick=async()=>{
+   await long();await hit('Enter');await check('ChoiceBox')
+   const text=await labels()
+   for(const name of ['Моя подборка','Общественные','Другие','Избранное'])assert(text.includes(name),JSON.stringify(text))
+   assert(!text.includes('Новая категория…'));assert(!text.includes('Все каналы'))
+  }
+  await hit('ArrowLeft','3')
+  assert(await page.isVisible('#entry'))
+  await page.fill('#entry','Моя подборка')
+  await hit('Enter');await check('ChoiceBox')
+  assert.equal((await state()).i,1)
+  await snap('catEnter')
+  assert.deepEqual(await own(),{'Моя подборка':[]})
+  await hit('Escape');await check('ChannelSelection')
+  for(let n=0;n<2;n++){
+   await pick();await snap('categoryPicker')
+   await hit('Enter');await check('ChannelSelection')
+   assert.deepEqual(await own(),{'Моя подборка':['Первый канал HD']})
+  }
+  await hit('ArrowDown');await pick();await hit('Enter')
+  assert.deepEqual(await own(),{'Моя подборка':['Первый канал HD','Россия 1 HD']})
+  assert.equal((await state()).i,1)
+  for(let n=0;n<2;n++){
+   await pick();await hit('ArrowUp','Enter')
+   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.e2tv)['extra:Другие']),['Россия 1 HD|Общественные'])
+   await pick();await hit('ArrowDown','Enter')
+   assert.deepEqual(await page.evaluate(()=>TV.prefs.favs),['Россия 1 HD|Общественные'])
+  }
+  await hit('ArrowLeft','ArrowDown','Enter')
+  await check('ChannelSelection')
+  assert.equal(await page.evaluate(()=>TV.prefs.group),'Другие')
+  await page.reload();await page.waitForTimeout(700)
+  await hit('Enter');await check('ChannelSelection')
+  const rows=await labels()
+  assert(rows.includes('Тестовый канал')&&rows.includes('Россия 1 HD'),JSON.stringify(rows))
+  await long()
+  assert(!(await labels()).includes('Убрать из категории'))
+  await hit('Escape','ArrowLeft');await long()
+  assert(!(await labels()).includes('Удалить категорию'))
+  await hit('Escape','Escape');await pick();await hit('Escape')
+  assert.deepEqual(errors,[])
+  console.log('OK: 3 creates category, existing groups stay visible, provider + personal + favorites no duplicates, persistence and no provider deletion')
+  return
+ }
+ if(process.env.STATUS){
+  await require('./stream-info')(page,hit,snap)
+  assert.deepEqual(errors,[]);return
+ }
+ if(process.env.HINTS){
+  const read=async labels=>page.evaluate(labels=>{
+   const drawn=[],paint=TV.text
+   TV.text=function(s,x,y,n,z,c,b){
+    if(labels.includes(s))drawn.push({s,x,y,right:x+TV.measure(s,n,z,b)})
+    paint(s,x,y,n,z,c,b)
+   }
+   try{TV.draw()}finally{TV.text=paint}
+   return drawn
+  },labels)
+  const list=['Все','Категории','Программа','Избранное']
+  const hints=await read(list)
+  assert.deepEqual(hints.map(v=>v.s),list)
+  assert(hints.every(v=>v.y===hints[0].y))
+  const gaps=hints.slice(1).map((v,i)=>v.x-hints[i].right)
+  assert(Math.max(...gaps)-Math.min(...gaps)<3&&Math.min(...gaps)>40)
+  assert(hints[3].right<1258)
+  const guide=['Закрыть','Смотреть','Подробно']
+  await hit('ArrowRight');await page.waitForTimeout(300)
+  assert.deepEqual((await read(guide)).map(v=>v.s),guide)
+  await hit('ArrowDown')
+  assert.deepEqual((await read(guide)).map(v=>v.s),['Закрыть','Подробно'])
+  assert.deepEqual(errors,[])
+  console.log('OK: aligned channel hints, gap widths',gaps,'and active EPG commands')
+  return
+ }
+ if(process.env.CLOCK){
+  await hit('Escape','m','ArrowUp','ArrowUp','Enter','ArrowDown','ArrowDown','ArrowDown','ArrowDown','Enter')
+  const visible=()=>page.isVisible('#clock')
+  assert(await page.isVisible('#clock footer'))
+  await hit('Enter','ArrowRight','Enter','ArrowDown','ArrowRight')
+  const pos=()=>page.locator('#clock time').boundingBox()
+  await page.evaluate(()=>document.fonts.ready)
+  const p=await pos()
+  assert.equal(p.x,1531);assert.equal(p.y,143)
+  const track=await page.evaluate(async()=>{
+   const value=()=>parseInt(document.querySelector('#clock time').style.left)
+   const delay=ms=>new Promise(r=>setTimeout(r,ms))
+   function key(type,repeat){
+    const e=new KeyboardEvent(type,{bubbles:true,cancelable:true,repeat})
+    Object.defineProperty(e,'keyCode',{value:37})
+    document.dispatchEvent(e)
+   }
+   const x=value(),start=performance.now()
+   key('keydown',false)
+   await delay(550)
+   for(let i=0;i<30;i++)key('keydown',true)
+   const first=x-value()
+   await delay(1480)
+   key('keyup',false)
+   const seconds=(performance.now()-start)/1000,total=x-value()
+   await delay(220)
+   return {first,total,seconds,after:x-value()}
+  })
+  console.log('Clock hold',track)
+  assert(Math.abs(track.total-track.seconds*15)<2)
+  assert.equal(track.after,track.total);assert(track.first>=6&&track.first<=11)
+  const middle=await pos()
+  await page.mouse.move(middle.x+30,middle.y+30);await page.mouse.down()
+  await page.mouse.move(990-Math.round(middle.width/2),530);await page.mouse.up()
+  assert.equal(await page.locator('#clock aside:not([hidden])').count(),2)
+  await snap('clockcenter')
+  const near=await pos()
+  await page.mouse.move(near.x+30,near.y+30);await page.mouse.down()
+  await page.mouse.move(630,830);await page.mouse.up()
+  assert.equal((await pos()).x,600);assert.equal((await pos()).y,800)
+  await snap('clockmove')
+  await hit('Enter','ArrowRight','Enter','ArrowRight','Enter','ArrowRight','Enter')
+  assert.equal(await page.locator('#clock section span').count(),126)
+  await hit('ArrowDown','ArrowDown','ArrowRight','ArrowRight','ArrowRight')
+  await snap('clockpalette')
+  await hit('Enter','ArrowRight','Enter','ArrowRight','Enter','ArrowRight','Enter')
+  const saved=await page.evaluate(()=>JSON.parse(localStorage.e2tv).clock)
+  assert.deepEqual(saved,{on:true,x:600,y:800,color:39,size:82,shadow:2,palette:2})
+  assert(await visible())
+  await hit('Enter');await check('ChannelSelection');assert(!await visible())
+  await hit('ArrowRight','Enter');assert((await state()).archive);assert(await visible())
+  await page.evaluate(()=>TV.editClock())
+  await hit('Enter','Escape');assert(await visible())
+  await page.reload();await page.waitForSelector('#clock time')
+  assert.equal((await pos()).x,600)
+  await page.evaluate(()=>TV.editClock())
+  await page.evaluate(()=>{
+   Object.assign(TV.prefs.clock,{palette:undefined,color:48})
+   TV.editClock()
+  })
+  const clockColor=()=>page.locator('#clock time').evaluate(el=>getComputedStyle(el).color)
+  assert.equal(await clockColor(),'rgb(0, 0, 0)')
+  await hit('ArrowRight','ArrowRight','ArrowRight','Enter','ArrowRight','Escape')
+  assert.equal(await clockColor(),'rgb(0, 0, 0)')
+  await hit('Enter','ArrowRight','Enter')
+  assert.notEqual(await clockColor(),'rgb(0, 0, 0)')
+  await hit('ArrowRight','ArrowRight','Enter')
+  assert.equal(await page.evaluate(()=>TV.prefs.clock.original),undefined)
+  const sizes=await page.evaluate(()=>{
+   const widths=[]
+   for(let i=0;i<7;i++){
+    TV.prefs.o_font=i
+    TV.editClock()
+    const foot=document.querySelector('#clock footer')
+    const r=foot.getBoundingClientRect()
+    widths.push([parseInt(getComputedStyle(foot).fontSize),r.left,1920-r.right])
+   }
+   return widths
+  })
+  console.log('Clock sizes',sizes)
+  assert.equal(sizes[4][0],44)
+  assert(sizes.every(([size,left,right])=>left>=20&&right>=20))
+  await page.locator('#clock label').first().click()
+  await page.locator('#clock label').last().click()
+  assert(!await visible());assert.deepEqual(errors,[])
+  console.log('OK: clock, drag, arrows, palette, archive, persistence, cancel, disable')
+  return
+ }
+ if(process.env.ORDER){
+  const long=async()=>{
+   await page.keyboard.down('Enter');await page.waitForTimeout(600)
+   await page.keyboard.up('Enter');await page.waitForTimeout(90);await check('ChoiceBox')
+  }
+  for(const g of ['Все каналы','Общественные','Избранное','Мои']){
+   const removable=['Избранное','Мои'].includes(g)
+   await page.evaluate(g=>{
+    const p=TV.prefs
+    p.group=g
+    const names=['Первый канал HD','Россия 1 HD','ТВ Центр HD']
+    p.own=JSON.stringify({'Мои':names})
+    p.favs=names.map(n=>n+'|Общественные')
+    p.last=names[0]+'|Общественные';p.lastChannel=''
+    TV.save()
+   },g)
+   await page.reload();await page.waitForTimeout(450);await hit('Enter');await check('ChannelSelection')
+   const ids=()=>page.evaluate(g=>TV.orderIDs(g),g)
+   assert.equal((await ids()).length,0)
+   await long();if(removable)await snap('actions')
+   await hit('ArrowDown');await hit('Escape')
+   assert.equal((await state()).i,1)
+   const reordered=await ids()
+   assert(reordered[0].startsWith('Россия 1 HD|'))
+   assert(reordered[1].startsWith('Первый канал HD|'))
+   await page.reload();await page.waitForTimeout(450);await hit('Enter')
+   assert.equal((await state()).i,1)
+   await long();await hit('ArrowRight');await check('ChoiceBox')
+   await hit('ArrowUp','Enter');await check('ChannelSelection')
+   assert.equal(await page.evaluate(g=>TV.orderMode(g,0),g),1)
+   await long();await hit('ArrowRight','ArrowDown','Enter')
+   assert.equal((await state()).i,1)
+   await long();await hit('ArrowLeft')
+   await check(removable?'ChannelSelection':'ChoiceBox')
+   if(removable){
+    const len=await page.evaluate(g=>g==='Избранное'?TV.prefs.favs.length:JSON.parse(TV.prefs.own)[g].length,g)
+    assert.equal(len,2)
+   }else assert.deepEqual(await ids(),reordered)
+   console.log('OK',g,removable?'remove':'no removal')
+  }
+  assert.deepEqual(errors,[]);return
+ }
+ if(process.env.MATRIX){
+  const summary=await page.evaluate(async()=>{
+   const h=TV.host,fn=name=>Object.getOwnPropertyNames(Object.getPrototypeOf(h)).find(k=>k.startsWith(name+'_'))
+   const draw=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r())))
+   let n=0,sizes=[],miss=[]
+   for(const name of TV.skins){
+    if(!h[fn('loadSkin')](name))throw Error(name)
+    for(let i=0;i<7;i++){
+     TV.prefs.o_font=i;h[fn('applyOptions')]();TV.repaint()
+     await draw();await document.fonts.ready;await draw()
+     if(TV.status.skin!==name||TV.status.rows<1)throw Error(name+' '+i)
+     if(name==='MX_Titanium_C')sizes.push(TV.status.rows)
+     let row=false
+     for(let y=10;y<TV.height&&!row;y+=12)for(let x=10;x<TV.width;x+=60)if(TV.find(x,y)===0){row=true;break}
+     if(!row)miss.push([name,i])
+     n++
+    }
+   }
+   return {n,sizes,miss}
+  })
+  console.log(summary);assert.equal(summary.n,280);assert.deepEqual(summary.miss,[]);assert.deepEqual(errors,[]);return
+ }
+ await snap('list')
+ await page.keyboard.down('ArrowDown')
+ for(let i=0;i<4;i++){await page.waitForTimeout(100);await page.keyboard.down('ArrowDown')}
+ await page.waitForTimeout(100)
+ assert(await page.evaluate(()=>TV.fast))
+ const cursor=(await state()).i
+ assert(cursor>1)
+ await page.keyboard.up('ArrowDown');await page.waitForTimeout(180)
+ assert.equal((await state()).i,cursor)
+ assert.equal(await page.evaluate(()=>TV.fast),false)
+ for(let i=0;i<cursor;i++)await page.keyboard.press('ArrowUp')
+ await page.waitForTimeout(100);assert.equal((await state()).i,0)
+ await check('ChannelSelection')
+ await hit('ArrowRight');await check('EPGSelection');await snap('guide')
+ await hit('ArrowRight');await check('EventView');await hit('Escape','ArrowDown')
+ await page.keyboard.down('Enter');await page.waitForTimeout(610);await page.keyboard.up('Enter')
+ assert.equal(await page.evaluate(()=>TV.prefs.remind.length),1)
+ await hit('ArrowUp','Enter');await check('')
+ assert((await state()).archive);assert.match(await page.evaluate(()=>TV.video.src),/utc=/)
+ await snap('info')
+ const at=()=>page.evaluate(()=>Number(new URL(TV.video.src).searchParams.get('utc')))
+ const start=await at()
+ await hit('Enter');await check('EPGSelection');assert.equal((await state()).i,1)
+ await hit('Escape','ArrowDown');await check('Seek');await snap('seek')
+ await hit('ArrowLeft','ArrowUp','3');assert.equal(await at(),start)
+ await hit('Enter');await check('');assert.equal(await at(),start+5)
+ await hit('ArrowLeft');await check('Seek');await hit('Escape')
+ assert.equal(await at(),start+5)
+ await hit('ArrowDown','ArrowRight');await page.waitForTimeout(3150)
+ await check('');assert.equal(await at(),start-45)
+ await hit('Enter');await check('EPGSelection');assert.equal((await state()).i,0)
+ await hit('Escape','5');assert.equal(await at(),start)
+ await hit('2');assert.equal(await at(),start-3600)
+ await hit('5');assert.equal(await at(),start)
+ await hit('Escape');await check('ChoiceBox');await hit('Escape')
+ assert((await state()).archive)
+ await hit('8');assert(!(await state()).archive)
+ await page.keyboard.down('Enter');await page.waitForTimeout(610);await page.keyboard.up('Enter')
+ await check('Menu');await snap('menu')
+ await hit('Escape');await page.mouse.click(100,110)
+ await page.waitForTimeout(120);await check('ChannelSelection')
+ await page.mouse.wheel(0,100);await page.waitForTimeout(120)
+ assert.equal((await state()).i,1)
+ await hit('ArrowLeft');await check('ChoiceBox');await snap('groups')
+ await hit('Escape');await check('ChannelSelection')
+ await page.setViewportSize({width:1280,height:720})
+ const point=await page.evaluate(()=>{
+  for(let y=10;y<TV.height;y+=6)for(let x=60;x<TV.width;x+=60)
+   if(TV.find(x,y)===2)return [x*2/3,y*2/3]
+ })
+ await page.mouse.move(...point);await page.waitForTimeout(100);assert.equal((await state()).i,2)
+ await page.mouse.click(...point);await page.waitForTimeout(100);await check('')
+ await page.mouse.click(100,110);await page.waitForTimeout(100);await check('ChannelSelection')
+ await page.mouse.click(60,50);await page.waitForTimeout(100);await check('')
+ assert.equal(await page.evaluate(()=>TV.guideStatus.saved),true)
+ await page.reload()
+ for(let i=0;i<60&&!await page.evaluate(()=>window.TV&&TV.status&&TV.status.events);i++)await page.waitForTimeout(100)
+ assert.equal(await page.evaluate(()=>TV.guideStatus.phase),'cache')
+ assert.equal((await state()).events,45)
+ assert.deepEqual(errors,[])
+ console.log('OK: channels, guide, details, reminder, recording, seek, menu, mouse, categories')
+ }finally{await b.close()}
+})().catch(err=>{console.error(err);process.exitCode=1})

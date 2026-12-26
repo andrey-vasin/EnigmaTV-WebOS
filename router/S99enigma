@@ -1,0 +1,37 @@
+#!/bin/sh
+# OPKG service for Keenetic. One process, no network listener.
+PATH=/opt/sbin:/opt/bin:/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+umask 077
+app=/opt/bin/enigma-tv
+cfg=/opt/etc/enigma-tv
+pid=/var/run/enigma-tv.pid
+tv=192.168.1.144
+running() {
+    [ -r "$pid" ] || return 1
+    read -r n < "$pid" || return 1
+    case "$n" in ''|*[!0-9]*) return 1 ;; esac
+    [ "$(readlink "/proc/$n/exe")" = "$(readlink -f "$app")" ]
+}
+start() {
+    running && return 0
+    [ -x "$app" ] || return 1
+    mkdir -p "$cfg" && chmod 700 "$cfg" || return 1
+    "$app" -tv "$tv" -pair -key "$cfg/pair.key" </dev/null >/tmp/enigma-tv.log 2>&1 &
+    echo "$!" > "$pid"
+}
+stop() {
+    if running; then
+        kill "$n" || return 1
+        for i in 1 2 3 4 5; do running || break; sleep 1; done
+        running && return 1
+    fi
+    rm -f "$pid"
+}
+case "$1" in
+    start|"") start ;;
+    stop) stop ;;
+    restart) stop && start ;;
+    status) if running; then echo running; else echo stopped; exit 1; fi ;;
+    *) echo "Use start, stop, restart or status"; exit 2 ;;
+esac

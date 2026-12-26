@@ -1,0 +1,19 @@
+*{box-sizing:border-box}
+html,body{margin:0;overflow:hidden;background:#000;width:100%;height:100%;color:white;font-family:Arial,sans-serif}
+video,#black,#osd,#splash{position:absolute;left:0;top:0;width:100%;height:100%}
+video{background:#000;object-fit:contain}
+#black,#splash{background:#000;pointer-events:none}
+#splash{transition:opacity 220ms;overflow:hidden}
+#splash.done{opacity:0;visibility:hidden;transition:opacity 220ms,visibility 0s 220ms}
+#splash img{position:absolute;transform:translate(-50%,-50%)}
+#logo{width:40.625%;left:50.52%;top:35.65%}
+#title{left:50%;top:71.296%;height:15.74%}
+#progress{position:absolute;left:33.854%;width:32.292%;top:81.3%;height:1.111%;background:#16202e;border-radius:6px;overflow:hidden}
+#load{width:5%;height:100%;border-radius:6px;background:linear-gradient(to right,#3a1fb8,#008cff 60%,#bfe9ff);transition:width 300ms}
+#task,#version{position:absolute;left:0;width:100%;text-align:center;top:84.7%;font-size:2.963vh;color:#b9c7d8}
+#version{top:94.2%;font-size:2.037vh;color:#55606e}
+form{position:absolute;left:16.667%;right:16.667%;top:10%;padding:2.6vw;background:#102330;font-size:3vh;box-shadow:0 0 0 2500px rgba(0,0,0,.64)}
+input,button{padding:1.5vh;font-size:3.15vh}
+input{display:block;width:100%;margin:2.4vh 0}
+button{color:white;background:#096686;border:none;margin-right:1vw;cursor:pointer}
+:focus{outline:4px solid #6be4ff}

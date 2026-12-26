@@ -1,0 +1,37 @@
+    private var visible: List<Channel>? = null
+    private var visibleGroup = ""
+    private var visibleSort = -1
+    private var visibleAdult = -1
+    private var visibleUnlocked = false
+    private val positions = HashMap<Channel, Int>()
+
+    private fun invalidateChannels() {
+        visible = null
+        movingIDs = null
+        positions.clear()
+        numCh = null
+    }
+
+    /** Do not re-filter thousands of channels on every key press or number lookup. */
+    fun view(): List<Channel> {
+        val sort = opt["sort"]
+        val adult = opt["adult"]
+        val rows = visible
+        if (rows != null && visibleGroup == group && visibleSort == sort &&
+            visibleAdult == adult && visibleUnlocked == unlocked) return rows
+        val list = channelsOf(group)
+        movingIDs = null
+        positions.clear()
+        list.forEachIndexed { index, c -> positions.putFirst(c, index) }
+        visible = list
+        visibleGroup = group
+        visibleSort = sort
+        visibleAdult = adult
+        visibleUnlocked = unlocked
+        return list
+    }
+
+    fun index(c: Channel?): Int {
+        view()
+        return if (c == null) -1 else positions[c] ?: -1
+    }

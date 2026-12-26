@@ -1,0 +1,455 @@
+<?xml version='1.0' encoding='utf-8'?>
+<skin><output id="0">
+		<resolution xres="1920" yres="1080" bpp="32" />
+	</output>
+	<colors>
+		<color name="white" value="#ffffff" />
+		<color name="grey" value="#bbbbbb" />
+		<color name="grey2" value="#aaaaaa" />
+		<color name="darkgrey" value="#999999" />
+		<color name="black" value="#000000" />
+		<color name="dark" value="#294a6b" />
+		<color name="red" value="#f23d21" />
+		<color name="green" value="#389416" />
+		<color name="blue" value="#0064c7" />
+		<color name="yellow" value="#e5b243" />
+		<color name="orange" value="#f47d19" />
+		<color name="transparent" value="#ffffffff" />
+		<color name="transpBlack" value="#80000000" />
+		<color name="background" value="#343c4f" />
+		<color name="background2" value="#38435a" />
+		<color name="backtop" value="#1b2c47" />
+		<color name="foreground" value="#dddddd" />
+		<color name="rssviewtop" value="#45005050" />
+		<color name="transpWhite" value="#77ffffff" />
+		<color name="black" value="#000000" />
+		<color name="rds_text_bg" value="#003258" />
+		<color name="rssviewtop" value="#2038465b" />
+		<color name="transpyellow" value="#33bab329" />
+	</colors>
+	<fonts>
+		<font filename="LiberationSans-Regular.ttf" name="LCD" scale="100" />
+		<font filename="LiberationSans-Regular.ttf" name="Replacement" scale="100" replacement="1" />
+		<font filename="LiberationSans-Regular.ttf" name="Console" scale="100" />
+		<font filename="LiberationSans-Bold.ttf" name="Regular" scale="100" />
+	</fonts>
+	<windowstyle type="skinned" id="0">
+		<title offset="22,12" font="Regular;36" />
+		<color name="Background" color="#343c4f" />
+		<color name="LabelForeground" color="#ffffff" />
+		<color name="ListboxBackground" color="#343c4f" />
+		<color name="ListboxForeground" color="#ffffff" />
+		<color name="ListboxSelectedBackground" color="#1c202b" />
+		<color name="ListboxSelectedForeground" color="#ffffff" />
+		<color name="ListboxMarkedBackground" color="#5678a4" />
+		<color name="ListboxMarkedForeground" color="#ff0000" />
+		<color name="ListboxMarkedAndSelectedBackground" color="#5678a4" />
+		<color name="ListboxMarkedAndSelectedForeground" color="#800000" />
+		<color name="WindowTitleForeground" color="#ffffff" />
+		<color name="WindowTitleBackground" color="#000000" />
+		<borderset name="bsWindow">
+			<pixmap pos="bpTopLeft" filename="Kerni-HD1R2/bs_tl.png" />
+			<pixmap pos="bpTop" filename="Kerni-HD1R2/bs_t.png" />
+			<pixmap pos="bpTopRight" filename="Kerni-HD1R2/bs_tr.png" />
+			<pixmap pos="bpLeft" filename="Kerni-HD1R2/bs_l.png" />
+			<pixmap pos="bpRight" filename="Kerni-HD1R2/bs_r.png" />
+			<pixmap pos="bpBottomLeft" filename="Kerni-HD1R2/bs_bl.png" />
+			<pixmap pos="bpBottom" filename="Kerni-HD1R2/bs_b.png" />
+			<pixmap pos="bpBottomRight" filename="Kerni-HD1R2/bs_br.png" />
+		</borderset>
+		<borderset name="bsListboxEntry">
+			<pixmap pos="bpTopLeft" filename="Kerni-HD1R2/white.png" />
+			<pixmap pos="bpTop" filename="Kerni-HD1R2/h-white.png" />
+			<pixmap pos="bpTopRight" filename="Kerni-HD1R2/white.png" />
+			<pixmap pos="bpLeft" filename="Kerni-HD1R2/v-white.png" />
+			<pixmap pos="bpRight" filename="Kerni-HD1R2/v-white.png" />
+			<pixmap pos="bpBottomLeft" filename="Kerni-HD1R2/white.png" />
+			<pixmap pos="bpBottom" filename="Kerni-HD1R2/h-white.png" />
+			<pixmap pos="bpBottomRight" filename="Kerni-HD1R2/white.png" />
+		</borderset>
+	</windowstyle>
+	<screen name="InfoBar" position="0,806" size="1920,244" title="InfoBar" backgroundColor="transparent" flags="wfNoBorder">
+		<ePixmap position="0,0" zPosition="-1" size="1920,244" pixmap="Kerni-HD1R2/infobar.png" />
+		<widget source="session.CurrentService" render="Label" position="105,15" size="900,54" font="Regular;45" valign="top" noWrap="1" backgroundColor="black" transparent="1">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		<ePixmap pixmap="Kerni-HD1R2/icons/ico_dolby_off.png" position=" 1290,12" size="86,30" zPosition="1" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="Kerni-HD1R2/icons/ico_dolby_on.png" position=" 1290,12" size="86,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">IsMultichannel</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<ePixmap pixmap="Kerni-HD1R2/icons/ico_format_off.png" position=" 1395,10" size="54,30" zPosition="1" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="Kerni-HD1R2/icons/ico_format_on.png" position=" 1395,10" size="54,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">IsWidescreen</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<ePixmap pixmap="Kerni-HD1R2/icons/ico_txt_off.png" position=" 1470,10" size="50,30" zPosition="1" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="Kerni-HD1R2/icons/ico_txt_on.png" position=" 1470,10" size="50,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">HasTelext</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<ePixmap pixmap="Kerni-HD1R2/icons/ico_hd_off.png" position="1540,10" size="44,30" zPosition="1" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="Kerni-HD1R2/icons/ico_hd_on.png" position="1540,10" size="44,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">VideoWidth</convert>
+			<convert type="ValueRange">721,1980</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<ePixmap pixmap="Kerni-HD1R2/icons/ico_crypt_off.png" position="1605,10" size="32,30" zPosition="1" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="Kerni-HD1R2/icons/ico_crypt_on.png" position="1605,10" size="32,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">IsCrypted</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.RecordState" render="Pixmap" pixmap="Kerni-HD1R2/icons/ico_rec_on.png" position="1672,10" size="30,30" zPosition="3" alphatest="blend">
+			<convert type="ConditionalShowHide">Blink</convert>
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="DVB-S" position=" 1290,51" size="90,30" font="Regular;27" foregroundColor="yellow" backgroundColor="backtop" transparent="1">
+			<convert type="FrontendInfo">TYPE</convert>
+			<convert type="ValueRange">0,0</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="DVB-C" position=" 1290,51" size="90,30" font="Regular;27" foregroundColor="yellow" backgroundColor="backtop" transparent="1">
+			<convert type="FrontendInfo">TYPE</convert>
+			<convert type="ValueRange">1,1</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="DVB-T" position=" 1290,51" size="90,30" font="Regular;27" foregroundColor="yellow" backgroundColor="backtop" transparent="1">
+			<convert type="FrontendInfo">TYPE</convert>
+			<convert type="ValueRange">2,2</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<eLabel text="A" position=" 1425,51" zPosition="1" size="30,30" font="Regular;27" halign="center" foregroundColor="darkgrey" backgroundColor="backtop" transparent="1" />
+		<eLabel text="B" position=" 1470,51" zPosition="1" size="30,30" font="Regular;27" halign="center" foregroundColor="darkgrey" backgroundColor="backtop" transparent="1" />
+		<eLabel text="C" position="1515,51" zPosition="1" size="30,30" font="Regular;27" halign="center" foregroundColor="darkgrey" backgroundColor="backtop" transparent="1" />
+		<eLabel text="D" position="1560,51" zPosition="1" size="30,30" font="Regular;27" halign="center" foregroundColor="darkgrey" backgroundColor="backtop" transparent="1" />
+		<widget source="session.TunerInfo" render="FixedLabel" text="A" position=" 1425,51" zPosition="2" size="30,30" font="Regular;27" halign="center" foregroundColor="yellow" backgroundColor="backtop" transparent="1">
+			<convert type="TunerInfo">TunerUseMask</convert>
+			<convert type="ValueBitTest">1</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.TunerInfo" render="FixedLabel" text="B" position=" 1470,51" zPosition="2" size="30,30" font="Regular;27" halign="center" foregroundColor="yellow" backgroundColor="backtop" transparent="1">
+			<convert type="TunerInfo">TunerUseMask</convert>
+			<convert type="ValueBitTest">2</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.TunerInfo" render="FixedLabel" text="C" position="1515,51" zPosition="2" size="30,30" font="Regular;27" halign="center" foregroundColor="yellow" backgroundColor="backtop" transparent="1">
+			<convert type="TunerInfo">TunerUseMask</convert>
+			<convert type="ValueBitTest">4</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.TunerInfo" render="FixedLabel" text="D" position="1560,51" zPosition="2" size="30,30" font="Regular;27" halign="center" foregroundColor="yellow" backgroundColor="backtop" transparent="1">
+			<convert type="TunerInfo">TunerUseMask</convert>
+			<convert type="ValueBitTest">8</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="A" position=" 1425,51" zPosition="3" size="30,30" font="Regular;27" halign="center" foregroundColor="green" backgroundColor="backtop" transparent="1">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">0,0</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="B" position=" 1470,51" zPosition="3" size="30,30" font="Regular;27" halign="center" foregroundColor="green" backgroundColor="backtop" transparent="1">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">1,1</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="C" position="1515,51" zPosition="3" size="30,30" font="Regular;27" halign="center" foregroundColor="green" backgroundColor="backtop" transparent="1">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">2,2</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="D" position="1560,51" zPosition="3" size="30,30" font="Regular;27" halign="center" foregroundColor="green" backgroundColor="backtop" transparent="1">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">3,3</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="1710, 3" size=" 120,38" font="Regular;34" halign="right" backgroundColor="backtop" transparent="1">
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="1650,51" size="180,33" font="Regular;27" halign="right" backgroundColor="backtop" foregroundColor="grey" transparent="1">
+			<convert type="ClockToText">Format:%d.%m.%Y</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Picon" position="123,123" zPosition="4" size="150,90" transparent="1" alphatest="blend">
+			<convert type="ServiceName">Reference</convert>
+		</widget>
+		<widget source="session.Event_Now" render="Label" position=" 300, 112" size=" 105,39" font="Regular;33" halign="right" backgroundColor="background" transparent="1">
+			<convert type="EventTime">StartTime</convert>
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<eLabel text="-" position=" 405, 112" size=" 22,39" font="Regular;33" halign="center" backgroundColor="background" transparent="1" />
+		<widget source="session.Event_Now" render="Label" position=" 428, 112" size=" 105,39" font="Regular;33" halign="left" backgroundColor="background" transparent="1">
+			<convert type="EventTime">EndTime</convert>
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<widget source="session.Event_Now" render="Label" position=" 555, 112" size="810,39" font="Regular;33" halign="left" backgroundColor="background" transparent="1">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<eLabel text="(" position=" 1380, 112" size=" 15,39" font="Regular;30" halign="center" backgroundColor="background" transparent="1" />
+		<widget source="session.Event_Now" render="Label" position=" 1395, 112" size="150,39" font="Regular;30" halign="center" backgroundColor="background" transparent="1">
+			<convert type="EventTime">Remaining</convert>
+			<convert type="RemainingToText">InMinutes</convert>
+		</widget>
+		<eLabel text=")" position="1545, 112" size=" 15,39" font="Regular;30" halign="center" backgroundColor="background" transparent="1" />
+		<widget source="session.Event_Now" render="Progress" position="555,165" size="810, 8" backgroundColor="background" borderWidth="2" borderColor="grey" transparent="1">
+			<convert type="EventTime">Progress</convert>
+		</widget>
+		<widget source="session.Event_Next" render="Label" position=" 300,177" size=" 105,39" font="Regular;33" halign="right" backgroundColor="background" foregroundColor="grey2" transparent="1">
+			<convert type="EventTime">StartTime</convert>
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<eLabel text="-" position=" 405,177" size=" 22,39" font="Regular;33" halign="center" backgroundColor="background" foregroundColor="grey2" transparent="1" />
+		<widget source="session.Event_Next" render="Label" position=" 428,177" size=" 105,39" font="Regular;33" halign="left" backgroundColor="background" foregroundColor="grey2" transparent="1">
+			<convert type="EventTime">EndTime</convert>
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<widget source="session.Event_Next" render="Label" position=" 555,177" size="810,39" font="Regular;33" halign="left" backgroundColor="background" foregroundColor="grey2" transparent="1">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<eLabel text="(" position=" 1380,177" size=" 15,39" font="Regular;30" halign="center" backgroundColor="background" foregroundColor="grey2" transparent="1" />
+		<widget source="session.Event_Next" render="Label" position=" 1395,177" size="150,39" font="Regular;30" halign="center" backgroundColor="background" foregroundColor="grey2" transparent="1">
+			<convert type="EventTime">Duration</convert>
+			<convert type="ClockToText">InMinutes</convert>
+		</widget>
+		<eLabel text=")" position="1545,177" size=" 15,39" font="Regular;30" halign="center" backgroundColor="background" foregroundColor="grey2" transparent="1" />
+		<eLabel position="1582, 112" size=" 2,105" backgroundColor="grey" />
+		<widget source="session.CurrentService" render="Label" position="1612,112" size="82,27" font="Regular;27" halign="right" foregroundColor="yellow" backgroundColor="black" transparent="1">
+			<convert type="ServiceInfo">VideoWidth</convert>
+		</widget>
+		<eLabel text="x" position="1695,112" size="22,27" font="Regular;27" halign="center" foregroundColor="yellow" backgroundColor="black" transparent="1" />
+		<widget source="session.CurrentService" render="Label" position="1718,112" size="82,27" font="Regular;27" halign="left" foregroundColor="yellow" backgroundColor="black" transparent="1">
+			<convert type="ServiceInfo">VideoHeight</convert>
+		</widget>
+		<eLabel text="SNR:" position="1620,153" size="68,33" font="Regular;26" backgroundColor="background" foregroundColor="yellow" transparent="1" />
+		<widget source="session.FrontendStatus" render="Label" position="1688,153" size="112,33" font="Regular;26" backgroundColor="background" foregroundColor="grey" transparent="1">
+			<convert type="FrontendInfo">SNRdB</convert>
+		</widget>
+		<eLabel text="BER:" position="1620,190" size="68,33" font="Regular;24" backgroundColor="background" foregroundColor="yellow" transparent="1" />
+		<widget source="session.FrontendStatus" render="Label" position="1688,190" size="112,33" font="Regular;24" backgroundColor="background" foregroundColor="grey" transparent="1">
+			<convert type="FrontendInfo">BER</convert>
+		</widget>
+	</screen>
+	<screen name="Menu" position="center,center" size="675,585" title="Main menu">
+		<widget source="title" render="Label" position="15,15" size="645,52" font="Regular;34" />
+		<widget source="menu" render="Listbox" position="15,90" size="645,495" itemHeight="45" scrollbarMode="showOnDemand">
+			<convert type="StringList" />
+		</widget>
+	</screen>
+
+	<screen name="ChannelSelection" zPosition="1000" position="0,0" size="1920,1080" title="Channel Selection" flags="wfNoBorder">
+		<ePixmap position="0,0" zPosition="-10" size="1920,1080" pixmap="Kerni-HD1R2/menu/back2.png" />
+		<eLabel position="1200,180" size="645,366" zPosition="2" backgroundColor="white" />
+		<widget source="session.VideoPicture" render="Pig" position="1203,183" size="639,360" zPosition="3" backgroundColor="#ff000000" />
+		<widget source="global.CurrentTime" render="Label" position="1680,56" size="150,42" font="Regular;39" halign="right" backgroundColor="backtop" transparent="1">
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="1305,100" size="525,38" font="Regular;30" halign="right" backgroundColor="backtop" transparent="1">
+			<convert type="ClockToText">Date</convert>
+		</widget>
+		<eLabel text="Channel Selection" position="105,70" size="1200,64" font="Regular;52" backgroundColor="backtop" transparent="1" />
+		<widget source="Title" render="Label" position="105,172" size="1050,42" font="Regular;34" backgroundColor="background" transparent="1" />
+		<eLabel position="105,232" size="1050,3" backgroundColor="grey" />
+		<widget name="list" position="105,248" size="1050,675" scrollbarMode="showOnDemand" colorServiceDescription="grey" colorServiceDescriptionSelected="yellow" picServiceEventProgressbar="Kerni-HD1R2/progcl.png" colorEventProgressbarBorder="grey" colorEventProgressbarBorderSelected="grey" foregroundColorServiceNotAvail="#777777" serviceItemHeight="45" serviceNumberFont="Regular;34" serviceNameFont="Regular;34" serviceInfoFont="Regular;32" transparent="1" />
+		<widget source="ServiceEvent" render="Label" position="1192,562" size="645,38" font="Regular;33" foregroundColor="yellow" backgroundColor="background2" transparent="1">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="1192,608" size="645,75" font="Regular;28" backgroundColor="background2" transparent="1">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="1192,693" size="100,33" font="Regular;28" backgroundColor="background2" transparent="1">
+			<convert type="EventTime">StartTime</convert>
+			<convert type="ClockToText" />
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="1293,693" size="112,33" font="Regular;28" backgroundColor="background2" transparent="1">
+			<convert type="EventTime">EndTime</convert>
+			<convert type="ClockToText">Format:- %H:%M</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Progress" position="1425,700" size="210,18" borderWidth="2" backgroundColor="background2" borderColor="grey" transparent="1">
+			<convert type="EventTime">Progress</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="1192,740" size="645,196" font="Regular;27" foregroundColor="grey" backgroundColor="background2" transparent="1">
+			<convert type="EventName">ExtendedDescription</convert>
+		</widget>
+		<ePixmap pixmap="Kerni-HD1R2/buttons/red.png" position=" 105,952" size="36,36" alphatest="on" />
+		<ePixmap pixmap="Kerni-HD1R2/buttons/green.png" position="540,952" size="36,36" alphatest="on" />
+		<ePixmap pixmap="Kerni-HD1R2/buttons/yellow.png" position="975,952" size="36,36" alphatest="on" />
+		<ePixmap pixmap="Kerni-HD1R2/buttons/blue.png" position="1410,952" size="36,36" alphatest="on" />
+		<widget name="key_red" position="150,952" size="390,36" zPosition="1" font="Regular;30" halign="left" backgroundColor="black" transparent="1" />
+		<widget name="key_green" position="585,952" size="390,36" zPosition="1" font="Regular;30" halign="left" backgroundColor="black" transparent="1" />
+		<widget name="key_yellow" position="1020,952" size="390,36" zPosition="1" font="Regular;30" halign="left" backgroundColor="black" transparent="1" />
+		<widget name="key_blue" position="1455,952" size="390,36" zPosition="1" font="Regular;30" halign="left" backgroundColor="black" transparent="1" />
+	</screen>
+	<screen name="ChoiceBox" position="225,150" size=" 825,600" title="Input">
+		<widget name="text" position="15,15" size="825,38" font="Regular;33" />
+		<widget name="list" position="0,45" size="825,480" itemHeight="48" scrollbarMode="showOnDemand" transparent="1" />
+		<applet type="onLayoutFinish" />
+	</screen>
+	<screen name="EPGSelection" position="0,0" size="1920,1080" title="EPG Selection" flags="wfNoBorder">
+		<ePixmap position="0,0" zPosition="-10" size="1920,1080" pixmap="Kerni-HD1R2/menu/back2.png" />
+		<eLabel position="1200,180" size="645,366" zPosition="2" backgroundColor="white" />
+		<widget source="session.VideoPicture" render="Pig" position="1203,183" size="639,360" zPosition="3" backgroundColor="#ff000000" />
+		<widget source="global.CurrentTime" render="Label" position="1680,56" size="150,42" font="Regular;39" halign="right" backgroundColor="backtop" transparent="1">
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="1305,100" size="525,38" font="Regular;30" halign="right" backgroundColor="backtop" transparent="1">
+			<convert type="ClockToText">Date</convert>
+		</widget>
+		<eLabel text="EPG Selection" position="105,70" size="1200,64" font="Regular;52" backgroundColor="backtop" transparent="1" />
+		<widget source="Service" render="Label" position="105,172" size="1050,42" font="Regular;34" backgroundColor="background" transparent="1">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		<eLabel position="105,232" size="1050,3" backgroundColor="grey" />
+		<widget name="list" position="105,248" size="1050,675" zPosition="3" itemHeight="45" scrollbarMode="showOnDemand" backgroundColor="background" transparent="1" />
+		<widget source="Event" render="Label" position="1192,567" size="645,369" font="Regular;30" foregroundColor="grey" backgroundColor="background2" transparent="1">
+			<convert type="EventName">ExtendedDescription</convert>
+		</widget>
+		<ePixmap pixmap="Kerni-HD1R2/buttons/red.png" position=" 105,952" size="36,36" alphatest="on" />
+		<ePixmap pixmap="Kerni-HD1R2/buttons/green.png" position="540,952" size="36,36" alphatest="on" />
+		<ePixmap pixmap="Kerni-HD1R2/buttons/yellow.png" position="975,952" size="36,36" alphatest="on" />
+		<ePixmap pixmap="Kerni-HD1R2/buttons/blue.png" position="1410,952" size="36,36" alphatest="on" />
+		<widget name="key_red" position="150,952" size="390,36" zPosition="1" font="Regular;30" halign="left" backgroundColor="black" transparent="1" />
+		<widget name="key_green" position="585,952" size="390,36" zPosition="1" font="Regular;30" halign="left" backgroundColor="black" transparent="1" />
+		<widget name="key_yellow" position="1020,952" size="390,36" zPosition="1" font="Regular;30" halign="left" backgroundColor="black" transparent="1" />
+		<widget name="key_blue" position="1455,952" size="390,36" zPosition="1" font="Regular;30" halign="left" backgroundColor="black" transparent="1" />
+	</screen>
+	<screen name="EventView" position="0,0" size="1920,1080" title="Eventview" flags="wfNoBorder">
+		<ePixmap position="0,0" zPosition="-10" size="1920,1080" pixmap="Kerni-HD1R2/menu/back2.png" />
+		<eLabel position="1200,180" size="645,366" zPosition="2" backgroundColor="white" />
+		<widget source="session.VideoPicture" render="Pig" position="1203,183" size="639,360" zPosition="3" backgroundColor="#ff000000" />
+		<widget source="global.CurrentTime" render="Label" position="1680,56" size="150,42" font="Regular;39" halign="right" backgroundColor="backtop" transparent="1">
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="1305,100" size="525,38" font="Regular;30" halign="right" backgroundColor="backtop" transparent="1">
+			<convert type="ClockToText">Date</convert>
+		</widget>
+		<eLabel text="Eventview" position="105,70" size="1200,64" font="Regular;52" backgroundColor="backtop" transparent="1" />
+		<widget name="epg_description" position="105,172" size="1050,750" font="Regular;33" backgroundColor="background" transparent="1" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="Kerni-HD1R2/icons/ico_dolby_on.png" position=" 1208,572" size="86,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">IsMultichannel</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Pixmap" pixmap="Kerni-HD1R2/icons/ico_format_on.png" position=" 1312,570" size="54,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">IsWidescreen</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Pixmap" pixmap="Kerni-HD1R2/icons/ico_txt_on.png" position=" 1388,570" size="50,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">HasTelext</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Pixmap" pixmap="Kerni-HD1R2/icons/ico_hd_on.png" position=" 1458,570" size="44,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">VideoWidth</convert>
+			<convert type="ValueRange">721,1980</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Pixmap" pixmap="Kerni-HD1R2/icons/ico_crypt_on.png" position="1522,570" size="32,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">IsCrypted</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.Event_Now" render="Progress" position="1582,580" size="255, 9" backgroundColor="background" borderWidth="2" borderColor="grey" transparent="1">
+			<convert type="EventTime">Progress</convert>
+		</widget>
+		<widget name="channel" position="1192,675" size="645,38" font="Regular;33" halign="center" backgroundColor="background" transparent="1" />
+		<widget name="datetime" position="1192,750" size="645,38" font="Regular;33" halign="center" backgroundColor="background" transparent="1" />
+		<widget name="duration" position="1192,825" size="645,38" font="Regular;33" halign="center" backgroundColor="background" transparent="1" />
+		<ePixmap pixmap="Kerni-HD1R2/buttons/red.png" position=" 105,952" size="36,36" alphatest="on" />
+		<ePixmap pixmap="Kerni-HD1R2/buttons/green.png" position="540,952" size="36,36" alphatest="on" />
+		<ePixmap pixmap="Kerni-HD1R2/buttons/yellow.png" position="975,952" size="36,36" alphatest="on" />
+		<ePixmap pixmap="Kerni-HD1R2/buttons/blue.png" position="1410,952" size="36,36" alphatest="on" />
+		<widget name="key_red" position="150,952" size="390,36" zPosition="1" font="Regular;30" halign="left" backgroundColor="black" transparent="1" />
+		<widget name="key_green" position="585,952" size="390,36" zPosition="1" font="Regular;30" halign="left" backgroundColor="black" transparent="1" />
+		<widget name="key_yellow" position="1020,952" size="390,36" zPosition="1" font="Regular;30" halign="left" backgroundColor="black" transparent="1" />
+		<widget name="key_blue" position="1455,952" size="390,36" zPosition="1" font="Regular;30" halign="left" backgroundColor="black" transparent="1" />
+	</screen>
+	<screen name="MoviePlayer" position="0,810" size="1920,244" title="InfoBar" backgroundColor="transparent" flags="wfNoBorder">
+		<ePixmap position="0,0" zPosition="-1" size="1920,300" pixmap="Kerni-HD1R2/infobar.png" />
+		<widget source="session.CurrentService" render="Label" position="105,15" size="900,54" font="Regular;45" valign="top" noWrap="1" backgroundColor="black" transparent="1">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="1710, 3" size=" 120,38" font="Regular;34" halign="right" backgroundColor="backtop" transparent="1">
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="1650,51" size="180,33" font="Regular;27" halign="right" backgroundColor="backtop" foregroundColor="grey" transparent="1">
+			<convert type="ClockToText">Format:%d.%m.%Y</convert>
+		</widget>
+		<ePixmap pixmap="Kerni-HD1R2/icons/ico_dolby_off.png" position=" 1395,12" size="86,30" zPosition="1" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="Kerni-HD1R2/icons/ico_dolby_on.png" position=" 1395,12" size="86,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">IsMultichannel</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<ePixmap pixmap="Kerni-HD1R2/icons/ico_format_off.png" position="1500,10" size="54,30" zPosition="1" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="Kerni-HD1R2/icons/ico_format_on.png" position="1500,10" size="54,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">IsWidescreen</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<ePixmap pixmap="Kerni-HD1R2/icons/ico_hd_off.png" position="1570,10" size="44,30" zPosition="1" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="Kerni-HD1R2/icons/ico_hd_on.png" position="1570,10" size="44,30" zPosition="2" alphatest="blend">
+			<convert type="ServiceInfo">VideoWidth</convert>
+			<convert type="ValueRange">721,1980</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Label" font="Regular;27" position=" 1410,56" size="82,27" halign="right" foregroundColor="yellow" backgroundColor="black" transparent="1">
+			<convert type="ServiceInfo">VideoWidth</convert>
+		</widget>
+		<eLabel text="x" font="Regular;27" position=" 1492,56" size="22,27" halign="center" foregroundColor="yellow" backgroundColor="black" transparent="1" />
+		<widget source="session.CurrentService" render="Label" font="Regular;27" position="1515,56" size="82,27" halign="left" foregroundColor="yellow" backgroundColor="black" transparent="1">
+			<convert type="ServiceInfo">VideoHeight</convert>
+		</widget>
+		<widget source="session.RecordState" render="Pixmap" pixmap="Kerni-HD1R2/icons/ico_rec_on.png" position="1672,10" size="30,30" zPosition="3" alphatest="blend">
+			<convert type="ConditionalShowHide">Blink</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position=" 135, 140" size="150,42" font="Regular;36" halign="center" valign="center" backgroundColor="background" shadowColor="black" shadowOffset="-1,-1" transparent="1">
+			<convert type="ServicePosition">Position</convert>
+		</widget>
+		<widget source="session.CurrentService" render="PositionGauge" position=" 330, 124" size="1260,15" transparent="1">
+			<convert type="ServicePosition">Gauge</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Progress" position=" 330,150" size="1260,18" backgroundColor="background" borderWidth="3" borderColor="grey" transparent="1">
+			<convert type="ServicePosition">Position</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="1635, 140" size="150,42" font="Regular;36" halign="center" valign="center" backgroundColor="background" transparent="1">
+			<convert type="ServicePosition">Remaining</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position=" 848,180" size="225,36" font="Regular;30" halign="center" valign="center" backgroundColor="background" transparent="1">
+			<convert type="ServicePosition">Length</convert>
+		</widget>
+	</screen>
+	<screen name="NumberZap" position="center,center" size="375,90" title="QuickZap">
+		<widget name="channel" position="38,21" size="150,42" font="Regular;36" />
+		<widget name="number" position="188,21" size="150,42" halign="right" font="Regular;36" />
+	</screen>
+	<screen name="Setup" position="0,0" size="1920,1080" title="Setup" flags="wfNoBorder">
+		<ePixmap position="0,0" zPosition="-10" size="1920,1080" pixmap="Kerni-HD1R2/menu/back2.png" />
+		<eLabel position="1200,180" size="645,366" zPosition="2" backgroundColor="white" />
+		<widget source="session.VideoPicture" render="Pig" position="1203,183" size="639,360" zPosition="3" backgroundColor="#ff000000" />
+		<ePixmap position="1305,840" zPosition="-9" size="525,66" pixmap="Kerni-HD1R2/menu/db.png" />
+		<widget source="global.CurrentTime" render="Label" position="1680,56" size="150,42" font="Regular;39" halign="right" backgroundColor="backtop" transparent="1">
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="1305,100" size="525,38" font="Regular;30" halign="right" backgroundColor="backtop" transparent="1">
+			<convert type="ClockToText">Date</convert>
+		</widget>
+		<eLabel text="Setup" position="105,70" size="1200,64" font="Regular;52" backgroundColor="backtop" transparent="1" />
+		<widget source="Title" render="Label" position="105,172" size="1050,42" font="Regular;36" backgroundColor="background" transparent="1" />
+		<eLabel position="105,232" size="1050,3" backgroundColor="grey" />
+		<widget name="config" position="105,248" size="1050,675" itemHeight="45" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="background" transparent="1" />
+		<ePixmap pixmap="Kerni-HD1R2/buttons/red.png" position=" 105,952" size="36,36" alphatest="on" />
+		<ePixmap pixmap="Kerni-HD1R2/buttons/green.png" position="540,952" size="36,36" alphatest="on" />
+		<widget source="key_red" render="Label" position="150,952" size="390,36" zPosition="1" font="Regular;30" backgroundColor="black" transparent="1" />
+		<widget source="key_green" render="Label" position="585,952" size="390,36" zPosition="1" font="Regular;30" backgroundColor="black" transparent="1" />
+	</screen>
+	<screen name="SkinSelector" position="0,0" size="1920,1080" title="Skin Selector" flags="wfNoBorder">
+		<ePixmap position="0,0" zPosition="-10" size="1920,1080" pixmap="Kerni-HD1R2/menu/back2.png" />
+		<eLabel position="1200,180" size="645,366" zPosition="2" backgroundColor="white" />
+		<widget source="session.VideoPicture" render="Pig" position="1203,183" size="639,360" zPosition="3" backgroundColor="#ff000000" />
+		<ePixmap position="1305,840" zPosition="-9" size="525,66" pixmap="Kerni-HD1R2/menu/db.png" />
+		<widget source="global.CurrentTime" render="Label" position="1680,56" size="150,42" font="Regular;39" halign="right" backgroundColor="backtop" transparent="1">
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="1305,100" size="525,38" font="Regular;30" halign="right" backgroundColor="backtop" transparent="1">
+			<convert type="ClockToText">Date</convert>
+		</widget>
+		<eLabel text="Choose your Skin" position="105,70" size="1200,64" font="Regular;52" backgroundColor="backtop" transparent="1" />
+		<widget name="SkinList" position="105,180" size="555,675" itemHeight="45" scrollbarMode="showOnDemand" backgroundColor="background" transparent="1" />
+		<widget name="Preview" position="705,180" size="420,315" alphatest="on" />
+		<widget source="introduction" render="Label" position="105,892" size="1050,42" font="Regular;36" halign="center" backgroundColor="background" transparent="1" />
+		<ePixmap pixmap="Kerni-HD1R2/buttons/red.png" position=" 105,952" size="36,36" alphatest="on" />
+		<widget source="key_red" render="Label" position="150,952" size="390,36" zPosition="1" font="Regular;30" backgroundColor="black" transparent="1" />
+	</screen>
+	</skin>

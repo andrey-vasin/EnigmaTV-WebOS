@@ -1,0 +1,60 @@
+    // Each list owns its mode and last manual order. Channel URLs can contain
+    // credentials and change on playlist refresh. Never use them as identifiers.
+    fun sorting(g: String = group): Int {
+        val fallback = if (isOwn(g)) 2 else opt["sort"]
+        return TV.orderMode(g, fallback) as Int
+    }
+
+    private var movingIDs: Array<String>? = null
+
+    private fun keys(rows: List<Channel>): Array<String> {
+        val seen = HashMap<String,Int>()
+        return Array(rows.size) { i ->
+            val c = rows[i]
+            val id = c.key + "\u001e" + c.tvgId.orEmpty()
+            val n = seen[id] ?: 0
+            seen[id] = n + 1
+            if (n == 0) id else id + "\u001f" + n
+        }
+    }
+
+    private fun ordered(g: String, rows: List<Channel>): List<Channel> {
+        if (g == FOUND) return rows
+        return when (sorting(g)) {
+            1 -> rows.sortedBy { it.name.lowercase() }
+            2 -> {
+                val order = TV.orderIDs(g) as Array<String>
+                if (order.isEmpty()) return rows
+                val ids = keys(rows)
+                val byID = HashMap<String,Channel>()
+                for (i in ids.indices) byID[ids[i]] = rows[i]
+                val result = ArrayList<Channel>(rows.size)
+                for (id in order) byID.remove(id)?.let { result.add(it) }
+                for (id in ids) byID.remove(id)?.let { result.add(it) }
+                result
+            }
+            else -> if (isOwn(g)) rows.sortedBy { it.num } else rows
+        }
+    }
+
+    fun sortHere(mode: Int) {
+        TV.orderModeSet(group, mode)
+        invalidateChannels()
+    }
+
+    fun move(ch: Channel, d: Int): Boolean {
+        val rows = view()
+        val i = index(ch)
+        val j = i + d
+        if (i < 0 || j !in rows.indices || group == FOUND) return false
+        val moved = rows.toMutableList()
+        moved[i] = rows[j]
+        moved[j] = ch
+        val ids = movingIDs ?: keys(rows).also { movingIDs = it }
+        TV.orderMove(group, ids, i, j)
+        visible = moved
+        positions[ch] = j
+        positions[rows[j]] = i
+        numCh = null
+        return true
+    }

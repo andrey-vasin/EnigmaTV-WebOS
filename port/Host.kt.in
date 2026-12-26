@@ -1,0 +1,93 @@
+package ru.e2tv
+import kotlin.math.*
+class Host:Core.Host, Session {
+    val prefs=SharedPreferences()
+    val opt=Options(prefs)
+    val prov=Source(prefs)
+    val lib=Library(prefs,opt)
+    val epg=Epg()
+    val reminders=Reminders(prefs)
+    val store=SkinStore()
+    val osd=Osd(this)
+    val nav=Nav(osd,opt)
+    val player=Player()
+    val updater=Updater(this)
+    val core=Core(prefs,opt,prov,epg,lib,reminders,updater,player,store,nav,this)
+    val watch get()=core.watch
+    private var lastKey=now
+    private val vw get()=(TV.video.videoWidth as Int).toFloat()
+    private val vh get()=(TV.video.videoHeight as Int).toFloat()
+    private var pig:Rect?=null
+    private val moveVideo=Runnable{placeVideo()}
+    private fun placeVideo(){
+        val s=osd.skin
+        val b=pig?:Rect(0,0,s.width,s.height)
+        TV.position(b.left/s.width.toDouble(),b.top/s.height.toDouble(),b.width()/s.width.toDouble(),b.height()/s.height.toDouble(),opt["aspect"],pig!=null)
+    }
+    private fun mediaKey(f:()->Unit)=f()
+    private val ui=Handler()
+    override fun finish(){TV.exit()}
+    fun playlist(pl:Playlist){setPlaylist(pl)}
+    /*ANDROID*/
+    fun start(){
+        Http.userAgent=userAgent(prefs)
+        TV.norm={s:String->Epg.norm(s)}
+        TV.draw={
+            val current=nav.keyTarget
+            if(TV.relayoutNeeded() as Boolean)osd.relayout()
+            val c=Canvas(current)
+            if(TV.fast!=true||current==null||!osd.scroll(c,current)){
+                TV.clear()
+                osd.onDraw(c)
+            }
+            TV.state(current?.name?:"",current?.list?.sel?:-1,current?.list?.rows?:0,nav.bar!=null,lib.all.size,epg.count,osd.skin.name,watch.arcEvent!=null)
+        }
+        TV.invalidate={osd.invalidate()}
+        TV.resize={placeVideo()}
+        TV.key={code:Int,held:Boolean->
+            lastKey=now
+            TV.hideSplash()
+            if(held){longOk();true}else press(code)
+        }
+        TV.mouse={what:String,i:Int->
+            lastKey=now
+            val s=nav.top
+            when(what){
+                "hover","select"->if(s!=null&&i in s.list.items.indices){
+                    if(s.list.sel!=i){s.list.sel=i;s.moved();osd.invalidate()}
+                    if(what=="select")press(OK)
+                }
+                "scroll"->if(s!=null){s.list.move(i,true);s.moved();osd.invalidate()}else if(lib.all.isNotEmpty())watch.zap(-i)
+                "bar"->if(watch.cur!=null)core.controls.act(Action.GUIDE)
+                "back"->press(KeyEvent.KEYCODE_BACK)
+                "video"->if(s!=null)nav.closeAll() else if(watch.cur!=null)core.controls.act(Action.CHANNELS)
+            }
+            Unit
+        }
+        TV.playing={if(!warmed&&lib.all.isNotEmpty()){warmed=true;warmUp()};watch.pictured();osd.trouble=null;osd.invalidate()}
+        TV.trouble={s:String?->osd.trouble=s;osd.invalidate()}
+        TV.ended={watch.ended()}
+        TV.visible={v:Boolean->if(v){warmed=false;watch.wake();osd.update()}else watch.sleep()}
+        TV.tick={
+            if(osd.stack.isNotEmpty())osd.invalidate()
+            updater.tick()
+            watch.tick()
+            remind()
+            opt.num("sleep")?.let { if(now-lastKey>it*60)finish() }
+        }
+        osd.onPig={pig=it;nav.ui.removeCallbacks(moveVideo);if(it==null)placeVideo()else nav.ui.postDelayed(moveVideo,80)}
+        loadSkin(prefs.getString("skin",DEF_SKIN)!!)
+        applyOptions()
+        watch.onStart={TV.black(opt.on("black"))}
+        TV.splash(.3,"Читаю список каналов…")
+        watch.restore()?.let {TV.splash(.4,"Включаю «"+it.name+"»…");if(opt.on("infoZap"))watch.showInfo()}
+        watch.wake()
+        if(!prov.ready){
+            TV.hideSplash()
+            nav.open(core.setup.SetupScr("Провайдер",null))
+            nav.say("Выберите провайдера и введите ключ или адрес")
+        }else updater.refresh(false)
+        TV.begin()
+    }
+}
+fun main(){Host().start()}
