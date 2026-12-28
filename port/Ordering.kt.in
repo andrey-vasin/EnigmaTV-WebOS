@@ -8,16 +8,7 @@
 
     private var movingIDs: Array<String>? = null
 
-    private fun keys(rows: List<Channel>): Array<String> {
-        val seen = HashMap<String,Int>()
-        return Array(rows.size) { i ->
-            val c = rows[i]
-            val id = c.key + "\u001e" + c.tvgId.orEmpty()
-            val n = seen[id] ?: 0
-            seen[id] = n + 1
-            if (n == 0) id else id + "\u001f" + n
-        }
-    }
+    private fun keys(rows: List<Channel>) = Array(rows.size) { channelId(rows[it]) }
 
     private fun ordered(g: String, rows: List<Channel>): List<Channel> {
         if (g == FOUND) return rows
@@ -39,6 +30,7 @@
     }
 
     private fun reorder(rows: List<Channel>) {
+        clearAlphabet()
         TV.saveOrder(orderGroup(group),keys(rows))
         invalidateChannels()
     }
@@ -51,7 +43,12 @@
         val moved = rows.toMutableList()
         moved.add(j, moved.removeAt(i))
         val ids = movingIDs ?: keys(rows).also { movingIDs = it }
-        TV.orderMove(orderGroup(group), ids, i, j)
+        val selected = ids[i]
+        if (i < j) for (k in i until j) ids[k] = ids[k+1]
+        else for (k in i downTo j+1) ids[k] = ids[k-1]
+        ids[j] = selected
+        if (alphabetical) { clearAlphabet(); reorder(moved); return true }
+        TV.saveOrder(orderGroup(group),ids)
         visible = moved
         for (k in minOf(i,j)..maxOf(i,j)) positions[moved[k]] = k
         numCh = null

@@ -79,15 +79,24 @@ class Handler {
 }
 class SharedPreferences {
     private val obj=TV.prefs
-    val scope get() = getString("provider","M3U") ?: "M3U"
-    fun getString(k:String,d:String?):String?=obj[k] as? String ?: d
-    fun getInt(k:String,d:Int):Int=obj[k] as? Int ?: d
-    fun getStringSet(k:String,d:Set<String>):Set<String>?=(obj[k] as? Array<String>)?.toSet()?:d
+    val scope get() = obj["provider"] as? String ?: "M3U"
+    // Keep the original provider's unprefixed preferences readable after an upgrade.
+    private fun path(k: String): String {
+        if (scope == obj.libraryOwner) return k
+        return when {
+            k == "channelRefs" || k == "channelLocks" || k == "own" || k == "favs" || k == "last" || k == "lastChannel" ||
+            k.startsWith("omit:") || k.startsWith("extra:") || k.startsWith("fav/") -> "source:$scope:$k"
+            else -> k
+        }
+    }
+    fun getString(k:String,d:String?):String?=obj[path(k)] as? String ?: d
+    fun getInt(k:String,d:Int):Int=obj[path(k)] as? Int ?: d
+    fun getStringSet(k:String,d:Set<String>):Set<String>?=(obj[path(k)] as? Array<String>)?.toSet()?:d
     fun edit()=this
-    fun putString(k:String,v:String?)=apply{obj[k]=v}
-    fun putInt(k:String,v:Int)=apply{obj[k]=v}
-    fun putStringSet(k:String,v:Set<String>)=apply{obj[k]=v.toTypedArray()}
-    fun remove(k:String)=apply{obj[k]=null}
+    fun putString(k:String,v:String?)=apply{obj[path(k)]=v}
+    fun putInt(k:String,v:Int)=apply{obj[path(k)]=v}
+    fun putStringSet(k:String,v:Set<String>)=apply{obj[path(k)]=v.toTypedArray()}
+    fun remove(k:String)=apply{obj[path(k)]=null}
     fun apply(){TV.save()}
 }
 typealias JSONException=Throwable

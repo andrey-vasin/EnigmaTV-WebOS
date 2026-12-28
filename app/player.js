@@ -65,12 +65,13 @@ function tune(){
 function lost(){
  if(!source||paused||retry||document.hidden)return
  if(navigator.onLine===false){T.trouble('Нет интернета');return}
- if(++failures>(T.attempts==null?0:T.attempts)&&live){
-  if(backupIndex>=backups.length){T.stop();T.black(false);T.hideSplash();T.trouble('Канал не отвечает');return}
+ // A missing or exhausted backup list must never stop live playback.
+ failures++
+ if(live&&failures>Math.max(1,T.attempts||0)&&backupIndex<backups.length){
   source=backups[backupIndex++];failures=0
  }
- T.trouble('Канал не отвечает, пробую снова…')
- retry=setTimeout(tune,failures===1?300:Math.min(2000*failures,10000))
+ if(failures>1)T.trouble('Канал не отвечает, пробую снова…')
+ retry=setTimeout(tune,failures<=1?300:Math.min(2000*failures,10000))
 }
 T.stop=function(){
  T.streamReset()

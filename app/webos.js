@@ -30,29 +30,59 @@ var TV=(function(){
  T.save=function(){try{localStorage.setItem('e2tv',JSON.stringify(T.prefs))}catch(e){T.problem('preferences','storage full')}}
  // Manual channel order is separate from the provider settings. Reordering
  // does not rewrite it when the live channel changes.
- const orders=new Map(),orderKey=g=>'e2-order:'+g
+ // Old installations stored only one library. Assign it once to the active source.
+ const scope=()=>T.prefs.provider||'M3U'
+ if(!T.prefs.libraryOwner){
+  T.prefs.libraryOwner=scope()
+  T.save()
+ }
+ const orders=new Map(), orderKey=g=>'e2-order-v2:'+scope()+':'+g
  function order(g){
-  if(!orders.has(g))orders.set(g,read(orderKey(g)))
-  return orders.get(g)
+  const key=orderKey(g)
+  if(!orders.has(key)){
+   const old='e2-order:'+g
+   const migrate=scope()===T.prefs.libraryOwner&&!localStorage.getItem(key)&&localStorage.getItem(old)
+   orders.set(key,read(migrate?old:key))
+   if(migrate&&persist(g))localStorage.removeItem(old)
+  }
+  return orders.get(key)
  }
  function persist(g){
-  const o=order(g)
-  try{localStorage.setItem(orderKey(g),JSON.stringify(o))}
-  catch(e){T.problem('channel order','storage full')}
+  try{localStorage.setItem(orderKey(g),JSON.stringify(order(g)));return true}
+  catch(e){T.problem('channel order','storage full');return false}
  }
  T.orderMode=(g,def)=>{const mode=order(g).mode;return mode===0||mode===1||mode===2?mode:def}
  T.orderIDs=g=>order(g).ids||[]
  T.orderModeSet=function(g,mode){order(g).mode=mode;persist(g)}
- T.orderMove=function(g,ids,i,j){
-  const saved=order(g),item=ids[i]
-  ids.splice(i,1);ids.splice(j,0,item)
-  saved.mode=2;saved.ids=ids;persist(g)
+ T.saveOrder=function(g,ids){
+  const o=order(g), old=o.ids||[]
+  // Preserve temporarily unavailable channels in their original slots.
+  if(o.visible===ids && old.length===ids.length) o.ids=ids
+  else{
+   const visible=new Set(ids)
+   let i=0
+   const merged=[]
+   for(const id of old){
+    if(!visible.has(id))merged.push(id)
+    else if(i<ids.length)merged.push(ids[i++])
+   }
+   o.ids=merged.concat(ids.slice(i))
+   // Repeated remote moves reuse this exact array until the list is rebuilt.
+   Object.defineProperty(o,'visible',{value:ids,configurable:true})
+  }
+  o.mode=2;persist(g)
  }
- T.saveOrder=function(g,ids){const o=order(g);o.mode=2;o.ids=ids;persist(g)}
- T.orderRemove=function(g){orders.delete(g);localStorage.removeItem(orderKey(g))}
+ T.orderDrop=function(g,id){
+  const o=order(g)
+  if(o.ids){o.ids=o.ids.filter(x=>x!==id);persist(g)}
+ }
+ T.orderRemove=function(g){
+  order(g) // migrate legacy records before deletion
+  orders.delete(orderKey(g));localStorage.removeItem(orderKey(g))
+ }
  T.orderRename=function(g,n){
   if(g===n)return
-  orders.set(n,order(g));persist(n);T.orderRemove(g)
+  orders.set(orderKey(n),order(g));if(persist(n))T.orderRemove(g)
  }
  T.date=function(ms,fmt){
   const d=new Date(ms),days='воскресенье понедельник вторник среда четверг пятница суббота'.split(' '),

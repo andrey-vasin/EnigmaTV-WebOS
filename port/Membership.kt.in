@@ -1,21 +1,77 @@
     val tv = TvStore(prefs)
-    fun channelId(c: Channel) = c.key
-    fun local(id: String) = all.firstOrNull { it.key == id }
+    private var libraryScope = prefs.scope
+    private val byRef = HashMap<String, Channel>()
+    fun channelId(c: Channel) = c.ref
+    fun local(id: String) = byRef[id]
+
+    /** Assign IDs once in playlist order, never in a sorted or filtered view. */
+    private fun indexChannels() {
+        if (libraryScope != prefs.scope) {
+            libraryScope = prefs.scope
+            unlocked = false
+            favs.clear()
+            favs.addAll(prefs.getStringSet("favs", emptySet())!!)
+            own.clear()
+            loadOwn()
+        }
+        byRef.clear()
+        val seen = HashMap<String, Int>()
+        val legacy = HashMap<String, MutableList<Channel>>()
+        for (c in all) {
+            val id = c.key + "\u001e" + c.tvgId.orEmpty()
+            val n = seen[id] ?: 0
+            seen[id] = n + 1
+            c.ref = if (n == 0) id else id + "\u001f" + n
+            byRef[c.ref] = c
+            legacy.getOrPut(c.key) { ArrayList() }.add(c)
+        }
+        // Old names have no stream ID. Preserve membership and lock all matching
+        // siblings. Do not copy a private backup URL to an ambiguous stream.
+        for ((key, rows) in legacy) if (rows.size == 1) byRef[key] = rows[0]
+        if (prefs.getString("channelRefs", null) != "2" && all.isNotEmpty()) {
+            val edit = prefs.edit()
+            for (key in (TV.keys(TV.prefs) as Array<String>)) {
+                if (key == "channelLocks" || key.startsWith("omit:") || key.startsWith("extra:")) {
+                    val old = prefs.getStringSet(key, emptySet())!!
+                    val ids = old.flatMap { value -> legacy[value]?.map(::channelId) ?: listOf(value) }.toSet()
+                    if (ids != old) edit.putStringSet(key, ids)
+                }
+                val prefix = "tv:${prefs.scope}:"
+                if (!key.startsWith(prefix)) continue
+                val field = key.removePrefix(prefix)
+                val head = listOf("aspect/","zoom/","track/true/","track/false/","streams/").firstOrNull { field.startsWith(it) } ?: continue
+                val row = legacy[field.removePrefix(head)]?.singleOrNull() ?: continue
+                val dest = prefix + head + row.ref
+                if (prefs.getString(dest, null) == null) edit.putString(dest, prefs.getString(key, null))
+                edit.remove(key)
+            }
+            edit.putString("channelRefs","2").apply()
+        }
+        for (items in own.values) for (i in items.indices) {
+            if ('\u001e' !in items[i]) byName[items[i]]?.let { items[i] = it.ref }
+        }
+        if (favs.any { it in legacy }) {
+            val refs = favs.flatMap { legacy[it]?.map(::channelId) ?: listOf(it) }
+            favs.clear(); favs.addAll(refs)
+            prefs.edit().putStringSet("favs", favs).apply()
+        }
+    }
+
     fun toggleLock(c: Channel) {
         val ids = prefs.getStringSet("channelLocks", emptySet())!!
-        prefs.edit().putStringSet("channelLocks", if (c.key in ids) ids - c.key else ids + c.key).apply()
+        prefs.edit().putStringSet("channelLocks", if (channelId(c) in ids) ids - channelId(c) else ids + channelId(c)).apply()
         invalidateChannels()
     }
     private fun providerChannels(g: String): List<Channel> {
         val excluded = prefs.getStringSet("omit:$g", emptySet())!!
         val added = prefs.getStringSet("extra:$g", emptySet())!!
-        val base = all.filter { it.group == g && it.key !in excluded && !locked(it) }
+        val base = all.filter { it.group == g && channelId(it) !in excluded && !locked(it) }
         if (added.isEmpty()) return base
         return base + added.mapNotNull { local(it) }.filter { it.group != g && !locked(it) }
     }
     fun add(ch: Channel, g: String) {
         if (locked(ch) || ch in channelsOf(g)) return
-        val before = channelsOf(g)
+        val before = baseRows(g)
         when {
             g == ALL || g == FOUND -> return
             g == FAV -> if (!isFav(ch)) toggleFav(ch)
@@ -24,8 +80,8 @@
                 val extra = "extra:$g"
                 val omit = "omit:$g"
                 val e = prefs.edit()
-                e.putStringSet(omit, prefs.getStringSet(omit, emptySet())!! - ch.key)
-                if (g != ch.group) e.putStringSet(extra, prefs.getStringSet(extra, emptySet())!! + ch.key)
+                e.putStringSet(omit, prefs.getStringSet(omit, emptySet())!! - channelId(ch))
+                if (g != ch.group) e.putStringSet(extra, prefs.getStringSet(extra, emptySet())!! + channelId(ch))
                 e.apply()
             }
         }
@@ -40,11 +96,12 @@
                 val extra = "extra:$group"
                 val omit = "omit:$group"
                 val e = prefs.edit()
-                e.putStringSet(extra, prefs.getStringSet(extra, emptySet())!! - ch.key)
-                if (group == ch.group) e.putStringSet(omit, prefs.getStringSet(omit, emptySet())!! + ch.key)
+                e.putStringSet(extra, prefs.getStringSet(extra, emptySet())!! - channelId(ch))
+                if (group == ch.group) e.putStringSet(omit, prefs.getStringSet(omit, emptySet())!! + channelId(ch))
                 e.apply()
             }
         }
+        TV.orderDrop(orderGroup(group), channelId(ch))
         invalidateChannels()
         return view().isEmpty()
     }
