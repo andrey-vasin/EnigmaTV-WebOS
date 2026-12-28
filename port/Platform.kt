@@ -10,6 +10,7 @@ val now:Long get()=clock()/1000
 fun clock()=Date.now().toLong()
 fun lap(what:String){}
 fun iround(x:Float)=x.roundToInt()
+fun tr(label:String)=label
 fun day(t:Long)=TV.date(t.toDouble()*1000,"EE dd.MM").toString().replaceFirstChar { it.uppercase() }
 fun hm(t:Long)=TV.date(t.toDouble()*1000,"HH:mm").toString()
 fun <K,V> MutableMap<K,V>.putFirst(k:K,v:V){if(!containsKey(k))put(k,v)}
@@ -51,6 +52,9 @@ object KeyEvent{
     const val KEYCODE_LAST_CHANNEL=26
     const val KEYCODE_0=48
     const val KEYCODE_1=49
+    const val KEYCODE_2=50
+    const val KEYCODE_5=53
+    const val KEYCODE_8=56
     const val KEYCODE_3=51
     const val KEYCODE_4=52
     const val KEYCODE_6=54
@@ -75,6 +79,7 @@ class Handler {
 }
 class SharedPreferences {
     private val obj=TV.prefs
+    val scope get() = getString("provider","M3U") ?: "M3U"
     fun getString(k:String,d:String?):String?=obj[k] as? String ?: d
     fun getInt(k:String,d:Int):Int=obj[k] as? Int ?: d
     fun getStringSet(k:String,d:Set<String>):Set<String>?=(obj[k] as? Array<String>)?.toSet()?:d

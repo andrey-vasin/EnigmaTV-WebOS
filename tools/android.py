@@ -2,11 +2,17 @@
 import os,re
 from pathlib import Path
 src=Path(os.environ['SRC'])
-if not re.search(r"""versionName\s+['"]0\.9\.10['"]""",(src.parents[4]/'build.gradle').read_text()):
-    raise SystemExit("Expected Enigma TV Android 0.9.10. Set SRC to its java/ru/e2tv folder.")
+# The LG platform adapters still use the published 0.9.10 data and skin APIs.
+# Read only those files directly from Git, without changing the Android checkout.
+import subprocess
+baseline='2fca3762fb0791552d994ef2d9a7b00a78b424d9'
+def classic(n):
+    path='app/src/main/java/ru/e2tv/'+n+'.kt'
+    return subprocess.check_output(['git','-C',str(src),'show',baseline+':'+path]).decode()
 out=Path(os.environ['W'])/'gen'
 out.mkdir(exist_ok=True)
-def read(n):return (src/(n+'.kt')).read_text(encoding='utf-8')
+def current(n):return (src/(n+'.kt')).read_text(encoding='utf-8')
+def read(n):return current(n) if n in ('Controls','Options','ChannelWindows','GuideWindows','Osd','TvStore') else classic(n)
 def between(s,a,b):return s[s.index(a):s.index(b,s.index(a))]
 def swap(s,a,b,new):return s.replace(between(s,a,b),new)
 def write(n,s):
@@ -16,37 +22,57 @@ def write(n,s):
     s=s.replace('putIfAbsent(', 'putFirst(').replace('@Volatile ','').replace('Math.round(', 'iround(').replace('Math.PI','kotlin.math.PI')
     s=s.replace('Action.entries','Action.values().toList()').replace('Kind.entries','Kind.values().toList()')
     (out/(n+'.kt')).write_text(s,encoding='utf-8')
-for n in ('ChannelWindows','GuideWindows','Controls','Core','Options','Reminders','Watch'):
+for n in ('ChannelWindows','GuideWindows','Controls','Core','Options','Reminders','Watch','TvStore'):
     s=read(n)
     if n=='ChannelWindows':
-        s=swap(s,'        inner class Actions','    inner class CatScr',Path("port/Actions.kt.in").read_text()+'\n')
-        s=swap(s,'    private fun addTo(', '    fun searchChannel(', Path("port/AddTo.kt.in").read_text())
-        s=s.replace('Категории   (держать ОК — действия)', 'Категории   3 — создать   ОК держать — действия')
-        s=s.replace('                OK -> { val x = g ?: return true;', '                KeyEvent.KEYCODE_3 -> createGroup()\n                OK -> { val x = g ?: return true;')
-        s=s.replace('        private fun rename(x:', '        private fun createGroup() = name("") { n -> lib.create(n); again(lib.groups().indexOf(n)) }\n        private fun rename(x:')
+        s=s.replace('it != ALL && it != Library.FOUND &&\n            (it == FAV || lib.isOwn(it) || ch.origin == core.prov.id)','it != ALL && it != Library.FOUND')
+        s=s.replace('else if (it.origin == core.prov.id) watch.preview(it)', 'else watch.preview(it)').replace(', KeyEvent.KEYCODE_NUMPAD_4','')
+        s=swap(s,'        private fun toggleLock()', '        private fun ok()', '        private fun toggleLock() { ch?.let { lib.toggleLock(it); reload() } }\n')
+        s=s.replace('private fun toggleLock() { ch?.let { lib.toggleLock(it); reload() } }', '''private fun toggleLock() {
+            val c = ch ?: return
+            nav.edit("PIN-код", "", true) {
+                if (lib.unlock(it)) { lib.toggleLock(c); reload() } else nav.say("Неверный PIN-код")
+            }
+        }''')
+        s=s.replace('lib.access.channels','opt["adult"] == 1')
+        s=s.replace('.format(UiLanguage.locale, n)', '.format(n ?: 0)')
         s=s.replace('if (lib.hasGroup(n))','if (lib.hasGroup(n) || n == ALL || n == FAV || n == Library.FOUND || lib.all.any { it.group == n })')
-        s=s.replace('name("") { n -> lib.create(n); again() }','createGroup()')
-        s=s.replace('nav.open(nav.ActScr("ChoiceBox", lib.shownGroup(x), listOf(', 'val acts = listOfNotNull<Pair<String, () -> Unit>>(')
-        s=s.replace('"Удалить категорию" to { remove(x) },', 'if(lib.isOwn(x) || x == FAV) "Удалить категорию" to { remove(x) } else null,')
-        s=s.replace('            ), sel))','            )\n            nav.open(nav.ActScr("ChoiceBox", lib.shownGroup(x), acts, if(sel in acts.indices)sel else 0))')
-        s=re.sub(r'^ +const val NEW = .*\n','',s,flags=re.M)
-        assert s.count("KeyEvent.KEYCODE_3 -> createGroup()")==1
     if n=='Controls':
+        s=swap(s,'    private fun settings()', '    private fun hideMenu', between(classic(n),'    private fun settings()', '    private fun hideMenu'))
+        s=s.replace('core.parental.settings { nav.open(core.setup.SkinScr()) }','nav.open(core.setup.SkinScr())')
         s=re.sub(r'^ +.*core.setup.PrivacyScr.*\n','',s,flags=re.M)
         marker='page("Инфопанель", Options.INFO),'
         assert marker in s
         s=s.replace(marker,marker+'\n            "Часы" to { TV.editClock(); Unit },')
+        s=s.replace('nav.osd.displayTime.hm(', 'hm(')
     if n=='Core':
         s=re.sub(r'^ +fun assetText.*\n','',s,flags=re.M)
     if n=='Watch':
+        new=current(n)
+        s=s.replace('    /** App in foreground.',between(new,'    // Preview never','    /** App in foreground.')+'    /** App in foreground.')
+        s=swap(s,'    fun sleep()', '    fun tick()',between(new,'    fun sleep()', '    fun tick()').replace('cancelLink(); ', ''))
+        s=s.replace('    fun tick() {','    fun tick() {\n        if (previewChannel != null) return\n        if (arcEvent != null && opt.on("resumeArchive") && now - lastSave >= 10) savePosition()')
+        s=s.replace('    fun rebind(): Boolean {', '    fun rebind(): Boolean {\n        if (previewChannel != null) cancelPreview()')
+        s=s.replace('    fun ended(): Boolean {','    fun ended(): Boolean {\n        if (previewChannel != null) return false')
+        s=s.replace('        onStart()', '        prepare(ch, !fresh)\n        onStart()')
+        s=s.replace('    fun playArchive(ch: Channel, ev: Event, offset: Long) {', '    fun playArchive(ch: Channel, ev: Event, offset: Long) {\n        if (lib.locked(ch)) return')
+        s=s.replace('    fun play(ch: Channel, info: Boolean) {','    fun play(ch: Channel, info: Boolean) {\n        if (lib.locked(ch)) return\n        previewChannel = null\n        if (resumeArchive(ch)) return')
+        s=s.replace('        rememberChannel(ch)\n        start(ch.url, ch)','        confirmed(ch)\n        start(ch.url, ch)')
+        s=s.replace('        arcEvent = ev; arcOffset = offset; arcPlayed = 0\n        start(u, ch, true)','        previewChannel = null\n        arcEvent = ev; arcOffset = offset; arcPlayed = 0\n        start(u, ch, true)\n        confirmed(ch)')
+        s=s.replace('fun arcPos() = arcOffset +','fun arcPos() = if (previewChannel != null) beforePreview else arcOffset +')
+        s=s.replace('a.start == ev.start && player.seekable','a.start == ev.start && t >= a.start + arcOffset && player.seekable')
+        s=swap(s,'    fun back()','    fun toLive()',between(new,'    fun back()', '    fun toLive()'))
         s=s.replace('val i = v.indexOf(cur)', 'val i = if(v===lib.all)v.indexOf(cur) else lib.index(cur)')
     if n=='Options':
-        s,count=re.subn(r'^ +Opt\("(?:smooth|decoder|buffer)",.*\n','',s,flags=re.M)
-        assert count==3
+        s=re.sub(r'^ +Opt\("(?:smooth|decoder|buffer|timezone|height|bitrate)",.*\n','',s,flags=re.M)
     if n=='GuideWindows':
-        s=s.replace('init {\n            val ev =','init { refresh() }\n        fun refresh(){\n            val keep=e?.start\n            val ev =',1)
-        s=s.replace('list.top = max(0, list.sel - 4)', 'if(keep!=null)ev.indexOfFirst{it.start==keep}.takeIf{it>=0}?.let{list.sel=it}\n            list.top = max(0, list.sel - 4)',1)
+        s=s.replace('    private val time = nav.osd.displayTime','').replace('time.hm(', 'hm(').replace('time.day(', 'day(')
         s=s.replace('if (ev.isEmpty()) nav.say','if (ev.isEmpty() && TV.guideBusy()!=true) nav.say',1)
+    if n=='TvStore':
+        s=s.replace('else "tv:$key"', 'else "tv:${prefs.scope}:$key"')
+    if n=='Reminders':
+        s=swap(s,'    fun due(', '        val (t, name', between(current(n),'    fun due(',"        val body = item.substringAfter('|')\n        val at ="))
+        s=s.replace('due.last().split','item.split').replace('t.toLong()', '(t.toLongOrNull() ?: return null)')
     write(n,s)
 s=read('Library').split('        fun importFile')[0]+'    }\n}\n'
 s=s.replace("    fun view() = channelsOf(group)",Path("port/ViewCache.kt.in").read_text())
@@ -58,8 +84,16 @@ assert '?: providerChannels(g)' in s
 s=swap(s,'    fun ownWithout(', '    fun add(ch:',Path("port/Membership.kt.in").read_text()+'\n')
 s=swap(s,'        return if (opt["sort"]','    private var numCh','        return ordered(g,l)\n    }\n\n')
 s=swap(s,'    fun move(ch:','    fun drop(ch:',Path("port/Ordering.kt.in").read_text()+'\n')
+s=s.replace('    fun add(ch: Channel, g: String) { own.', '    private fun addOwn(ch: Channel, g: String) { own.')
+s=s.replace('    fun drop(ch: Channel): Boolean {\n        val m = own', '    private fun dropOwn(ch: Channel): Boolean {\n        val m = own')
+s=s.replace('    private fun saveOwn()',between(current('Library'),'    // Shared channel actions','    // End shared actions').replace('favs.addAll(refs); saveFavorites()', 'favs.addAll(refs); prefs.edit().putStringSet("favs",HashSet(favs)).apply(); invalidateChannels()') + '    private fun saveOwn()')
+s=s.replace('val x = l[i]; l[i] = l[i + d]; l[i + d] = x','l.add((i + d + l.size) % l.size, l.removeAt(i))').replace('i + d !in l.indices','l.size < 2')
+s=s.replace('prefs.getString("cat:$g", null) ?: g','prefs.getString("cat:$g", null) ?: if(g==FAV) activeFavorite else g')
 s=s.replace('val m = own.toList();','TV.orderRename(g,n); val m = own.toList();')
 s=s.replace('own.remove(g); saveOwn()', 'TV.orderRemove(g); own.remove(g); saveOwn()')
+s=s.replace('&& adult(c.group)', '&& (adult(c.group) || c.key in prefs.getStringSet("channelLocks", emptySet())!!)')
+s=s.replace('tv.save("fav/names", favoriteNames.map', 'TV.orderRename(orderGroup(FAV), "fav/$name"); tv.save("fav/names", favoriteNames.map')
+s=s.replace('selectFavorite(rest.first())', 'TV.orderRemove(orderGroup(FAV)); selectFavorite(rest.first())')
 write('Library',s)
 s=read('SetupWindows').replace('store.open("$s/prev.png")?.use { BitmapFactory.decodeStream(it) }','store.bitmap("$s/prev.png")')
 s=swap(s,'    inner class PrivacyScr','    inner class SetupScr','')
@@ -67,6 +101,7 @@ s=s.replace('if (s != shown)', 'if (s != shown || pic == null)')
 write('SetupWindows',s)
 s=read('Nav').replace('private val act: Activity, ','').replace('Handler(Looper.getMainLooper())','Handler()')
 s=s.replace('fun say(s: String) {','fun say(s: String, duration: Long = 4000) {').replace('ui.postDelayed(hush, 4000)', 'ui.postDelayed(hush, duration)')
+s=s.replace('osd.stack.remove(s); osd.update()', 'if (osd.stack.remove(s)) s.closed(); osd.update()').replace('osd.stack.clear(); osd.update()', 'val old=osd.stack.toList(); osd.stack.clear(); old.forEach { it.closed() }; osd.update()')
 s=swap(s,'    fun measure','    private val hush','    fun measure(what: String) {}\n')
 write('Nav',s.split('        val e = EditText')[0]+'''        Web.edit(title, value, pin) { v: String -> done(v.trim()); osd.invalidate() }
     }
@@ -74,7 +109,7 @@ write('Nav',s.split('        val e = EditText')[0]+'''        Web.edit(title, va
 ''')
 s=read('Data').split('object Http')[0]
 s=swap(s,'    fun decode','    fun parse','')
-write('Data',s)
+write('Data',s+'\nval Channel.archiveSeconds get() = catchupDays * 86400L\n')
 s=read('Source').replace('private val ctx: Context, ','')
 s=swap(s,'    private val saved','    private fun get','')
 s=swap(s,'    fun forget()', '    private fun enc', '''    fun forget() { Web.forget() }
@@ -114,6 +149,13 @@ s=swap(s,'        val b = sequenceOf','    fun preload()', '''        val b = se
 s=s[:s.index('\n}',s.index('    fun preload()'))+2]+'\n'+s[s.index('fun coord('):]
 write('Skin',s)
 s=read('Osd').replace('ctx: Context, ','').replace(': View(ctx)',': View()')
+s=s.replace(' || this is PinScreen','').replace('        if (scr is PinScreen) return pin(c, scr)','')
+s=swap(s,'    private fun pin(', '    private fun legend(', '')
+s=swap(s,'        if (session.protectedChannel(ch))', '        val nw = min(tp.measureText(ch.name)', '')
+s=s.replace('    fun protectedChannel(ch: Channel): Boolean','')
+s=s.replace('    val displayTime = DisplayTime()','').replace('displayTime.', '').replace('Calendar.getInstance(zone)','Calendar.getInstance()')
+s=s.replace('tp.measureText(label,0,it)', 'tp.measureText(label.take(it))').replace('tp.measureText(label,it + 1,label.length)', 'tp.measureText(label.drop(it+1))')
+s=s.replace('            val label = row.cols.first()', '            c.hit(scr,cell,i)\n            val label = row.cols.first()')
 s=swap(s,'    private val probeM','    private fun text(c: Canvas','''    private fun note(c: Canvas, drawn:String, full:String?, x:Float, base:Float, size:Float) {}
 ''')
 s=s.replace('val sel = i == m.sel','c.hit(scr,rr,i)\n            val sel = i == m.sel')
@@ -148,7 +190,7 @@ s=s.replace('            val sel = i == m.sel',"""            if(rapid){
                 if(lastTop==m.top && i!=previous && i!=m.sel)continue
                 c.drawRect(rr,clear)
                 fill(c,rr,baseColor)
-                if(look.dark>0)fill(c,rr,if(look.dark==1)0xA0000000.toInt() else Color.BLACK)
+                if(look.dark in 1..2)fill(c,rr,if(look.dark==1)0xA0000000.toInt() else Color.BLACK)
                 if(!n.flag("transparent"))fill(c,rr,skin.color(n["backgroundColor"],skin.styleColor("ListboxBackground",Color.BLACK)))
             }
             val sel = i == m.sel""")
@@ -163,6 +205,8 @@ s=s.replace('            if (isList(e) && e !== main)', '            if(l.hints?
 s=s.replace('        if (scr.bar) seekPreview(c, l)','        l.hints?.let { drawHints(c,it,scr) }\n        if (scr.bar) seekPreview(c, l)')
 s=s.replace('val w = min(tp.measureText(s).toInt() + 80, skin.width * 3 / 4)', 'val w = min(tp.measureText(s).toInt() + 80, if(s.startsWith("Канал «"))skin.width-80 else skin.width*3/4)')
 s=s.replace('f, Color.WHITE, "center", "center", true)\n    }\n\n    companion object', 'if (s.startsWith("Канал «")) Skin.Font(f.face,min(f.size, f.size*(w-84)/max(1f,tp.measureText(s)))) else f, Color.WHITE, "center", "center", true)\n    }\n\n    companion object')
+s=swap(s,'    private fun subtitles(c: Canvas)', '    private fun drawMessage(', '    private fun subtitles(c: Canvas) {}\n')
+s=s.replace('    private fun hms(', '    private val ru = Locale("ru")\n' + between(classic('Osd'),'    private val cal = Calendar.getInstance()', '    private fun hms(')+'    private fun hms(')
 write('Osd',s)
 s=read('MainActivity')
 pieces=[between(s,'    private var warmed','    override val channel'),
@@ -176,6 +220,10 @@ t=t[:t.index('    override fun badges()')]+t[t.index('    override fun badges()'
 t=t.replace('String.format(ru, "%.1f Мбит/с", it / 1000f)','(it / 1000f).asDynamic().toFixed(1).toString().replace(".",",")+" Мбит/с"')
 t=t.replace('player.smooth = opt["smooth"] == 1','')
 t=t.replace('osd.useSkin(Skin(name, store)); true','osd.useSkin(Skin(name, store)); osd.skin.preload(); true')
+modern=current('MainActivity')
+t=t[:t.index('    private fun windowKey(')] + between(modern, '    private fun windowKey(', '    companion object')
+t=swap(t,'    private fun remind()', '    private fun setPlaylist',between(modern,'    private fun remind()', '    // --- channel updates').replace(' || nav.top is PinScreen || nav.editing','').replace('.filterNot { lib.hiddenChannel(it.first) }','.filterNot { lib.locked(it.first) }'))
+t=t.replace('dark = opt["opacity"]', 'dark = opt["opacity"]; side = opt["side"]; gap = opt.num("gap") ?: 0; description = opt.on("description"); player.limits(opt)')
 host=Path('port/Host.kt.in').read_text().replace('/*ANDROID*/',t)
 write('Host',host)
 

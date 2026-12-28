@@ -4,7 +4,26 @@
 const v=T.video=document.getElementById('video')
 let desiredAudio=null,desiredSub=null,retry=0,failures=0,paused=false,source='',stamp=0,waiting=0,frame=0,bytes=0,still=0,version=0
 T.fps=0;T.rate=0;T.videoCodec=null;T.audioCodec=null;T.channelCount=0
-T.position=function(x,y,w,h,mode,small){
+let backups=[],backupIndex=0,live=true
+T.alternates=values=>{backups=values;backupIndex=0}
+T.subtitleStyle=function(family,size,color,stroke,background){
+ const rules=[]
+ if(family)rules.push('font-family:'+['','Arial,sans-serif','Georgia,serif','Courier New,monospace'][family])
+ if(size)rules.push('font-size:'+(size*.04)+'vh')
+ if(color)rules.push('color:'+['','#fff','#ff0','#000','#0ff','#0f0'][color])
+ if(stroke){
+  const n=stroke-1
+  rules.push('text-shadow:'+(n?[[-n,0],[n,0],[0,n],[0,-n]].map(d=>d[0]+'px '+d[1]+'px 0 #000').join(','):'none'))
+ }
+ if(background)rules.push('background-color:rgba(0,0,0,'+((background-1)/4)+')')
+ let style=document.getElementById('e2-subtitles')
+ if(!style){style=document.createElement('style');style.id='e2-subtitles';document.head.appendChild(style)}
+ style.textContent=rules.length?'video::cue{'+rules.join(';')+'}':''
+}
+T.volume=delta=>{v.volume=Math.max(0,Math.min(1,v.volume+delta*.05))}
+T.position=function(x,y,w,h,mode,small,zoom){
+ const factor=small?1:1+Math.min(20,Math.max(0,zoom||0))*.05
+ x-=w*(factor-1)/2;y-=h*(factor-1)/2;w*=factor;h*=factor
  const s=v.style
  s.left=x*100+'%';s.top=y*100+'%';s.width=w*100+'%';s.height=h*100+'%'
  s.objectFit=mode===1?'fill':mode===2&&!small?'cover':'contain'
@@ -46,19 +65,33 @@ function tune(){
 function lost(){
  if(!source||paused||retry||document.hidden)return
  if(navigator.onLine===false){T.trouble('Нет интернета');return}
- if(++failures>1)T.trouble('Канал не отвечает, пробую снова…')
+ if(++failures>(T.attempts==null?0:T.attempts)&&live){
+  if(backupIndex>=backups.length){T.stop();T.black(false);T.hideSplash();T.trouble('Канал не отвечает');return}
+  source=backups[backupIndex++];failures=0
+ }
+ T.trouble('Канал не отвечает, пробую снова…')
  retry=setTimeout(tune,failures===1?300:Math.min(2000*failures,10000))
 }
 T.stop=function(){
  T.streamReset()
  clearTimeout(retry);retry=0;source='';version++;v.pause();v.removeAttribute('src');v.load()
 }
-T.play=function(url,headers,fresh){
+T.play=function(url,headers,fresh,alternates){
+ live=!fresh;backups=fresh?[]:(alternates||[]);backupIndex=0
  failures=0;paused=false;source=url
  if(!/^https?:\/\//i.test(url)){T.stop();T.black(false);T.hideSplash();T.trouble('Формат потока не поддерживается телевизором');return}
  T.trouble(null);tune()
 }
-v.onloadedmetadata=()=>T.prefer(desiredAudio,desiredSub)
+function restoreTracks(){
+ T.prefer(desiredAudio,desiredSub)
+ for(const text of [false,true]){
+  const wanted=text?T.chosenText:T.chosenAudio
+  if(!wanted)continue
+  const i=T.tracks(text).findIndex(t=>t.name===wanted)
+  if(i>=0)T.track(text,i)
+ }
+}
+v.onloadedmetadata=restoreTracks
 v.onplaying=function(){
  clearTimeout(retry);retry=0;failures=0;waiting=0;still=0;stamp=Date.now()
  bytes=(v.webkitVideoDecodedByteCount||0)+(v.webkitAudioDecodedByteCount||0)
@@ -73,11 +106,11 @@ T.pause=function(p){paused=p;if(p){clearTimeout(retry);retry=0;v.pause()}else if
 T.playerTick=function(){
  if(paused||!source||document.hidden||retry)return
  waiting=v.readyState<2?waiting+1:0
- if(waiting>=15)return lost()
+ if(waiting>=(T.timeout||15))return lost()
  const elapsed=Date.now()-stamp,frames=v.webkitDecodedFrameCount||0
  if(elapsed>0&&frames>0&&frame>0){
   still=frames===frame?still+1:0
-  if(still>=10)return lost()
+  if(still>=(T.timeout||15))return lost()
   if(elapsed>900&&frames>frame)T.fps=(frames-frame)*1000/elapsed
  }
  const b=(v.webkitVideoDecodedByteCount||0)+(v.webkitAudioDecodedByteCount||0)

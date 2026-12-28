@@ -13,7 +13,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   const code=require('fs').readFileSync(p,'utf8')+'\n;const startGuide=TV.guide;TV.guide=(u,w,f,d,e)=>startGuide(u,w,f,g=>{TV.db=g;d(g)},e)'
   return route.fulfill({body:code,contentType:'text/javascript'})
  }
- if(process.env.MATRIX&&u.host==='test.invalid'&&u.pathname==='/runtime/enigma.js'){
+ if((process.env.MATRIX||process.env.LEGEND)&&u.host==='test.invalid'&&u.pathname==='/runtime/enigma.js'){
   const code=require('fs').readFileSync(p,'utf8').replace('(new Host()).','(TV.host=new Host()).')
   return route.fulfill({body:code,contentType:'text/javascript'})
  }
@@ -49,6 +49,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  Object.defineProperty(HTMLMediaElement.prototype,'src',{get(){return this.dataset.src},set(s){this.dataset.src=s}})
  },{skin:process.env.SKIN||'MX_Titanium_C',reserve:!!process.env.RESERVE,category:!!process.env.CATEGORY,colors:Number(process.env.COLORS||0),scale:Number(process.env.SCALE||3),setup:!!process.env.SETUP,edem:process.env.EDEM?require("fs").readFileSync("app/edem1.txt","base64"):null})
  const hit=async(...keys)=>{for(const k of keys)await page.keyboard.press(k);await page.waitForTimeout(70)}
+ const button=async code=>{await page.evaluate(k=>TV.key(k,false),code);await page.waitForTimeout(100)}
  const state=()=>page.evaluate(()=>TV.status)
  const check=async name=>assert.equal((await state()).screen,name)
  const snap=async name=>{if(process.env.SNAP===name){const im=await page.screenshot();require('child_process').execFileSync('wsl.exe',['-d','Ubuntu-24.04','--','tee',process.env.CAPTURE],{input:im,stdio:['pipe','ignore','inherit']})}}
@@ -109,12 +110,12 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   })
   const own=()=>page.evaluate(()=>JSON.parse(JSON.parse(localStorage.e2tv).own))
   const pick=async()=>{
-   await long();await hit('Enter');await check('ChoiceBox')
+   await hit('0','3');await check('ChoiceBox')
    const text=await labels()
    for(const name of ['Моя подборка','Общественные','Другие','Избранное'])assert(text.includes(name),JSON.stringify(text))
    assert(!text.includes('Новая категория…'));assert(!text.includes('Все каналы'))
   }
-  await hit('ArrowLeft','3')
+  await button(406);await hit('0','3')
   assert(await page.isVisible('#entry'))
   await page.fill('#entry','Моя подборка')
   await hit('Enter');await check('ChoiceBox')
@@ -136,20 +137,21 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    await pick();await hit('ArrowDown','Enter')
    assert.deepEqual(await page.evaluate(()=>TV.prefs.favs),['Россия 1 HD|Общественные'])
   }
-  await hit('ArrowLeft','ArrowDown','Enter')
+  await button(406);await hit('ArrowDown','Enter')
   await check('ChannelSelection')
   assert.equal(await page.evaluate(()=>TV.prefs.group),'Другие')
   await page.reload();await page.waitForTimeout(700)
   await hit('Enter');await check('ChannelSelection')
   const rows=await labels()
   assert(rows.includes('Тестовый канал')&&rows.includes('Россия 1 HD'),JSON.stringify(rows))
-  await long()
-  assert(!(await labels()).includes('Убрать из категории'))
-  await hit('Escape','ArrowLeft');await long()
-  assert(!(await labels()).includes('Удалить категорию'))
-  await hit('Escape','Escape');await pick();await hit('Escape')
+  await hit('0','8')
+  await check('ChannelSelection')
+  assert.deepEqual(await page.evaluate(()=>TV.prefs['omit:Другие']),['Тестовый канал|Другие'])
+  await page.reload();await page.waitForTimeout(700);await hit('Enter')
+  const after=await labels()
+  assert(!after.includes('Тестовый канал')&&after.includes('Россия 1 HD'))
   assert.deepEqual(errors,[])
-  console.log('OK: 3 creates category, existing groups stay visible, provider + personal + favorites no duplicates, persistence and no provider deletion')
+  console.log('OK: 3 creates category, existing groups stay visible, provider + personal + favorites no duplicates, persistent local exclusions')
   return
  }
  if(process.env.STATUS){
@@ -166,18 +168,18 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    try{TV.draw()}finally{TV.text=paint}
    return drawn
   },labels)
-  const list=['Все','Категории','Программа','Избранное']
+  const list=['Программа','Действия','Категории']
   const hints=await read(list)
   assert.deepEqual(hints.map(v=>v.s),list)
   assert(hints.every(v=>v.y===hints[0].y))
   const gaps=hints.slice(1).map((v,i)=>v.x-hints[i].right)
   assert(Math.max(...gaps)-Math.min(...gaps)<3&&Math.min(...gaps)>40)
-  assert(hints[3].right<1258)
-  const guide=['Закрыть','Смотреть','Подробно']
-  await hit('ArrowRight');await page.waitForTimeout(300)
-  assert.deepEqual((await read(guide)).map(v=>v.s),guide)
+  assert(hints[2].right<1258)
+  const guide=['По алфавиту','Напомнить','Список каналов','Категории']
+  await button(403);await page.waitForTimeout(300)
+  assert.deepEqual((await read(guide)).map(v=>v.s),guide.filter(x=>x!=='Напомнить'))
   await hit('ArrowDown')
-  assert.deepEqual((await read(guide)).map(v=>v.s),['Закрыть','Подробно'])
+  assert.deepEqual((await read(guide)).map(v=>v.s),guide)
   assert.deepEqual(errors,[])
   console.log('OK: aligned channel hints, gap widths',gaps,'and active EPG commands')
   return
@@ -232,7 +234,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   assert.deepEqual(saved,{on:true,x:600,y:800,color:39,size:82,shadow:2,palette:2})
   assert(await visible())
   await hit('Enter');await check('ChannelSelection');assert(!await visible())
-  await hit('ArrowRight','Enter');assert((await state()).archive);assert(await visible())
+  await button(403);await hit('Enter');assert((await state()).archive);assert(await visible())
   await page.evaluate(()=>TV.editClock())
   await hit('Enter','Escape');assert(await visible())
   await page.reload();await page.waitForSelector('#clock time')
@@ -270,16 +272,79 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   console.log('OK: clock, drag, arrows, palette, archive, persistence, cancel, disable')
   return
  }
+ if(process.env.LEGEND){
+  const summary=await page.evaluate(async()=>{
+   const h=TV.host,fn=name=>Object.getOwnPropertyNames(Object.getPrototypeOf(h)).find(k=>k.startsWith(name+'_'))
+   const original=TV.hit,overlaps=[],missing=[]
+   let samples=0
+   function bounds(){
+    let box
+    TV.hit=function(i,x,y,w,h){if(i===0)box=[x,x+w];original(i,x,y,w,h)}
+    try{TV.draw()}finally{TV.hit=original}
+    return box
+   }
+   for(const name of TV.skins){
+    if(!h[fn('loadSkin')](name))throw Error(name)
+    for(const side of [0,1,2])for(const scale of [0,3,6]){
+     Object.assign(TV.prefs,{o_font:scale,o_side:side})
+     h[fn('applyOptions')]()
+     const list=bounds()
+     TV.key(48,false);const help=bounds();TV.key(48,false)
+     if(!list||!help)missing.push([name,side,scale])
+     else if(Math.min(list[1],help[1])-Math.max(list[0],help[0])>1)overlaps.push([name,side,scale,list,help])
+     samples++
+    }
+    await new Promise(r=>requestAnimationFrame(r))
+   }
+   return {samples,missing,overlaps}
+  })
+  console.log('Geometry',summary.samples,'missing',summary.missing.length,'overlaps',summary.overlaps.length,summary.overlaps.slice(0,4))
+  assert.equal(summary.overlaps.length,0);assert.equal(summary.missing.length,0)
+  assert.deepEqual(errors,[]);return
+ }
+ if(process.env.PLAYBACK){
+  const source=()=>page.evaluate(()=>TV.video.src)
+  const original=await source()
+  await page.evaluate(()=>{TV.prefs.o_preview=2;TV.prefs.o_resumeArchive=1})
+  await hit('ArrowDown','Enter')
+  assert.notEqual(await source(),original);await check('ChannelSelection')
+  await hit('Escape');assert.equal(await source(),original)
+  await hit('Enter','ArrowDown','Enter','Enter');await check('')
+  const confirmed=await source()
+  assert.notEqual(confirmed,original)
+  await button(403);await hit('Enter');assert((await state()).archive)
+  const position=s=>{const u=new URL(s);return [u.pathname,u.searchParams.get('utc')]}
+  const record=await source()
+  await hit('Enter');await button(405);await hit('ArrowDown','Enter')
+  assert.notEqual(await source(),record)
+  await hit('Escape');assert.deepEqual(position(await source()),position(record))
+  await page.reload();await page.waitForTimeout(800)
+  assert((await state()).archive);assert.deepEqual(position(await source()),position(record))
+  await hit('8');assert.equal(await source(),confirmed)
+  await button(403);await button(403);await button(403)
+  await check('EPGSelection');await hit('5');assert(await page.isVisible('#entry'))
+  await hit('Escape','Escape')
+  const failover=await page.evaluate(async()=>{
+   TV.attempts=1
+   TV.play('https://video.invalid/primary',{},false,['https://video.invalid/backup'])
+   const results=[]
+   for(let i=0;i<4;i++){TV.video.onerror();await new Promise(r=>setTimeout(r,420));results.push(TV.video.src)}
+   return results
+  })
+  assert.match(failover[0],/primary/);assert.match(failover[1],/backup/)
+  assert.deepEqual(errors,[])
+  console.log('OK: preview cancel/confirm, archive return and restart, guide search and backup URL');return
+ }
  if(process.env.ORDER){
   const long=async()=>{
    await page.keyboard.down('Enter');await page.waitForTimeout(600)
    await page.keyboard.up('Enter');await page.waitForTimeout(90);await check('ChoiceBox')
   }
   for(const g of ['Все каналы','Общественные','Избранное','Мои']){
-   const removable=['Избранное','Мои'].includes(g)
+   const removable=g!=='Все каналы'
    await page.evaluate(g=>{
     const p=TV.prefs
-    p.group=g
+    p.group=g;p.o_digits=1
     const names=['Первый канал HD','Россия 1 HD','ТВ Центр HD']
     p.own=JSON.stringify({'Мои':names})
     p.favs=names.map(n=>n+'|Общественные')
@@ -290,24 +355,32 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    const ids=()=>page.evaluate(g=>TV.orderIDs(g),g)
    assert.equal((await ids()).length,0)
    await long();if(removable)await snap('actions')
-   await hit('ArrowDown');await hit('Escape')
+   await hit('7');await check('ChoiceBox')
+   if(g==='Общественные'&&process.env.PREVIEW)await page.screenshot({path:'work/move.png'})
+   await hit('0');await check('ChannelSelection')
    assert.equal((await state()).i,1)
    const reordered=await ids()
    assert(reordered[0].startsWith('Россия 1 HD|'))
    assert(reordered[1].startsWith('Первый канал HD|'))
    await page.reload();await page.waitForTimeout(450);await hit('Enter')
    assert.equal((await state()).i,1)
-   await long();await hit('ArrowRight');await check('ChoiceBox')
-   await hit('ArrowUp','Enter');await check('ChannelSelection')
-   assert.equal(await page.evaluate(g=>TV.orderMode(g,0),g),1)
-   await long();await hit('ArrowRight','ArrowDown','Enter')
+   await hit('0','2','0','5')
+   assert.deepEqual(await ids(),reordered)
+   await hit('0','1','1')
+   assert((await ids()).at(-1).startsWith('Первый канал HD|'))
+   await hit('7','0');assert.equal((await state()).i,0)
+   await page.evaluate(()=>{TV.prefs.o_digits=0})
+   await button(405);await check('ChoiceBox')
+   await hit('ArrowDown');await check('ChannelSelection')
    assert.equal((await state()).i,1)
-   await long();await hit('ArrowLeft')
-   await check(removable?'ChannelSelection':'ChoiceBox')
+   await hit('ArrowDown');await check('ChannelSelection')
+   assert.equal((await state()).i,2);assert.deepEqual(await ids(),reordered)
+   await hit('ArrowUp');await long();await hit('ArrowLeft')
+   await check('ChannelSelection')
    if(removable){
-    const len=await page.evaluate(g=>g==='Избранное'?TV.prefs.favs.length:JSON.parse(TV.prefs.own)[g].length,g)
-    assert.equal(len,2)
-   }else assert.deepEqual(await ids(),reordered)
+    const len=await page.evaluate(g=>g==='Избранное'?TV.prefs.favs.length:g==='Мои'?JSON.parse(TV.prefs.own)[g].length:TV.prefs['omit:'+g].length,g)
+    assert.equal(len,g==='Общественные'?1:2)
+   }
    console.log('OK',g,removable?'remove':'no removal')
   }
   assert.deepEqual(errors,[]);return
@@ -347,23 +420,29 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  for(let i=0;i<cursor;i++)await page.keyboard.press('ArrowUp')
  await page.waitForTimeout(100);assert.equal((await state()).i,0)
  await check('ChannelSelection')
- await hit('ArrowRight');await check('EPGSelection');await snap('guide')
- await hit('ArrowRight');await check('EventView');await hit('Escape','ArrowDown')
+ for(let n=0;n<3;n++){
+  await button(403);await check('EPGSelection');await button(405)
+  await check('ChannelSelection');assert.equal((await state()).i,0)
+ }
+ await hit('Escape');await check('')
+ await hit('Enter');await button(403);await check('EPGSelection');await snap('guide')
+ await button(457);await check('EventView');await hit('Escape','ArrowDown')
  await page.keyboard.down('Enter');await page.waitForTimeout(610);await page.keyboard.up('Enter')
- assert.equal(await page.evaluate(()=>TV.prefs.remind.length),1)
+ await check('ChoiceBox');await hit('Enter');assert.equal(await page.evaluate(()=>TV.prefs.remind.length),1)
  await hit('ArrowUp','Enter');await check('')
  assert((await state()).archive);assert.match(await page.evaluate(()=>TV.video.src),/utc=/)
  await snap('info')
  const at=()=>page.evaluate(()=>Number(new URL(TV.video.src).searchParams.get('utc')))
  const start=await at()
  await hit('Enter');await check('EPGSelection');assert.equal((await state()).i,1)
- await hit('Escape','ArrowDown');await check('Seek');await snap('seek')
- await hit('ArrowLeft','ArrowUp','3');assert.equal(await at(),start)
- await hit('Enter');await check('');assert.equal(await at(),start+5)
- await hit('ArrowLeft');await check('Seek');await hit('Escape')
- assert.equal(await at(),start+5)
- await hit('ArrowDown','ArrowRight');await page.waitForTimeout(3150)
- await check('');assert.equal(await at(),start-45)
+ await hit('Escape','3','3');await check('Seek');await snap('seek')
+ assert.equal(await at(),start);await page.waitForTimeout(600)
+ await check('');assert.equal(await at(),start+30)
+ await hit('ArrowLeft');await check('')
+ await hit('1');await check('Seek');await hit('Escape');assert.equal(await at(),start+30)
+ await button(417);await hit('ArrowDown','ArrowLeft');await check('Seek')
+ await hit('Enter');assert.equal(await at(),start+20)
+ await hit('1','1');await page.waitForTimeout(600);assert.equal(await at(),start-10)
  await hit('Enter');await check('EPGSelection');assert.equal((await state()).i,0)
  await hit('Escape','5');assert.equal(await at(),start)
  await hit('2');assert.equal(await at(),start-3600)
@@ -377,7 +456,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await page.waitForTimeout(120);await check('ChannelSelection')
  await page.mouse.wheel(0,100);await page.waitForTimeout(120)
  assert.equal((await state()).i,1)
- await hit('ArrowLeft');await check('ChoiceBox');await snap('groups')
+ await button(406);await check('ChoiceBox');await snap('groups')
  await hit('Escape');await check('ChannelSelection')
  await page.setViewportSize({width:1280,height:720})
  const point=await page.evaluate(()=>{

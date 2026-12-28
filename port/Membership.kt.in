@@ -1,25 +1,50 @@
-    // Extra memberships never replace the provider group or its live updates.
-    // Use the same non-secret key as favorites, never a playback URL.
-    private fun providerChannels(g: String): List<Channel> {
-        val base = all.filter { it.group == g && !locked(it) }
-        val added = prefs.getStringSet("extra:$g", emptySet())!!
-        if (added.isEmpty()) return base
-        val available = HashMap<String, Channel>()
-        for (c in all) if (c.key in added && c.group != g && !locked(c)) available.putFirst(c.key,c)
-        return base + added.mapNotNull { available[it] }
+    val tv = TvStore(prefs)
+    fun channelId(c: Channel) = c.key
+    fun local(id: String) = all.firstOrNull { it.key == id }
+    fun toggleLock(c: Channel) {
+        val ids = prefs.getStringSet("channelLocks", emptySet())!!
+        prefs.edit().putStringSet("channelLocks", if (c.key in ids) ids - c.key else ids + c.key).apply()
+        invalidateChannels()
     }
-
-    fun addToGroup(c: Channel, g: String) {
+    private fun providerChannels(g: String): List<Channel> {
+        val excluded = prefs.getStringSet("omit:$g", emptySet())!!
+        val added = prefs.getStringSet("extra:$g", emptySet())!!
+        val base = all.filter { it.group == g && it.key !in excluded && !locked(it) }
+        if (added.isEmpty()) return base
+        return base + added.mapNotNull { local(it) }.filter { it.group != g && !locked(it) }
+    }
+    fun add(ch: Channel, g: String) {
+        if (locked(ch) || ch in channelsOf(g)) return
+        val before = channelsOf(g)
         when {
-            g == ALL || g == FOUND || locked(c) -> return
-            g == FAV -> if (!isFav(c)) toggleFav(c)
-            isOwn(g) -> add(c,g)
-            g != c.group -> {
-                val key = "extra:$g"
-                val added = prefs.getStringSet(key, emptySet())!!
-                if (c.key in added) return
-                prefs.edit().putStringSet(key, added + c.key).apply()
-                invalidateChannels()
+            g == ALL || g == FOUND -> return
+            g == FAV -> if (!isFav(ch)) toggleFav(ch)
+            isOwn(g) -> addOwn(ch, g)
+            else -> {
+                val extra = "extra:$g"
+                val omit = "omit:$g"
+                val e = prefs.edit()
+                e.putStringSet(omit, prefs.getStringSet(omit, emptySet())!! - ch.key)
+                if (g != ch.group) e.putStringSet(extra, prefs.getStringSet(extra, emptySet())!! + ch.key)
+                e.apply()
             }
         }
+        TV.saveOrder(orderGroup(g),keys(before + ch))
+        invalidateChannels()
+    }
+    fun drop(ch: Channel): Boolean {
+        when (group) {
+            ALL, FOUND -> return false
+            FAV -> if (isFav(ch)) toggleFav(ch)
+            else -> if (isOwn(group)) dropOwn(ch) else {
+                val extra = "extra:$group"
+                val omit = "omit:$group"
+                val e = prefs.edit()
+                e.putStringSet(extra, prefs.getStringSet(extra, emptySet())!! - ch.key)
+                if (group == ch.group) e.putStringSet(omit, prefs.getStringSet(omit, emptySet())!! + ch.key)
+                e.apply()
+            }
+        }
+        invalidateChannels()
+        return view().isEmpty()
     }

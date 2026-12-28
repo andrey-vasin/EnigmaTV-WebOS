@@ -1,8 +1,9 @@
     // Each list owns its mode and last manual order. Channel URLs can contain
     // credentials and change on playlist refresh. Never use them as identifiers.
+    private fun orderGroup(g: String) = if (g == FAV && activeFavorite != FAV) "fav/$activeFavorite" else g
     fun sorting(g: String = group): Int {
         val fallback = if (isOwn(g)) 2 else opt["sort"]
-        return TV.orderMode(g, fallback) as Int
+        return TV.orderMode(orderGroup(g), fallback) as Int
     }
 
     private var movingIDs: Array<String>? = null
@@ -23,7 +24,7 @@
         return when (sorting(g)) {
             1 -> rows.sortedBy { it.name.lowercase() }
             2 -> {
-                val order = TV.orderIDs(g) as Array<String>
+                val order = TV.orderIDs(orderGroup(g)) as Array<String>
                 if (order.isEmpty()) return rows
                 val ids = keys(rows)
                 val byID = HashMap<String,Channel>()
@@ -37,24 +38,22 @@
         }
     }
 
-    fun sortHere(mode: Int) {
-        TV.orderModeSet(group, mode)
+    private fun reorder(rows: List<Channel>) {
+        TV.saveOrder(orderGroup(group),keys(rows))
         invalidateChannels()
     }
 
     fun move(ch: Channel, d: Int): Boolean {
         val rows = view()
         val i = index(ch)
-        val j = i + d
-        if (i < 0 || j !in rows.indices || group == FOUND) return false
+        if (i < 0 || rows.size < 2 || group == FOUND) return false
+        val j = (i + d + rows.size) % rows.size
         val moved = rows.toMutableList()
-        moved[i] = rows[j]
-        moved[j] = ch
+        moved.add(j, moved.removeAt(i))
         val ids = movingIDs ?: keys(rows).also { movingIDs = it }
-        TV.orderMove(group, ids, i, j)
+        TV.orderMove(orderGroup(group), ids, i, j)
         visible = moved
-        positions[ch] = j
-        positions[rows[j]] = i
+        for (k in minOf(i,j)..maxOf(i,j)) positions[moved[k]] = k
         numCh = null
         return true
     }

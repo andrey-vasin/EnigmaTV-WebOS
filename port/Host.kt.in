@@ -22,7 +22,7 @@ class Host:Core.Host, Session {
     private fun placeVideo(){
         val s=osd.skin
         val b=pig?:Rect(0,0,s.width,s.height)
-        TV.position(b.left/s.width.toDouble(),b.top/s.height.toDouble(),b.width()/s.width.toDouble(),b.height()/s.height.toDouble(),opt["aspect"],pig!=null)
+        TV.position(b.left/s.width.toDouble(),b.top/s.height.toDouble(),b.width()/s.width.toDouble(),b.height()/s.height.toDouble(),watch.videoMode("aspect",opt["aspect"]),pig!=null,watch.videoMode("zoom",0))
     }
     private fun mediaKey(f:()->Unit)=f()
     private val ui=Handler()
@@ -78,7 +78,7 @@ class Host:Core.Host, Session {
         osd.onPig={pig=it;nav.ui.removeCallbacks(moveVideo);if(it==null)placeVideo()else nav.ui.postDelayed(moveVideo,80)}
         loadSkin(prefs.getString("skin",DEF_SKIN)!!)
         applyOptions()
-        watch.onStart={TV.black(opt.on("black"))}
+        watch.onStart={placeVideo();TV.black(opt.on("black"))}
         TV.splash(.3,"Читаю список каналов…")
         watch.restore()?.let {TV.splash(.4,"Включаю «"+it.name+"»…");if(opt.on("infoZap"))watch.showInfo()}
         watch.wake()

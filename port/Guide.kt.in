@@ -33,7 +33,7 @@ class Epg {
         val k=id+"/"+(c.shift+extra)
         val old=cache[k]
         if(old!=null&&old.first>t)return old.second
-        val rows=events(c,t,7)
+        val rows=events(c,t,11)
         val expiry=rows.firstOrNull()?.let{if(it.start>t)it.start else it.end}?:t+600
         cache[k]=expiry to rows
         return rows
@@ -43,7 +43,7 @@ class Epg {
         val a=rows.firstOrNull()?:return null to null
         return if(a.start<=t)a to rows.getOrNull(1) else null to a
     }
-    fun upcoming(c:Channel,t:Long)=current(c,t).filter{it.start>t}.take(6)
+    fun upcoming(c:Channel,t:Long)=current(c,t).filter{it.start>t}.take(10)
     fun search(q:String,from:Long):List<Pair<String,Event>>{
         val rows=TV.search(db,q,from.toDouble())
         return List(rows.length as Int){(rows[it][0] as String) to event(rows[it],extra)}

@@ -45,9 +45,10 @@ var TV=(function(){
  T.orderModeSet=function(g,mode){order(g).mode=mode;persist(g)}
  T.orderMove=function(g,ids,i,j){
   const saved=order(g),item=ids[i]
-  ids[i]=ids[j];ids[j]=item
+  ids.splice(i,1);ids.splice(j,0,item)
   saved.mode=2;saved.ids=ids;persist(g)
  }
+ T.saveOrder=function(g,ids){const o=order(g);o.mode=2;o.ids=ids;persist(g)}
  T.orderRemove=function(g){orders.delete(g);localStorage.removeItem(orderKey(g))}
  T.orderRename=function(g,n){
   if(g===n)return
