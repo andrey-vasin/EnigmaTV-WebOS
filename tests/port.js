@@ -117,6 +117,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   }
   const small=[1170,123,700,394],full=[0,0,1920,1080]
   await verify('ChannelSelection',small)
+  await hit('ArrowLeft');await verify('ChoiceBox',small)
+  await hit('0');await verify('ChoiceBox',small)
+  await hit('Escape','Escape');await verify('ChannelSelection',small)
   await hit('Escape','m','ArrowUp','ArrowUp','Enter','ArrowDown','ArrowDown')
   await verify('Menu',small)
   await hit('Enter','ArrowDown');await verify('Setup',small)
@@ -311,6 +314,38 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    const preview=[1170,123,700,394]
    const labels=()=>page.evaluate(()=>TV.drawn.map(row=>row[0]).join(' '))
    const stream=await page.evaluate(()=>TV.video.src)
+   await button(406);await check('ChoiceBox')
+   await page.waitForTimeout(100)
+   for(let scale=0;scale<7;scale++)for(let mode=0;mode<4;mode++){
+    await opts(name,{o_font:scale,o_digits:mode&1,o_colors:mode>>1})
+    await inspect([name,'categories',scale,mode]);frames++
+    assert.deepEqual(await videoBox(),preview)
+    assert.match(await labels(),/открыть каналы/)
+    assert.match(await labels(),(mode&1)?/нажмите 0/:/удерживайте ОК/)
+    const sides=await page.evaluate(()=>TV.drawn.filter(a=>a[0]==='Общественные').map(a=>a[1]>1150))
+    assert.deepEqual(sides,[false,true],name+' current group on both panels')
+   }
+   await capture(name,'categories')
+   for(const digits of [0,1]){
+    await opts(name,{o_digits:digits})
+    if(digits)await hit('0')
+    else {
+     await page.keyboard.down('Enter');await page.waitForTimeout(620)
+     await page.keyboard.up('Enter');await page.waitForTimeout(100)
+    }
+    await inspect([name,'category actions',digits]);frames++
+    assert.deepEqual(await videoBox(),preview)
+    const boxes=await page.evaluate(()=>TV.drawn.filter(a=>a[0].includes('Переместить вверх')))
+    assert.equal(boxes.length,1)
+    assert(boxes[0][1]>1150&&boxes[0][2]>595,name+' actions clear of list and video')
+    await hit('Escape');await check('ChoiceBox')
+   }
+   await opts(name,{o_noSmall:1})
+   assert.deepEqual(await videoBox(),[0,0,1920,1080])
+   assert.match(await labels(),/открыть каналы/)
+   assert.doesNotMatch(await labels(),/ЭФИР/)
+   await opts(name,defaults)
+   await hit('Escape');await check('ChannelSelection')
    await hit('Escape','m','ArrowUp','ArrowUp');await check('Menu')
    await page.waitForTimeout(120)
    assert.deepEqual(await videoBox(),preview)
@@ -329,7 +364,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
     assert.deepEqual(await videoBox(),preview)
    }
    await hit('Enter');await check('ChoiceBox')
-   assert(await page.evaluate(()=>TV.drawn.filter(a=>a[0]==='10').every(a=>a[3]<1150)))
+   // The clock seconds can read "10" too. Check the actual gap choice below the header.
+   const gapChoice=await page.evaluate(()=>TV.drawn.filter(a=>a[0]==='10'&&a[2]>105&&a[4]<978))
+   assert(gapChoice.length>0&&gapChoice.every(a=>a[3]<1150),JSON.stringify(gapChoice))
    await hit('Escape')
    await opts(name,{o_noSmall:1})
    assert.deepEqual(await videoBox(),[0,0,1920,1080])
@@ -847,8 +884,15 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   await bar()
   await hit('Escape');await check('');assert(!(await state()).bar)
   await hit('Escape');await check('ChoiceBox');await hit('Escape')
-  await hit('ArrowLeft');await check('Menu');await hit('Escape')
-  await hit('ArrowRight');await check('');assert((await state()).bar)
+  for(let mode=0;mode<4;mode++){
+   await page.evaluate(m=>Object.assign(TV.prefs,{o_colors:m>>1,o_digits:m&1}),mode)
+   const volume=await page.evaluate(()=>TV.video.volume)
+   await hit('ArrowLeft');await check('Menu');await hit('Escape')
+   assert.equal(await page.evaluate(()=>TV.video.volume),volume)
+   await hit('ArrowRight');await check('');assert((await state()).bar)
+   assert.equal(await page.evaluate(()=>TV.video.volume),volume)
+   await hit('ArrowRight');assert(!(await state()).bar)
+  }
   await button(412);await check('Seek')
   await hit('Escape');await check('')
   assert.deepEqual(errors,[])
