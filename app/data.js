@@ -239,7 +239,7 @@ let compressor=null,disabled=false,seq=0
 const jobs=new Map()
 function compress(payload,done){
  function local(){done(fflate.deflateSync(fflate.strToU8(JSON.stringify(payload)),{level:2}))}
- if(disabled)return local()
+ if(disabled||jobs.size>=4)return local()
  const id=++seq
  try{
   if(!compressor){
@@ -284,88 +284,86 @@ function loadNow(mark){
   if(data[0]!==mark||Date.now()-data[1]>43200000)return null
   const g=scheduleDB(mark)
   Object.assign(g.names,data[2]);Object.assign(g.ids,data[3]);g.time=data[1]
-  data[4].forEach(r=>addRow(g,r));g.reserve=data[5]
+  const subset=selectedIds(g,T.guideGroup(),playingID(g))
+  data[4].forEach(r=>{if(subset.has(r[0]))addRow(g,r)});g.reserve=data[5]
   return g
  }catch(e){return null}
 }
-T.guide=function(urls,wanted,force,deliver,fail){
- const token=++guideID,mark=urls.join(', ')+'#'+wanted.length
- clearTimeout(scheduled)
- if(!urls.length)return
- const stats=T.guideStatus={phase:'waiting',received:0,matched:0,channels:0,start:Date.now()}
- const t=now(),quick=loadNow(mark)
- if(quick){stats.immediate=quick.count;deliver(supplement(quick,gaps(quick,wanted),quick.reserve))}
- let previous=quick,restored=quick?quick.count:0,lastPaint=0,oldParts=0
- function publish(g){
-  if(!T.fast&&g.count>restored&&Date.now()-lastPaint>3500){
-   if(previous&&previous!==g)g.previous=previous
-   lastPaint=Date.now();deliver(quick&&quick.reserve?supplement(g,gaps(g,wanted),quick.reserve):g)
+function playingID(g){
+ const c=T.guidePlaying()
+ return c&&primary(g,c[0],c[1],c[2])
+}
+function selectedIds(g,group,current){
+ const ids=new Set()
+ group.forEach(c=>{const id=primary(g,c[0],c[1],c[2]);if(id)ids.add(id)})
+ if(current)ids.add(current)
+ return ids
+}
+let cancelReserve=null
+T.checkGuideGroup=()=>{}
+T.searchGuide=(g,q,from,valid,done)=>done(T.search(g,q,from))
+function archiveSearch(store,alive){
+ return function(g,q,from,valid,done){
+  const a=q.toLowerCase(),b=a[0].toUpperCase()+a.slice(1),found=[]
+  const aliases=empty()
+  Object.keys(g.alias||{}).forEach(key=>{
+   const id=JSON.parse(key),base=primary(g,id[0],id[1],id[2])
+   if(base)aliases[base]=true
+  })
+  function add(r){
+   if(r[2]<=from||r[3].indexOf(a)<0&&r[3].indexOf(b)<0)return
+   found.push(r)
+   if(found.length>600)trim()
   }
+  function trim(){found.sort((x,y)=>x[1]-y[1]);if(found.length>300)found.length=300}
+  Object.keys(g.events).forEach(id=>{
+   if(id[0]==='@')g.events[id].forEach(r=>add([id,r[1],r[2],r[3],r[4]]))
+  })
+  store.scan(null,valid,r=>{if(!aliases[r[0]])add(r)},ok=>{
+   if(!alive()||!valid())return
+   trim();done(ok?found:T.search(g,q,from))
+  })
  }
- // Intern repeated titles/descriptions, then compress bounded blocks for webOS.
- // Store index and data in the same transaction so an interrupted download
- // cannot leave an index pointing to unwritten blocks.
- function writer(g){
-  let pending=[],parts=0,saved=0,broken=false,busy=false
-  const queue=[],dict=new Map()
-  function intern(s){
-   if(dict.has(s))return dict.get(s)
-   dict.set(s,dict.size);return s
-  }
-  function pump(){
-   if(token!==guideID||!queue.length||busy||broken)return
-   if(parts===0&&oldParts){
-    // Commit expiration separately. Older LG Chromium checks available space
-    // before applying deletions in the same transaction. Keep the live guide.
-    busy=true;oldParts=0
-    const tx=db.transaction('local','readwrite')
-    tx.objectStore('local').delete(IDBKeyRange.bound('epg:','epg;',false,true))
-    tx.onabort=tx.oncomplete=()=>{busy=false;setTimeout(pump,350)}
-    return
-   }
-   const job=queue.shift(),n=parts++
-   busy=true
-   const rows=job.rows.map(r=>[r[0],r[1],r[2],intern(r[3]),intern(r[4])])
-   compress(rows,zip=>{
-    if(token!==guideID)return
-    try{
-    const tx=db.transaction('local','readwrite'),st=tx.objectStore('local')
-    const idx={mark,time:g.time,parts:n+1,count:saved+rows.length,done:job.done}
-    st.put({epoch:g.time,zip},'epg:'+n)
-    if(!n||job.done&&urls.length>1)st.put({epoch:g.time,zip:fflate.deflateSync(fflate.strToU8(JSON.stringify([g.ids,g.names])))},'epg:labels')
-    st.put(idx,'epg:index')
-    tx.onabort=()=>{broken=true;stats.saved=false;stats.writeError=tx.error&&tx.error.name;queue.length=0}
-    tx.oncomplete=()=>{
-     saved=idx.count;stats.stored=saved;stats.bytes=(stats.bytes||0)+zip.length
-     if(job.done)stats.saved=true
-     busy=false;setTimeout(pump,0)
-    }
-    }catch(e){stats.writeError=e.name;stats.saved=false;broken=true;queue.length=0}
-   })
-  }
-  function save(done){
-   if(!broken){queue.push({rows:pending,done});setTimeout(pump,0)}
-   pending=[]
-  }
-  return {append(r){pending.push(r);if(pending.length>=512)save(false)},finish(done){save(done)}}
- }
- function fill(g,download){
-  const missing=gaps(g,wanted),recent=quick&&quick.reserve
-  const initial=supplement(g,missing,recent)
-  if(initial.count)deliver(initial)
-  if(download&&g.count)setTimeout(()=>{if(token===guideID)saveNow(g,token,stats,recent)},100)
-  if(!missing.length)return
+}
+// Only the selected category participates in reserve matching. A playing channel
+// outside it can keep its own primary timeline without triggering a download.
+function followGroup(store,base,stats,alive,deliver,force,fromDisk,preloaded,recent,recover){
+ let current=null,serial=0,group=null,playing=null,timer=0,retry=0
+ const cached=empty()
+ T.searchGuide=archiveSearch(store,alive)
+ function key(rows){return JSON.stringify(rows.map(c=>channelKey(c[0],c[1],c[2])).sort())}
+ function show(g,rows,attempt){
+  const valid=()=>alive()&&attempt===serial&&rows===T.guideGroup()
+  if(!valid())return
+  sorted(g)
+  stats.activeChannels=rows.length;stats.activeProgrammes=g.count;stats.totalProgrammes=store.count()
+  const missing=gaps(g,rows)
+  stats.gaps=missing.length
+  const k=missing.length?key(missing):''
+  let known=null
+  if(k&&cached[k])try{known=JSON.parse(fflate.strFromU8(fflate.inflateSync(cached[k])))}catch(e){}
+  if(!known&&recent&&recent.category===k)known=recent
+  recent=null
+  const view=known?supplement(g,missing,known):g
+  deliver(view)
+  if((!fromDisk||missing.length)&&(!known||Date.now()-known.time>=3600000))saveNow(g,guideID,stats,null)
+  fromDisk=false
+  if(!missing.length){delete stats.reserve;return}
   const info=stats.reserve={phase:'waiting',missing:missing.length,matched:0,ambiguous:0}
-  if(!force&&recent&&initial!==g&&Date.now()-recent.time<3600000){info.phase='cache';return}
-  function attempt(retry){
-   if(token!==guideID)return
+  if(!force&&known&&Date.now()-known.time<3600000){
+   info.phase='cache';if(!cached[k])cached[k]=fflate.deflateSync(fflate.strToU8(JSON.stringify(known)))
+   return
+  }
+  force=false
+  function request(second){
+   if(!valid())return
    info.phase='loading';info.begin=Date.now();info.received=0
    const names=empty()
    let more=null
-   fetchRows('https://iptvx.one/EPG_NOARCH',true,rows=>{
-    if(token!==guideID)return
-    info.received+=rows.length
-    rows.forEach(r=>{
+   cancelReserve=fetchRows('https://iptvx.one/EPG_NOARCH',true,batch=>{
+    if(!valid())return
+    info.received+=batch.length
+    batch.forEach(r=>{
      if(r.length===2){
       const label=norm(r[1])
       if(label)names[label]=names[label]===undefined||names[label]===r[0]?r[0]:false
@@ -376,59 +374,114 @@ T.guide=function(urls,wanted,force,deliver,fail){
      }
     })
    },err=>{
-    if(token!==guideID)return
-    if(err&&!more&&!retry){scheduled=setTimeout(()=>attempt(true),3500);return}
-    info.end=Date.now()
-    info.phase=err?(more?'partial':'failed'):'done'
+    if(!valid()||err==='cancel')return
+    cancelReserve=null
+    if(err&&!more&&!second){retry=setTimeout(()=>request(true),3500);return}
+    info.end=Date.now();info.phase=err?(more?'partial':'failed'):'done'
     if(err)info.error=/^(network|decode|timeout|size|XMLTV|HTTP \d+|data)$/.test(err)?err:'service'
-    if(more){
-     Object.keys(more.ids).forEach(id=>more.ids[id].sort((a,b)=>a[1]-b[1]))
-     const result=supplement(g,missing,more,info)
-     if(result!==g){
-      deliver(result)
-      Object.keys(more.ids).forEach(id=>{more.ids[id]=more.ids[id].slice(0,5)})
-      if(err)more.time=0
-      saveNow(g,token,stats,more)
-      return
-     }
-    }
-    if(!initial.count)fail('Не удалось загрузить телепрограмму')
+    if(!more)return
+    Object.keys(more.ids).forEach(id=>more.ids[id].sort((a,b)=>a[1]-b[1]))
+    const result=supplement(g,missing,more,info)
+    if(result!==g)deliver(result)
+    more.category=k
+    if(err)more.time=0
+    Object.keys(more.ids).forEach(id=>{more.ids[id]=more.ids[id].slice(0,5)})
+    cached[k]=fflate.deflateSync(fflate.strToU8(JSON.stringify(more)))
+    saveNow(g,guideID,stats,more)
    },true)
   }
-  scheduled=setTimeout(()=>attempt(false),1200)
+  timer=setTimeout(()=>request(false),1200)
+ }
+ function update(){
+  if(!alive())return
+  const rows=T.guideGroup(),id=playingID(base)
+  if(group===rows&&(id===playing||current.has(id)&&(!playing||inGroup.has(playing))))return
+  group=rows;playing=id
+  inGroup=selectedIds(base,rows,null)
+  current=new Set(inGroup)
+  if(id)current.add(id)
+  const attempt=++serial
+  clearTimeout(timer);clearTimeout(retry)
+  if(cancelReserve){cancelReserve();cancelReserve=null}
+  delete stats.reserve
+  const g={ids:base.ids,names:base.names,mark:base.mark,time:base.time,events:empty(),count:0}
+  if(preloaded&&preloaded.rows===rows&&preloaded.playing===id){
+   const data=preloaded.data;preloaded=null
+   return show(data,rows,attempt)
+  }
+  preloaded=null
+  stats.readingGroup=true
+  store.scan(current,()=>attempt===serial,r=>addRow(g,r),ok=>{
+   stats.readingGroup=false
+   if(!ok)return recover()
+   show(g,rows,attempt)
+  })
+ }
+ let inGroup
+ T.checkGuideGroup=update
+ update()
+}
+T.guide=function(urls,wanted,force,deliver,fail){
+ const token=++guideID,mark=urls.join(', ')+'#'+wanted.length,alive=()=>token===guideID
+ clearTimeout(scheduled)
+ if(cancelReserve){cancelReserve();cancelReserve=null}
+ T.checkGuideGroup=()=>{}
+ T.searchGuide=(g,q,from,valid,done)=>done(T.search(g,q,from))
+ if(!urls.length)return
+ const stats=T.guideStatus={phase:'waiting',received:0,matched:0,channels:0,start:Date.now()}
+ const quick=loadNow(mark)
+ if(quick&&quick.count){
+  stats.immediate=quick.count
+  deliver(quick.reserve?supplement(quick,gaps(quick,T.guideGroup()),quick.reserve):quick)
+ }
+ const recent=quick&&quick.reserve
+ function makeStore(){return T.guideStore(mark,stats,cache,compress,alive)}
+ let store=makeStore(),recovered=false
+ function recover(){
+  if(!alive()||recovered)return
+  recovered=true;stats.readError='incomplete'
+  T.checkGuideGroup=()=>{}
+  store=makeStore();start()
  }
  function start(){
-  if(token!==guideID)return
-  const all=scheduleDB(mark)
-  let store=writer(all),failed=false
+  if(!alive())return
+  stats.phase='loading'
+  const all=scheduleDB(mark),covered=empty(),t=now(),rows=T.guideGroup()
+  let failed=false,selected=null,playing=null,lastPaint=0
   function next(index){
-   if(token!==guideID)return
+   if(!alive())return
    if(index===urls.length){
-    if(!all.count){stats.phase='failed';return fill(previous||all,false)}
-    sorted(all)
-    if(failed&&previous)all.previous=previous
-    stats.phase=failed?'partial':'done';stats.end=Date.now();fill(all,true)
-    store.finish(!failed)
+    if(!store.count()){stats.phase='failed';fail('Не удалось загрузить телепрограмму');return}
+    if(all.count&&rows===T.guideGroup()){sorted(all);deliver(all)}
+    const base={mark,ids:all.ids,names:all.names,time:all.time}
+    store.seal(base,!failed,()=>{
+     if(!alive())return
+     stats.phase=failed?'partial':'done';stats.end=Date.now()
+     followGroup(store,base,stats,alive,deliver,force,false,{rows,playing,data:all},recent,recover)
+    })
     return
    }
    const mirrors=urls[index].split('|')
    function tryOne(i){
-    stats.phase='loading';stats.mirror=i;stats.begin=Date.now()
-    const g=scheduleDB(mark),since=empty(),direct=urls.length===1
-    if(direct){g.names=all.names;g.ids=all.ids;g.events=all.events}
+    stats.mirror=i;stats.begin=Date.now()
+    const g=scheduleDB(mark),since=empty()
     let mapped=false,count=0
     function bind(){
      mapped=true
-     for(let j=0;j<wanted.length;j++){
-      const c=wanted[j],id=T.match(g,c[0],c[1],c[2])
-      if(id&&!all.events[id])since[id]=Math.min(since[id]||Infinity,t-Math.min(c[3],4)*86400-3600)
-     }
+     Object.assign(all.ids,g.ids)
+     Object.keys(g.names).forEach(k=>{if(!all.names[k])all.names[k]=g.names[k]})
+     playing=playingID(all)
+     selected=selectedIds(all,rows,playing)
+     wanted.forEach(c=>{
+      const id=primary(g,c[0],c[1],c[2])
+      if(id&&!covered[id])since[id]=Math.min(since[id]||Infinity,t-Math.min(c[3],4)*86400-3600)
+     })
     }
-    fetchRows(mirrors[i],true,rows=>{
-     if(token!==guideID)return
-     stats.received+=rows.length
-     for(let j=0;j<rows.length;j++){
-      const r=rows[j],id=r[0]
+    fetchRows(mirrors[i],true,batch=>{
+     if(!alive())return
+     stats.received+=batch.length
+     batch.forEach(r=>{
+      const id=r[0]
       if(r.length===2){
        const label=norm(r[1]);g.ids[id]=true;stats.channels++
        if(!g.names[label])g.names[label]=id
@@ -436,77 +489,41 @@ T.guide=function(urls,wanted,force,deliver,fail){
        if(!mapped)bind()
        if(r[2]>since[id]&&r[1]<t+259200){
         r[4]=r[4].slice(0,600)
-        addRow(g,r);count++;stats.matched++
-        if(direct)store.append(r)
+        covered[id]=true;count++;stats.matched++
+        store.append(r)
+        if(selected.has(id))addRow(all,r)
        }
       }
+     })
+     if(all.count>(quick?quick.count:0)&&rows===T.guideGroup()&&!T.fast&&Date.now()-lastPaint>3500){
+      lastPaint=Date.now();sorted(all);deliver(all)
      }
-     if(direct&&count)publish(g)
     },err=>{
-     if(token!==guideID)return
+     if(!alive())return
      if(err)stats.error=/^(network|decode|timeout|size|XMLTV|HTTP \d+|service|data|sender)$/.test(err)?err:'service'
-     if(!count&&i+1<mirrors.length){
-      if(direct){all.events=empty();all.names=empty();all.ids=empty();all.time=Date.now();store=writer(all)}
-      return tryOne(i+1)
-     }
+     if(!count&&i+1<mirrors.length)return tryOne(i+1)
      if(err)failed=true
-     if(count&&!direct){
-      Object.assign(all.events,g.events);Object.assign(all.ids,g.ids)
-      Object.keys(g.events).forEach(id=>g.events[id].forEach(store.append))
-      Object.keys(g.names).forEach(k=>{if(!all.names[k])all.names[k]=g.names[k]})
-     }
-     all.count+=count
      next(index+1)
     })
    }
    tryOne(0)
   }
-  next(0)
+  // Release obsolete blocks before inserting a new generation. The startup
+  // snapshot remains available even if a refresh is interrupted.
+  function begin(){if(alive())next(0)}
+  if(!db)return begin()
+  try{
+   const tx=db.transaction('local','readwrite')
+   tx.oncomplete=tx.onabort=begin
+   tx.objectStore('local').delete(IDBKeyRange.bound('epg:','epg;',false,true))
+  }catch(e){begin()}
  }
- function request(){
-  if(token!==guideID)return
-  if(force)start();else scheduled=setTimeout(start,20000)
- }
- cache('get','epg:index',null,index=>{
-  if(token!==guideID)return
-  if(index)oldParts=index.parts
-  if(!index||index.mark!==mark||!index.count)return request()
-  stats.phase='reading'
-  const g=scheduleDB(mark)
-  cache('get','epg:labels',null,labels=>{
-   if(token!==guideID)return
-   if(!labels||labels.epoch!==index.time)return request()
-   oldParts=index.parts
-   if(labels.zip){
-    try{
-     const indexData=JSON.parse(fflate.strFromU8(fflate.inflateSync(labels.zip)))
-     labels.ids=indexData[0];labels.names=indexData[1]
-    }catch(e){return request()}
-   }
-   Object.assign(g.ids,labels.ids);Object.assign(g.names,labels.names)
-   const dict=[]
-   function expand(v){if(typeof v==='number')return dict[v];dict.push(v);return v}
-   function part(n){
-    if(n===index.parts){
-     sorted(g);if(!index.done&&g.count<=restored)return request();restored=g.count;previous=g;stats.phase='cache';stats.end=Date.now()
-     if(!force&&index.done&&Date.now()-index.time<43200000)return fill(g,false)
-     deliver(quick&&quick.reserve?supplement(g,gaps(g,wanted),quick.reserve):g)
-     return request()
-    }
-    cache('get','epg:'+n,null,block=>{
-     if(token!==guideID)return
-     if(!block||block.epoch!==index.time)return request()
-     try{
-      if(block.zip){
-       const rows=JSON.parse(fflate.strFromU8(fflate.inflateSync(block.zip)))
-       rows.forEach(r=>{r[3]=expand(r[3]);r[4]=expand(r[4]);addRow(g,r)})
-      }else block.rows.forEach(r=>addRow(g,r))
-     }catch(e){stats.readError=e.name;return request()}
-     publish(g);part(n+1)
-    })
-   }
-   part(0)
-  })
+ store.load(meta=>{
+  if(!alive())return
+  if(force)return start()
+  if(!meta){scheduled=setTimeout(start,20000);return}
+  stats.phase='cache';stats.end=Date.now()
+  followGroup(store,Object.assign(meta,{mark}),stats,alive,deliver,false,true,null,recent,recover)
  })
 }
 })(TV)

@@ -11,12 +11,16 @@ class Epg {
         if(db==null)return
         for(ch in chs)ch.epgId=TV.match(db,ch.tvgId,ch.tvgName?.let{norm(it)},norm(ch.name)) as String?
     }
-    fun importGuide(rows:dynamic,chs:List<Channel>){
-        if(rows==null || rows.count==0)return
+    fun importGuide(rows:dynamic,chs:List<Channel>,group:List<Channel>,playing:Channel?):Boolean{
+        if(rows==null)return false
         count=rows.count
-        if(db===rows){cache.clear();return}
+        val newGuide=db==null||db.ids!==rows.ids
         db=rows
-        bind(chs)
+        if(newGuide)bind(chs) else {
+            bind(group)
+            if(playing!=null)playing.epgId=TV.match(db,playing.tvgId,playing.tvgName?.let{norm(it)},norm(playing.name)) as String?
+        }
+        return newGuide
     }
     private fun event(r:dynamic,offset:Long)=Event((r[1] as Double).toLong()+offset,(r[2] as Double).toLong()+offset,r[3],r[4])
     private fun events(c:Channel,t:Long,limit:Int):List<Event>{
@@ -44,9 +48,10 @@ class Epg {
         return if(a.start<=t)a to rows.getOrNull(1) else null to a
     }
     fun upcoming(c:Channel,t:Long)=current(c,t).filter{it.start>t}.take(10)
-    fun search(q:String,from:Long):List<Pair<String,Event>>{
-        val rows=TV.search(db,q,from.toDouble())
-        return List(rows.length as Int){(rows[it][0] as String) to event(rows[it],extra)}
+    fun search(q:String,from:Long,valid:()->Boolean,done:(List<Pair<String,Event>>)->Unit){
+        TV.searchGuide(db,q,from.toDouble(),valid,{rows:dynamic->
+            if(valid()) done(List(rows.length as Int){(rows[it][0] as String) to event(rows[it],extra)})
+        })
     }
     /*NORM*/
 }
@@ -78,7 +83,23 @@ class Updater(val h:Host){
         return Playlist(chs,(a[1] as Array<String>).toList())
     }
     private var at=now
-    fun tick(){if(kotlin.math.abs(now-at)>=3600){at=now;TV.later(30000,{refresh(false)})}}
+    private var shown:List<Channel>?=null
+    private var rows:dynamic=null
+    private var offset=0L
+    private fun descriptor(c:Channel)=arrayOf(c.tvgId,c.tvgName?.let{Epg.norm(it)},Epg.norm(c.name),c.catchupDays,(c.shift+h.epg.extra).toDouble())
+    private fun selection():dynamic{
+        val view=h.lib.view()
+        if(view!==shown||offset!=h.epg.extra){
+            shown=view
+            offset=h.epg.extra
+            rows=view.map(::descriptor).toTypedArray()
+        }
+        return rows
+    }
+    fun tick(){
+        if(h.lib.all.isNotEmpty()) TV.checkGuideGroup()
+        if(kotlin.math.abs(now-at)>=3600){at=now;TV.later(30000,{refresh(false)})}
+    }
     fun refresh(force:Boolean){
         val s=h.prov
         if(!s.ready)return
@@ -91,14 +112,20 @@ class Updater(val h:Host){
                 h.playlist(pl)
                 val own=h.prefs.getString("epg","").orEmpty()
                 val urls=if(own.isEmpty())pl.epgUrls else own.split(',', ' ').map{it.trim()}.filter{it.startsWith("http")}
-                val wanted=pl.channels.map{arrayOf(it.tvgId,it.tvgName?.let{t->Epg.norm(t)},Epg.norm(it.name),it.catchupDays,(it.shift+h.epg.extra).toDouble())}.toTypedArray()
+                val wanted=pl.channels.map(::descriptor).toTypedArray()
+                TV.guideGroup={selection()}
+                TV.guidePlaying={h.watch.cur?.let(::descriptor)}
+                var notify=force
                 TV.guide(urls.toTypedArray(),wanted,force,{rows:dynamic->
                     if(pl.channels===h.lib.all){
-                        h.epg.importGuide(rows,pl.channels)
+                        val first=h.epg.importGuide(rows,pl.channels,h.lib.view(),h.watch.cur)
                         val open=h.nav.top as? GuideWindows.EpgScr
-                        if(open!=null&&(open.list.items.isEmpty()||rows.supplemented==true))open.refresh()
-                        TV.coverage=pl.channels.count{it.epgId!=null}
-                        if(force && rows.supplemented!=true && TV.guideBusy()!=true)h.nav.say("Готово: каналов "+pl.channels.size+", с программой "+pl.channels.count{it.epgId!=null})
+                        if(open!=null&&rows.count>0&&(open.list.items.isEmpty()||rows.supplemented==true||TV.guideBusy()!=true))open.refresh()
+                        if(first)TV.coverage=pl.channels.count{it.epgId!=null}
+                        if(notify && TV.guideBusy()!=true){
+                            notify=false
+                            h.nav.say("Готово: каналов "+pl.channels.size+", с программой "+pl.channels.count{it.epgId!=null})
+                        }
                         h.osd.invalidate()
                     }
                 },{msg:String->if(force)h.nav.say(msg)})

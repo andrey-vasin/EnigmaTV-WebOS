@@ -92,6 +92,12 @@ for n in ('ChannelWindows','GuideWindows','Controls','Core','Options','Reminders
     if n=='Options':
         s=re.sub(r'^ +Opt\("(?:afr|afrRate|smooth|decoder|buffer|timezone|height|bitrate)",.*\n','',s,flags=re.M)
     if n=='GuideWindows':
+        s=required(s, '        val by = lib.all.filter { !lib.locked(it) }.groupBy { it.epgId }', '''        epg.bind(lib.all)
+        val by = lib.all.filter { !lib.locked(it) }.groupBy { it.epgId }''')
+        s=required(s, '        val hits = epg.search(q, now - 4 * 86400L)', '''        val window = nav.top
+        epg.search(q, now - 4 * 86400L, { nav.top === window }) { results ->
+            val hits = results''')
+        s=required(s, 'else nav.open(Found(q, hits))', 'else nav.open(Found(q, hits))\n        }')
         s=s.replace('    private val time = nav.osd.displayTime','').replace('time.hm(', 'hm(').replace('time.day(', 'day(')
         s=s.replace('if (ev.isEmpty()) nav.say','if (ev.isEmpty() && TV.guideBusy()!=true) nav.say',1)
     if n=='TvStore':
