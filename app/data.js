@@ -20,7 +20,7 @@ function cache(mode,key,data,cb){
   op.onerror=()=>end(null)
  }catch(e){end(null)}
 }
-function fetchRows(url,guide,emit,done,reserve){
+function fetchRows(url,guide,emit,done,reserve,agent){
  let b,finished=false
  function finish(err){
   if(finished)return
@@ -45,8 +45,9 @@ function fetchRows(url,guide,emit,done,reserve){
     if(r.done||r.complete)finish()
    }catch(e){T.problem('service',e.message);finish('data')}
   }
-  b.call('luna://ru.e2tv.webos.data/fetch',JSON.stringify({subscribe:true,guide,url,agent:reserve?'EnigmaTV/0.1':networkUA}))
+  b.call('luna://ru.e2tv.webos.data/fetch',JSON.stringify({subscribe:true,guide,url,agent:reserve?'EnigmaTV/0.1':agent||networkUA}))
  }catch(e){finish('service')}
+ return stop
 }
 function decode(parts){
  let binary=parts.join(''),bytes=new Uint8Array(binary.length)
@@ -59,7 +60,50 @@ T.forget=function(){
  clearTimeout(scheduled);active.slice().forEach(fn=>fn())
  cache('put','channels',null)
 }
-T.load=function(url,bundled,force,ua,receive,fail){
+T.readProvider=function(url,agent){
+ let stop
+ const task=new Promise((resolve,reject)=>{
+  const parts=[]
+  let bytes=0
+  stop=fetchRows(url,false,rows=>rows.forEach(x=>{
+   const chunk=atob(x)
+   bytes+=chunk.length
+   if(bytes>32*1024*1024)throw Error('playlist size')
+   parts.push(chunk)
+  }),err=>{
+   if(err)return reject(Error('playlist'))
+   try{resolve(decode(parts))}catch(e){reject(Error('playlist'))}
+  },false,agent)
+ })
+ task.cancel=()=>stop()
+ return task
+}
+T.bundled=function(file,done){
+ const x=new XMLHttpRequest()
+ x.open('GET',file)
+ x.onload=()=>done(x.responseText)
+ x.onerror=()=>done('')
+ x.send()
+}
+function finishSelection(data,done){
+ playlistSerial++;guideID++
+ clearTimeout(scheduled);active.slice().forEach(fn=>fn())
+ // Do not block a source switch if IndexedDB is unavailable.
+ let called=false
+ function finish(){if(!called){called=true;done()}}
+ cache('put','channels',data,()=>{
+  if(data||!db)return finish()
+  try{
+   const tx=db.transaction('local','readwrite')
+   tx.oncomplete=tx.onabort=finish
+   tx.objectStore('local').delete(IDBKeyRange.bound('epg:','epg;',false,true))
+  }catch(e){finish()}
+ })
+ setTimeout(finish,3000)
+}
+T.stageChannels=(url,signature,text,done)=>finishSelection({url,signature,text,time:Date.now()},done)
+T.clearSourceCache=done=>finishSelection(null,done)
+T.load=function(url,bundled,force,ua,receive,fail,fetcher,signature){
  if(!url)return
  const token=++playlistSerial
  networkUA=ua
@@ -81,19 +125,17 @@ T.load=function(url,bundled,force,ua,receive,fail){
  }
  cache('get','channels',null,c=>{
   if(token!==playlistSerial)return
-  if(c&&c.url===url&&take(c.text,c.parsed)){
-   if(!c.parsed&&T.parsed)cache('put','channels',{url,text:c.text,parsed:T.parsed,time:c.time})
+  const legacy=c&&!c.signature&&/^(M3U|XTREAM|EDEM):0$/.test(signature)
+  if(c&&c.url===url&&(legacy||c.signature===signature)&&take(c.text,legacy?null:c.parsed)){
+   if(!c.parsed&&T.parsed)cache('put','channels',{url,signature,text:c.text,parsed:T.parsed,time:c.time})
    T.parsed=null
    if(!force&&Date.now()-c.time<21600000)return
   }
-  const parts=[]
-  fetchRows(url,false,rows=>rows.forEach(x=>parts.push(atob(x))),err=>{
+  fetcher(text=>{
    if(token!==playlistSerial)return
-   if(err)return fallback(err)
-   const text=decode(parts)
    if(!take(text))return fallback('в плейлисте нет каналов')
-   cache('put','channels',{url,text,parsed:T.parsed,time:Date.now()});T.parsed=null
-  })
+   cache('put','channels',{url,signature,text,parsed:T.parsed,time:Date.now()});T.parsed=null
+  },()=>fallback('Список недоступен. Проверьте адрес и доступ'))
  })
 }
 function norm(s){

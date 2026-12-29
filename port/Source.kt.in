@@ -1,0 +1,101 @@
+package ru.e2tv
+
+import kotlin.coroutines.*
+
+/*CATALOG*/
+
+class Source(val prefs: SharedPreferences, val id: String = TV.sourceIdFor(prefs.scope)) {
+    val scope: String = TV.profileScope(id)
+    val m3u = id in Profiles.slots
+    val title = Profiles.operators[id] ?: Profiles.basic.getValue(if (m3u) "m3u" else id)
+    fun forId(id: String) = Source(prefs, id)
+    private val values = Profiles.fields.associateWith { TV.profileField(id, it) as String }.toMutableMap().apply {
+        this["xtServer"] = Provider.server(getValue("xtServer"))
+        this["playlist"] = Provider.normalize(getValue("playlist"))
+    }
+    operator fun get(k: String) = values[k].orEmpty()
+    val label get() = get("slotName").ifBlank { masked(get("playlist")).ifBlank { "—" } }
+    private val edemList get() = get("edemList").toIntOrNull()?.coerceIn(0, 3) ?: 0
+    val ready get() = if (m3u) Provider.web(get("playlist")) else Provider.ready(id, values)
+    fun parameters(): dynamic = JSONObject(values).o
+    fun address() = if (m3u) get("playlist") else Provider.address(id, values)
+    fun bundled() = if (id == "edem" && edemList != 3) "edem$edemList.txt" else null
+    fun agent(): String = TV.sourceAgent(scope, "E2TV/${BuildVersion.NAME}")
+    fun signature(): String = TV.sourceSignature(id)
+
+/*SCHEMA*/
+    private fun masked(v: String): String = TV.providerLabel(v)
+    fun shown(f: Field): String {
+        val v = get(f.id)
+        return when {
+            f.options.isNotEmpty() -> f.options.getOrElse(v.toIntOrNull() ?: 0) { f.options.first() }
+            f.id == "hours" -> v.ifEmpty { "0" }
+            v.isEmpty() -> "—"
+            f.id in listOf("xtUser","xtPass","access","edemKey","mac") -> "••••••"
+            f.id == "playlist" || v.contains("://") -> masked(v)
+            else -> v
+        }
+    }
+
+    fun parse(text: String): Playlist {
+/*EDEM*/
+        val pl = when (id) {
+            "edem" -> M3u.parseLines(text.lineSequence().map(::edem), 0)
+            "only4" -> M3u.parseLines(text.lineSequence().map {
+                OperatorStreams.only4Live(it.removePrefix("\uFEFF").trim(), get("mode"))
+            }, 0)
+            else -> M3u.parse(text, get("hours").toIntOrNull() ?: 0)
+        }
+        pl.channels.forEach { it.origin = id }
+        return when {
+            id == "edem" -> Playlist(pl.channels, listOf((listOf("https://cdn.epg.one/epg.xml.gz") + pl.epgUrls).joinToString("|")))
+            get("xtServer").isNotEmpty() && get("playlist").isEmpty() && pl.epgUrls.isEmpty() ->
+                Playlist(pl.channels, listOf(Provider.xmltv(values)))
+            else -> pl
+        }
+    }
+
+    private var request: dynamic = null
+    private var cancelled = false
+    fun cancel() {
+        cancelled = true
+        if (request != null && request.cancel != null) request.cancel()
+    }
+    private suspend fun await(p: dynamic): String = suspendCoroutine { cont ->
+        request = p
+        p.then({ value: String -> cont.resume(value) }, { _: dynamic -> cont.resumeWithException(IllegalStateException()) })
+    }
+    private suspend fun read(url: String, ua: String): String {
+        check(!cancelled)
+        return await(TV.readProvider(url, ua))
+    }
+    fun fetch(ua: String, ok: (String) -> Unit, fail: () -> Unit) {
+        val work: suspend () -> String = {
+            val url = address()
+            when {
+                id == "stalker" -> await(TV.portalPlaylist(url, get("mac"), ua))
+                id == "itv" || id == "ottclub" -> Provider.catalog(id, values, read(url, ua))
+                id == "shura" -> Provider.shura(values) { read(it, ua) }
+                id == "1ott" -> {
+                    val token = JSONObject(read(url, ua)).getString("token")
+                    require(token.isNotBlank())
+                    read("http://list.1ott.net/api/${Provider.enc(token)}/high/ottnav.m3u8", ua)
+                }
+                get("xtServer").isNotBlank() && get("playlist").isBlank() ->
+                    runCatching { Provider.xtream(values) { read(it, ua) } }.getOrElse { read(url, ua) }
+                else -> read(url, ua)
+            }
+        }
+        work.startCoroutine(object : Continuation<String> {
+            override val context = EmptyCoroutineContext
+            override fun resumeWith(result: Result<String>) {
+                request = null
+                if (!cancelled) result.fold(ok, { fail() })
+            }
+        })
+    }
+
+    companion object {
+/*CONSTANTS*/
+    }
+}

@@ -28,7 +28,7 @@ fi
 stdlib="$W/kotlin-stdlib-js.jar"
 if [[ ! -f "$stdlib" ]]; then stdlib="$(download org/jetbrains/kotlin/kotlin-stdlib-js 1.9.20)"; fi
 echo "972db752f939ea93375761a923c09881bb9cbd024434c8cf74162807e99b4506  $stdlib" | sha256sum -c -
-python3 tools/android.py
+python3 -B tools/android.py
 java -Xmx3g -cp "$CP" org.jetbrains.kotlin.cli.js.K2JSCompiler -nowarn \
   -Xir-produce-js -Xir-dce -ir-output-dir "$W/ir" -ir-output-name enigma \
   -libraries "$stdlib" -main call "$W"/gen/*.kt port/*.kt

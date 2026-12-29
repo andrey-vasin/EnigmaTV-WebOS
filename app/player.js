@@ -5,6 +5,29 @@ const v=T.video=document.getElementById('video')
 let desiredAudio=null,desiredSub=null,retry=0,failures=0,paused=false,source='',stamp=0,waiting=0,frame=0,bytes=0,still=0,version=0
 T.fps=0;T.rate=0;T.videoCodec=null;T.audioCodec=null;T.channelCount=0
 let backups=[],backupIndex=0,live=true
+// Keep the channel command for retries. Signed links belong to the video
+// element for this tune only, never to the saved playlist or channel history.
+let portal=null,pending=null,media=false
+function profile(){
+ if(!T.sourceId||T.sourceId()!=='stalker'||!T.sourceValues)return null
+ const p=T.sourceValues()
+ return p&&p.host&&p.mac?{host:p.host,mac:p.mac}:null
+}
+function samePortal(){
+ if(!portal)return true
+ const p=profile()
+ return !!p&&p.host===portal.host&&p.mac===portal.mac&&(!T.portalAllowed||T.portalAllowed(source))
+}
+function cancelTune(){
+ version++
+ clearTimeout(retry);retry=0
+ const job=pending;pending=null
+ if(job&&job.cancel)job.cancel()
+}
+function release(){
+ media=false
+ v.pause();v.removeAttribute('src');v.load()
+}
 T.alternates=values=>{backups=values;backupIndex=0}
 T.subtitleStyle=function(family,size,color,stroke,background){
  const rules=[]
@@ -49,38 +72,79 @@ function choose(text,lang){
 }
 T.prefer=function(a,s){desiredAudio=a;desiredSub=s;choose(false,a);choose(true,s)}
 function start(){
- if(paused||!source)return
+ if(paused||!source||!media)return
  const id=version
  let r=v.play()
  if(r&&r.catch)r.catch(err=>{if(id===version&&err.name!=='AbortError'&&!paused)lost()})
 }
+function schedule(delay){
+ const id=version
+ retry=setTimeout(()=>{
+  if(id!==version||paused||!source)return
+  retry=0;tune()
+ },delay)
+}
+function resolve(id){
+ if(id!==version||paused)return
+ retry=0
+ if(!samePortal()){T.stop();return}
+ const prefs=T.prefs||{}
+ const agent=T.sourceAgent?T.sourceAgent(prefs.provider||'M3U',''):prefs.ua
+ const ua=(agent||'').trim()||'E2TV/'+document.getElementById('version').textContent
+ const task=pending=T.portalResolve(portal.host,portal.mac,source.slice(7),ua)
+ function complete(url){
+  if(id!==version||pending!==task)return
+  pending=null
+  if(!samePortal()){T.stop();return}
+  if(!url||!/^https?:\/\//i.test(url)){
+   T.hideSplash();T.black(false);T.trouble('Не удалось открыть канал')
+   schedule(3000)
+   return
+  }
+  media=true;v.src=url;start()
+ }
+ task.then(complete,()=>complete(null))
+}
 function tune(){
+ const switching=!!pending||!!(retry&&portal&&!media)
+ cancelTune()
  T.streamReset();frame=bytes=stamp=0
- clearTimeout(retry);retry=0;waiting=still=0;version++
+ waiting=still=0
+ if(portal){
+  if(media)release()
+  const id=version
+  if(switching)retry=setTimeout(()=>resolve(id),100)
+  else resolve(id)
+  return
+ }
  // Setting src already begins resource selection. A second load() aborts it
  // and drops the current video plane on channel changes.
- v.src=source
+ media=true;v.src=source
  start()
 }
 function lost(){
- if(!source||paused||retry||document.hidden)return
+ if(!source||paused||retry||pending||document.hidden)return
+ if(!samePortal()){T.stop();return}
  if(navigator.onLine===false){T.trouble('Нет интернета');return}
  // A missing or exhausted backup list must never stop live playback.
  failures++
- if(live&&failures>Math.max(1,T.attempts||0)&&backupIndex<backups.length){
+ if(!portal&&live&&failures>Math.max(1,T.attempts||0)&&backupIndex<backups.length){
   source=backups[backupIndex++];failures=0
  }
  if(failures>1)T.trouble('Канал не отвечает, пробую снова…')
- retry=setTimeout(tune,failures<=1?300:Math.min(2000*failures,10000))
+ const delay=portal?Math.min(30000,1000<<Math.min(5,failures-1)):failures<=1?300:Math.min(2000*failures,10000)
+ schedule(delay)
 }
 T.stop=function(){
+ cancelTune()
  T.streamReset()
- clearTimeout(retry);retry=0;source='';version++;v.pause();v.removeAttribute('src');v.load()
+ source='';portal=null;release()
 }
 T.play=function(url,headers,fresh,alternates){
  live=!fresh;backups=fresh?[]:(alternates||[]);backupIndex=0
  failures=0;paused=false;source=url
- if(!/^https?:\/\//i.test(url)){T.stop();T.black(false);T.hideSplash();T.trouble('Формат потока не поддерживается телевизором');return}
+ portal=url&&url.indexOf('portal:')===0&&url.length>7?profile():null
+ if(!portal&&!/^https?:\/\//i.test(url)){T.stop();T.black(false);T.hideSplash();T.trouble('Формат потока не поддерживается телевизором');return}
  T.trouble(null);tune()
 }
 function restoreTracks(){
@@ -94,18 +158,26 @@ function restoreTracks(){
 }
 v.onloadedmetadata=restoreTracks
 v.onplaying=function(){
+ if(!media||!source||paused)return
+ if(!samePortal()){T.stop();return}
  clearTimeout(retry);retry=0;failures=0;waiting=0;still=0;stamp=Date.now()
  bytes=(v.webkitVideoDecodedByteCount||0)+(v.webkitAudioDecodedByteCount||0)
  frame=v.webkitDecodedFrameCount||0
  T.hideSplash();T.black(false);T.playing()
- T.streamPlaying(source)
+ T.streamPlaying(portal?v.src:source)
 }
-v.onerror=lost
-v.onended=function(){if(source&&!T.ended())lost()}
+v.onerror=function(){if(media)lost()}
+v.onended=function(){if(media&&source&&!T.ended())lost()}
 window.addEventListener('online',()=>{if(source&&!paused&&!document.hidden)lost()})
-T.pause=function(p){paused=p;if(p){clearTimeout(retry);retry=0;v.pause()}else if(v.error)lost();else start()}
+T.pause=function(p){
+ paused=p
+ if(p){cancelTune();v.pause()}
+ else if(portal&&!media){if(!pending&&!retry)tune()}
+ else if(v.error)lost()
+ else start()
+}
 T.playerTick=function(){
- if(paused||!source||document.hidden||retry)return
+ if(paused||!source||!media||document.hidden||retry)return
  waiting=v.readyState<2?waiting+1:0
  if(waiting>=(T.timeout||15))return lost()
  const elapsed=Date.now()-stamp,frames=v.webkitDecodedFrameCount||0

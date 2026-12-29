@@ -54,21 +54,26 @@ class Updater(val h:Host){
     // Cache the result of the Android parser as plain values. Never duplicate the
     // provider's iLook key in this snapshot. Source.forget invalidates the record.
     private fun snapshot(pl:Playlist):dynamic {
-        val key=if(h.prov.kind==Source.Kind.EDEM)h.prefs.getString("edemKey","").orEmpty() else ""
+        val key=if(h.prov.id=="edem")h.prov["edemKey"] else ""
         val a=pl.channels.map{c->
             val url=if(key.isEmpty())c.url else c.url.replace("/$key/","/00000000000000/")
-            arrayOf<dynamic>(c.num,c.name,url,c.group,c.logo,c.tvgId,c.tvgName,c.shift.toDouble(),c.catchup,c.catchupSource,c.catchupDays,JSONObject(c.headers).o)
+            arrayOf<dynamic>(c.num,c.name,url,c.group,c.logo,c.tvgId,c.tvgName,c.shift.toDouble(),c.catchup,c.catchupSource,c.catchupDays,JSONObject(c.headers).o,c.archiveSeconds.toDouble(),c.serverZone,c.restricted)
         }
         return arrayOf<dynamic>(a.toTypedArray(),pl.epgUrls.toTypedArray())
     }
     private fun restore(a:dynamic):Playlist{
-        val key=if(h.prov.kind==Source.Kind.EDEM)h.prefs.getString("edemKey","").orEmpty() else ""
+        val key=if(h.prov.id=="edem")h.prov["edemKey"] else ""
         val chs=List(a[0].length as Int){i->
             val r=a[0][i]
             val raw=r[2] as String
             val url=if(key.isEmpty())raw else raw.replace("/00000000000000/","/$key/")
             val headers=(TV.keys(r[11]) as Array<String>).associateWith{r[11][it] as String}
-            Channel(r[0],r[1],url,r[3],r[4],r[5],r[6],(r[7] as Double).toLong(),r[8],r[9],r[10],headers)
+            Channel(r[0],r[1],url,r[3],r[4],r[5],r[6],(r[7] as Double).toLong(),r[8],r[9],r[10],headers).apply {
+                origin=h.prov.id
+                archiveSeconds=(r[12] as? Double)?.toLong() ?: archiveSeconds
+                serverZone=r[13] as? String
+                restricted=r[14]==true
+            }
         }
         return Playlist(chs,(a[1] as Array<String>).toList())
     }
@@ -78,7 +83,7 @@ class Updater(val h:Host){
         val s=h.prov
         if(!s.ready)return
         if(force)h.nav.say("Обновляю каналы и программу…")
-        TV.load(s.address(),if(s.kind==Source.Kind.EDEM)s.bundled() else null,force,Http.userAgent,{text:String,saved:dynamic->
+        TV.load(s.address(),s.bundled(),force,Http.userAgent,{text:String,saved:dynamic->
             val pl=try{if(saved==null)s.parse(text) else restore(saved)}catch(e:Throwable){null}
             if(pl==null||pl.channels.isEmpty())false else {
                 if(saved==null)TV.parsed=snapshot(pl)
@@ -101,7 +106,7 @@ class Updater(val h:Host){
             }
         },{msg:String->
             if(force||h.lib.all.isEmpty())h.nav.say(msg)
-            if(h.lib.all.isEmpty()&&h.nav.top==null)h.nav.open(h.core.setup.SetupScr("Провайдер",null))
-        })
+            if(h.lib.all.isEmpty()&&h.nav.top==null)h.core.sources.choose()
+        },{ok:(String)->Unit,bad:()->Unit->s.fetch(Http.userAgent,ok,bad)},s.signature())
     }
 }

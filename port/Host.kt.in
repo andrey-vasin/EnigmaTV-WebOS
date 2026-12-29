@@ -31,6 +31,9 @@ class Host:Core.Host, Session {
     /*ANDROID*/
     fun start(){
         Http.userAgent=userAgent(prefs)
+        TV.sourceId={prov.id}
+        TV.sourceValues={prov.parameters()}
+        TV.portalAllowed={url:String -> lib.all.any { it.url==url && !lib.locked(it) }}
         TV.norm={s:String->Epg.norm(s)}
         TV.draw={
             val current=nav.keyTarget
@@ -51,12 +54,14 @@ class Host:Core.Host, Session {
         TV.key={code:Int,held:Boolean->
             lastKey=now
             TV.hideSplash()
-            when {
+            val handled=when {
                 !held -> press(code)
                 code == 37 -> press(KeyEvent.KEYCODE_PROG_BLUE)
                 code == 39 -> press(KeyEvent.KEYCODE_GUIDE)
                 else -> {longOk();true}
             }
+            core.sources.cancelIfChanged()
+            handled
         }
         TV.mouse={what:String,i:Int->
             lastKey=now
@@ -77,6 +82,7 @@ class Host:Core.Host, Session {
                 "back"->press(KeyEvent.KEYCODE_BACK)
                 "video"->if(s!=null)nav.closeAll() else if(watch.cur!=null)core.controls.act(Action.CHANNELS)
             }
+            core.sources.cancelIfChanged()
             Unit
         }
         TV.playing={if(!warmed&&lib.all.isNotEmpty()){warmed=true;warmUp()};watch.pictured();osd.trouble=null;osd.invalidate()}
@@ -95,11 +101,12 @@ class Host:Core.Host, Session {
         applyOptions()
         watch.onStart={placeVideo();TV.black(opt.on("black"))}
         TV.splash(.3,"Читаю список каналов…")
-        watch.restore()?.let {TV.splash(.4,"Включаю «"+it.name+"»…");if(opt.on("infoZap"))watch.showInfo()}
+        // A portal command must wait for the catalogue and its parental checks.
+        if(prov.id!="stalker") watch.restore()?.let {TV.splash(.4,"Включаю «"+it.name+"»…");if(opt.on("infoZap"))watch.showInfo()}
         watch.wake()
         if(!prov.ready){
             TV.hideSplash()
-            nav.open(core.setup.SetupScr("Провайдер",null))
+            core.sources.choose()
             nav.say("Выберите провайдера и введите ключ или адрес")
         }else updater.refresh(false)
         TV.begin()

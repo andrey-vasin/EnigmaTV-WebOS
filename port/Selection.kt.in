@@ -1,0 +1,42 @@
+private var pending: Source? = null
+    private var stillOpen: () -> Boolean = { false }
+    fun cancelIfChanged() {
+        if (pending != null && !stillOpen()) {
+            val old = pending
+            pending = null
+            old?.cancel()
+            stillOpen = { false }
+        }
+    }
+
+    private fun load(draft: Source) {
+        cancelIfChanged()
+        if (!draft.ready) return nav.say("Проверьте данные провайдера")
+        if (pending != null) return nav.say("Обновляю каналы и программу…")
+        val window = nav.top
+        val input = draft.parameters()
+        val snapshot = JSON.stringify(input)
+        val candidate = source.forId(draft.id)
+        draft.fields().forEach { candidate.set(it.id, draft[it.id]) }
+        pending = candidate
+        stillOpen = { nav.top === window && snapshot == JSON.stringify(draft.parameters()) }
+        nav.say("Обновляю каналы и программу…")
+        fun complete(text: String) {
+            if (pending !== candidate) return
+            val current = stillOpen()
+            pending = null
+            stillOpen = { false }
+            if (!current) return
+            if (runCatching { candidate.parse(text).channels.isNotEmpty() }.getOrDefault(false)) {
+                if (TV.activate(candidate.id, input, candidate.address(), text) != true)
+                    nav.say("Не удалось сохранить настройки")
+            } else {
+                if (window !is Editor) edit(draft)
+                nav.say("Список недоступен. Проверьте адрес и доступ")
+            }
+        }
+        candidate.fetch(candidate.agent(), ::complete) {
+            val file = candidate.bundled()
+            if (file == null) complete("") else TV.bundled(file, ::complete)
+        }
+    }

@@ -27,8 +27,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   const code=require('fs').readFileSync(p,'utf8')+'\n;const startGuide=TV.guide;TV.guide=(u,w,f,d,e)=>startGuide(u,w,f,g=>{TV.db=g;d(g)},e)'
   return route.fulfill({body:code,contentType:'text/javascript'})
  }
- if((defaultFhd||process.env.STUDIO||process.env.MATRIX||process.env.LEGEND||process.env.DESCRIPTIONS)&&u.host==='test.invalid'&&u.pathname==='/runtime/enigma.js'){
-  const code=require('fs').readFileSync(p,'utf8').replace('(new Host()).','(TV.host=new Host()).')
+ if((process.env.PROVIDERS||defaultFhd||process.env.STUDIO||process.env.MATRIX||process.env.LEGEND||process.env.DESCRIPTIONS)&&u.host==='test.invalid'&&u.pathname==='/runtime/enigma.js'){
+  const code=require('fs').readFileSync(p,'utf8').replace('(new Host()).','(TV.testLong=Long,TV.host=new Host()).')
   const body=process.env.DESCRIPTIONS?code.replace('performance.now()', 'window.descriptionTime'):code
   return route.fulfill({body,contentType:'text/javascript'})
  }
@@ -137,6 +137,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  }
  const snap=async name=>{if(process.env.SNAP===name){const im=await page.screenshot();require('child_process').execFileSync('wsl.exe',['-d','Ubuntu-24.04','--','tee',process.env.CAPTURE],{input:im,stdio:['pipe','ignore','inherit']})}}
  page.setDefaultTimeout(7500)
+ if(process.env.PROVIDERS){
+  await require('./providers')(page,errors)
+  return
+ }
  await page.goto('https://test.invalid/index.html')
  for(let i=0;i<30&&!await page.evaluate(()=>window.TV&&TV.status);i++)await page.waitForTimeout(100)
  if(process.env.EDEM){
@@ -151,8 +155,12 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   assert.deepEqual(errors,[]);return
  }
  if(process.env.SETUP){
- await check('Setup');await hit('ArrowDown','Enter')
- await page.fill('input','https://list.invalid/test');await hit('Enter','Escape')
+ await check('ChoiceBox');await hit('Enter','Enter');await check('Setup');await hit('ArrowDown','Enter')
+ await page.fill('input','https://list.invalid/test')
+ await hit('Enter','ArrowDown','ArrowDown')
+ await Promise.all([page.waitForEvent('load',{timeout:10000}),page.keyboard.press('Enter')])
+ for(let i=0;i<50&&!await page.evaluate(()=>window.TV&&TV.status&&TV.status.events);i++)await page.waitForTimeout(100)
+ assert.equal(await page.evaluate(()=>TV.prefs.playlist),'https://list.invalid/test')
  }
  for(let i=0;i<30&&!(await state()).events;i++)await page.waitForTimeout(100)
  await hit('Enter');await page.waitForTimeout(600)

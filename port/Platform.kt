@@ -85,7 +85,8 @@ class SharedPreferences {
         if (scope == obj.libraryOwner) return k
         return when {
             k == "channelRefs" || k == "channelLocks" || k == "own" || k == "favs" || k == "last" || k == "lastChannel" ||
-            k.startsWith("omit:") || k.startsWith("extra:") || k.startsWith("fav/") -> "source:$scope:$k"
+            k in listOf("group","hideGroups","catOrder","remind","epg","ua","o_shift","o_gAll","o_gFav","o_sort") ||
+            k.startsWith("cat:") || k.startsWith("omit:") || k.startsWith("extra:") || k.startsWith("fav/") -> "source:$scope:$k"
             else -> k
         }
     }
@@ -107,6 +108,12 @@ class JSONObject {
     constructor(m:Map<String,String>){for((k,v) in m)o[k]=v}
     fun keys():List<String> = (TV.keys(o) as Array<String>).toList()
     fun getString(k:String):String=o[k].toString()
+    fun isNull(k:String)=o[k]==null
+    fun optString(k:String,def:String=""):String=if(isNull(k))def else getString(k)
+    fun optInt(k:String)=optString(k).toIntOrNull()?:0
+    fun optBoolean(k:String)=optString(k).equals("true",true)
+    fun optJSONObject(k:String)=if(isObject(o[k]))getJSONObject(k) else null
+    fun optJSONArray(k:String)=if(js("Array").isArray(o[k])==true)getJSONArray(k) else null
     fun getInt(k:String)=getString(k).toInt()
     fun getLong(k:String)=getString(k).toLong()
     fun getJSONObject(k:String)=JSONObject().also { it.o=o[k] }
@@ -114,11 +121,16 @@ class JSONObject {
     fun put(k:String,v:Any?)=apply{o[k]=when(v){is Long->v.toDouble(); is JSONObject->v.o;is JSONArray->v.a;else->v}}
     override fun toString()=JSON.stringify(o)
 }
+private fun isObject(v:dynamic):Boolean=v!=null&&jsTypeOf(v)=="object"&&js("Array").isArray(v)!=true
 class JSONArray(val a:Array<String>){
     constructor(s:String):this(JSON.parse<Array<String>>(s))
     constructor(l:List<String>):this(l.toTypedArray())
     fun length()=a.size
     fun getString(i:Int)=a[i]
+    fun optJSONObject(i:Int):JSONObject?{
+        val v=a.asDynamic()[i]
+        return if(isObject(v)) JSONObject().also{it.o=v} else null
+    }
     override fun toString()=JSON.stringify(a)
 }
 class Locale(val id:String)
@@ -128,9 +140,12 @@ fun String.format(vararg args:Number):String {
     var i=0
     return Regex("%(02)?d").replace(this){args[i++].toString().padStart(if(it.value=="%02d")2 else 1,'0')}
 }
-class Calendar {
+class Calendar(private val zone:String?=null) {
     var timeInMillis=clock()
-    fun get(n:Int):Int {val d=kotlin.js.Date(timeInMillis.toDouble());return when(n){
+    private val parts by lazy { zone?.let { TV.zoneParts(it,timeInMillis.toDouble()) as Array<Int> } }
+    fun get(n:Int):Int {
+        parts?.let { return if(n==HOUR)it[HOUR_OF_DAY-1]%12 else it[n-1] }
+        val d=kotlin.js.Date(timeInMillis.toDouble());return when(n){
         YEAR->d.getFullYear();MONTH->d.getMonth();DAY_OF_MONTH->d.getDate();HOUR_OF_DAY->d.getHours()
         MINUTE->d.getMinutes();SECOND->d.getSeconds();else->d.getHours()%12}}
     companion object{

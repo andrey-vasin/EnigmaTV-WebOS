@@ -52,6 +52,7 @@ for n in ('ChannelWindows','GuideWindows','Controls','Core','Options','Reminders
         s=s.replace(marker,marker+'\n            "Часы" to { TV.editClock(); Unit },')
         s=s.replace('nav.osd.displayTime.hm(', 'hm(')
     if n=='Core':
+        s=required(s,'    val setup = SetupWindows(this)', '    val setup = SetupWindows(this)\n    val sources = SourceWindows(this)')
         s=re.sub(r'^ +fun assetText.*\n','',s,flags=re.M)
     if n=='Watch':
         new=current(n)
@@ -80,6 +81,14 @@ for n in ('ChannelWindows','GuideWindows','Controls','Core','Options','Reminders
         s=required(s,'lib.all.firstOrNull { it.key == key }', 'key?.let(lib::local)?.takeUnless(lib::locked)')
         s=required(s,'putString("last", c.key)','putString("last", c.ref)')
         s=required(s,'apply { epgId = s("epg") }','apply { epgId = s("epg"); ref = prefs.getString("last", key) ?: key }')
+        s=s.replace('prov.kind.name','prov.scope')
+        s=required(s,'.put("days", c.catchupDays)', '.put("days", c.catchupDays).put("seconds",c.archiveSeconds).put("zone",c.serverZone).put("restricted",c.restricted)')
+        s=required(s,'apply { epgId = s("epg");', '''apply {
+            origin = prov.id
+            restricted = j.optBoolean("restricted")
+            serverZone = j.optString("zone").ifBlank { null }
+            archiveSeconds = j.optString("seconds").toLongOrNull() ?: archiveSeconds
+            epgId = s("epg");''')
     if n=='Options':
         s=re.sub(r'^ +Opt\("(?:afr|afrRate|smooth|decoder|buffer|timezone|height|bitrate)",.*\n','',s,flags=re.M)
     if n=='GuideWindows':
@@ -108,7 +117,7 @@ s=s.replace('val x = l[i]; l[i] = l[i + d]; l[i + d] = x','l.add((i + d + l.size
 s=s.replace('prefs.getString("cat:$g", null) ?: g','prefs.getString("cat:$g", null) ?: if(g==FAV) activeFavorite else g')
 s=s.replace('val m = own.toList();','TV.orderRename(g,n); val m = own.toList();')
 s=s.replace('own.remove(g); saveOwn()', 'TV.orderRemove(g); own.remove(g); saveOwn()')
-s=required(s,'&& adult(c.group)', '&& (adult(c.group) || c.key in prefs.getStringSet("channelLocks", emptySet())!!)')
+s=required(s,'&& adult(c.group)', '&& (c.restricted || adult(c.group) || c.key in prefs.getStringSet("channelLocks", emptySet())!!)')
 s=required(s,'tv.save("fav/names", favoriteNames.map', 'TV.orderRename(orderGroup(FAV), "fav/$name"); tv.save("fav/names", favoriteNames.map')
 s=required(s,'selectFavorite(rest.first())', 'TV.orderRemove(orderGroup(FAV)); selectFavorite(rest.first())')
 s=required(s,'    init {\n        try {','    init { loadOwn() }\n    private fun loadOwn() {\n        try {')
@@ -129,11 +138,23 @@ s=required(s,'m.remove(ch.name)','m.remove(ch.ref)')
 write('Library',s)
 s=read('SetupWindows').replace('store.open("$s/prev.png")?.use { BitmapFactory.decodeStream(it) }','store.bitmap("$s/prev.png")')
 s=swap(s,'    inner class PrivacyScr','    inner class SetupScr','')
+s=swap(s,'        private fun provider()', '            Row(listOf("Программа передач (XMLTV)"', '''        private fun provider() = listOf(
+            Row(listOf("Сменить провайдера", prov.title), "provider"),
+            Row(listOf("Настройки провайдера", if (prov.m3u) prov.label else ""), "configure"),
+''')
+s=swap(s,'                "provider" -> prov.kind.hint','                "epg" ->', '''                "provider" -> "Выберите плейлист, портал или провайдера"
+                "configure" -> "Изменить параметры подключения"
+''')
+s=swap(s,'        /** Invalidate previous channels','        private fun ok()', '')
+s=swap(s,'                "provider" -> nav.choice(', '                "epg" ->', '''                "provider" -> core.sources.choose()
+                "configure" -> core.sources.settings()
+''')
 s=required(s,'if (core.host.loadSkin(s)) prefs.edit().putString("skin", s).apply()', '''if (core.host.loadSkin(s)) {
                         prefs.edit().putString("skin", s).apply()
                         core.host.applyOptions()
                     }''')
 s=s.replace('if (s != shown)', 'if (s != shown || pic == null)')
+s=s.replace('                is Source.Field -> d.hint\n', '')
 s=required(s,'KeyEvent.KEYCODE_PROG_RED -> nav.close(this)\n                else', 'KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_PROG_RED -> nav.close(this)\n                else')
 s=required(s,'KeyEvent.KEYCODE_DPAD_LEFT -> turn(-1)', 'KeyEvent.KEYCODE_DPAD_LEFT -> nav.close(this)')
 s=required(s,'◄ ► Изменить    ОК Выбрать','◄ Назад    ► Изменить    ОК Выбрать')
@@ -147,28 +168,8 @@ write('Nav',s.split('        val e = EditText')[0]+'''        Web.edit(title, va
     }
 }
 ''')
-s=read('Data').split('object Http')[0]
-s=swap(s,'    fun decode','    fun parse','')
-s=required(s,'val key = "$name|$group"', 'val key = "$name|$group"\n    var ref = key')
-write('Data',s+'\nval Channel.archiveSeconds get() = catchupDays * 86400L\n')
-s=read('Source').replace('private val ctx: Context, ','')
-s=swap(s,'    private val saved','    private fun get','')
-s=swap(s,'    fun forget()', '    private fun enc', '''    fun forget() { Web.forget() }
-    fun localFiles() = emptyList<LocalFile>()
-
-''')
-s=s.replace('private fun address','fun address').replace('URLEncoder.encode(s, "UTF-8")','Web.enc(s)')
-s=s.replace('File(v).name','v.substringAfterLast("/")')
-s=swap(s,'    fun update(force','        val pl = M3u.parse(text.replace',r'''    fun bundled()="edem$edemList.txt"
-    fun parse(text:String):Playlist {
-        if(kind!=Kind.EDEM){
-            val pl=M3u.parse(text)
-            if(kind!=Kind.XTREAM || pl.epgUrls.isNotEmpty())return pl
-            return Playlist(pl.channels, listOf("\${get("xtServer")}/xmltv.php?username=\${enc(get("xtUser"))}&password=\${enc(get("xtPass"))}"))
-        }
-'''.replace('\\$', '$'))
-s=re.sub(r" или файл на приставке| или файл .m3u из папки .*?\}", "", s)
-write('Source',s)
+from providers import emit
+emit(current, write, required, between, swap)
 s=read('Skin')
 s=swap(s,'class SkinStore','class Skin(val name','')
 s=s.replace("synchronized(bitmaps)","run")
