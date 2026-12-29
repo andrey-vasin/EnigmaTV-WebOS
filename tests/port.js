@@ -102,8 +102,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   await page.waitForFunction(path=>!!TV.image(path),file)
   const result=await page.evaluate(async path=>{
    const img=TV.image(path),ctx=TV.ctx,draw=ctx.drawImage
-   // The original Default-FHD thumbnail has a 36px gap below its 518px channel list.
-   const w=img.naturalWidth,h=img.naturalHeight,split=path==='Default-FHD/prev.png'?518:Math.floor(w*9/16)
+   const w=img.naturalWidth,h=img.naturalHeight,split=Math.floor(w*9/16)
    if(h-split-12<w/10)return 'missing playback bar'
    let box
    ctx.drawImage=function(source,...args){
@@ -254,10 +253,14 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    // Inspect only the visible pass, including the alpha used to draw the HDR icon.
    await page.evaluate(()=>{
     const draw=TV.draw,image=TV.ctx.drawImage
-    TV.draw=function(){TV.pics=[];TV.picons=0;draw()}
+    TV.draw=function(){TV.pics=[];TV.picons=0;TV.infoRect=null;draw()}
     TV.ctx.drawImage=function(img,...args){
      if(img.src&&this.globalAlpha>.01){
       if(img.src.endsWith('/icon.png'))TV.picons++
+      if(img.src.endsWith('/Default-FHD/infobar.png')){
+       const [,y,,height]=args.slice(-4)
+       TV.infoRect=[this.getTransform().f+y,height]
+      }
       if(img.src.includes('/Default-FHD/icons/')&&!img.src.endsWith('/icon_event.png')){
        const p=this.getTransform()
        const [x,y,w,h]=args.slice(-4)
@@ -273,7 +276,17 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
     Object.assign(TV,{videoCodec:'H.264',audioCodec:'AAC',rate:data.rate,fps:25,channelCount:data.channelCount})
    },{video:{videoWidth,videoHeight,readyState,paused:false},rate,channelCount})
    const symbols=async({dolby=false,wide=false,hd='ico_hd_off',pause=false}={})=>{
-    const [icons,words]=await page.evaluate(()=>[TV.pics,TV.drawn])
+    const [icons,words,corner,strip]=await page.evaluate(()=>{
+     // Sample plain regions at the icon, programme and remote hint baselines.
+     const [top,height]=TV.infoRect
+     const pixel=(x,y)=>Array.from(TV.ctx.getImageData(x,Math.floor(top+height*y/225),1,1).data)
+     return [TV.pics,TV.drawn,pixel(1850,15),[pixel(1915,58),pixel(1915,103),pixel(280,162),pixel(1915,200)]]
+    })
+    assert.equal(corner[3],0,'transparent corner above the symbols was covered')
+    for(const [r,g,b,a] of strip){
+     assert.equal(a,255,'video visible underneath playback labels')
+     assert(Math.abs(r-10)<=1&&Math.abs(g-22)<=1&&Math.abs(b-50)<=1,'Dreambox playback background changed')
+    }
     const expected=[['ico_dolby_'+(dolby?'on':'off'),1559],['ico_format_'+(wide?'on':'off'),1634],
      ['ico_txt_off',1714],[hd,hd==='uhd'?1789:1794],['hdr',1869]]
     if(pause)expected.unshift(['ico_mp_pause',958])
@@ -424,7 +437,16 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    }
    await hit('Escape','Escape','Escape','m','ArrowUp','ArrowUp','ArrowUp','ArrowUp','Enter')
    await checkPreview(name)
-   await capture(name,'picker')
+   const selected=(await state()).i
+   await hit('ArrowDown')
+   assert.notEqual((await state()).i,selected)
+   await hit('ArrowUp')
+   assert.equal((await state()).i,selected)
+   for(let scale=0;scale<7;scale++){
+    await opts(name,{o_font:scale})
+    await checkPreview(name)
+    if(scale===3)await capture(name,'picker')
+   }
    assert.equal(failures,0)
    assert.deepEqual(errors,[])
    console.log('OK: Default-FHD list, guide, bar, picker, 70-130%, four remote layouts, remapped buttons, frames',frames)
