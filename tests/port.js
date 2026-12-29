@@ -75,6 +75,46 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  const button=async code=>{await page.evaluate(k=>TV.key(k,false),code);await page.waitForTimeout(100)}
  const state=()=>page.evaluate(()=>TV.status)
  const check=async name=>assert.equal((await state()).screen,name)
+ // Exercise the real picker, including scaling, the 12px divider and the lower playback panel.
+ const checkPreview=async name=>{
+  await check('SkinSelector')
+  const file=name+'/prev.png'
+  await page.waitForFunction(path=>!!TV.image(path),file)
+  const result=await page.evaluate(async path=>{
+   const img=TV.image(path),ctx=TV.ctx,draw=ctx.drawImage
+   const w=img.naturalWidth,h=img.naturalHeight,split=Math.floor(w*9/16)
+   if(h-split-12<w/10)return 'missing playback bar'
+   let box
+   ctx.drawImage=function(source,...args){
+    if(source===img && args.length===4){
+     const [x,y,width,height]=args,t=this.getTransform()
+     box=[x*t.a+t.e,y*t.d+t.f,width*t.a,height*t.d]
+    }
+    return draw.call(this,source,...args)
+   }
+   try{
+    TV.repaint()
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
+   }finally{ctx.drawImage=draw}
+   if(!box)return 'preview not drawn in full'
+   const [x,y,width,height]=box
+   if(x<0||y<0||x+width>ctx.canvas.width||y+height>ctx.canvas.height||
+      Math.abs(width*h/w-height)>1)return 'clipped or distorted preview'
+   const line=Math.floor(y+(split+6)*height/h)
+   const rw=Math.floor(width)-4,rh=Math.floor(y+height)-line
+   const pixels=ctx.getImageData(Math.floor(x)+2,line,rw,rh).data
+   for(let i=1;i<rw*4;i+=4)if(pixels[i]>24)return 'missing divider'
+   let edges=0
+   for(let j=Math.ceil(6*height/h);j<rh;j++){
+    for(let i=1;i<rw;i++){
+     const p=4*(j*rw+i)+1
+     if(Math.abs(pixels[p]-pixels[p-4])>50)edges++
+    }
+   }
+   return edges>rw ? 'ok' : 'empty playback bar'
+  },file)
+  assert.equal(result,'ok',name+': '+result)
+ }
  const snap=async name=>{if(process.env.SNAP===name){const im=await page.screenshot();require('child_process').execFileSync('wsl.exe',['-d','Ubuntu-24.04','--','tee',process.env.CAPTURE],{input:im,stdio:['pipe','ignore','inherit']})}}
  page.setDefaultTimeout(7500)
  await page.goto('https://test.invalid/index.html')
@@ -182,7 +222,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    const first=['MX_Titanium_C','Crystal','Premiere','Mosaic','Deck','OttPlay Classic']
    for(const [index,name] of first.entries()){
     if(index)await hit('ArrowDown')
-    await page.waitForFunction(path=>!!TV.image(path),name+'/prev.png')
+    if(index)await checkPreview(name)
+    else await page.waitForFunction(path=>!!TV.image(path),name+'/prev.png')
     assert.equal((await state()).i,index)
     assert(await page.evaluate(text=>TV.drawn.some(row=>row[0]===text),name.replace(/_/g,' ')),name)
    }
@@ -374,6 +415,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    assert.doesNotMatch(await labels(),/ЭФИР/)
    await opts(name,defaults)
    await hit('Escape','ArrowUp','Enter','Enter');await check('SkinSelector')
+   await checkPreview(name)
    await page.waitForTimeout(110)
    assert.deepEqual(await videoBox(),[0,0,1920,1080])
    await hit('Escape','Escape','Escape','Escape');await check('')
@@ -416,7 +458,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    await hit('ArrowUp','ArrowUp','ArrowUp','ArrowUp','Enter');await check('SkinSelector')
   }
   await gallery()
-  await page.waitForFunction(()=>!!TV.image('OttPlay Classic/prev.png'))
+  await checkPreview('OttPlay Classic')
   await hit('ArrowUp','Enter')
   assert.notEqual((await state()).skin,'OttPlay Classic')
   await gallery()
