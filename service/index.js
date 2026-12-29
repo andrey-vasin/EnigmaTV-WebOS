@@ -89,15 +89,19 @@ function portal(p,emit,done){
   const groups=new Map();
   return call('itv','get_genres').then(genres=>{
    if(!Array.isArray(genres))throw Error('portal');
-   for(const g of genres)if(g&&g.id!=null)groups.set(String(g.id),String(g.title||''));
+   // The webOS 4 service engine rejects for-of at parse time, before
+   // the shared playlist and XMLTV handler can register with Luna.
+   genres.forEach(function(g){
+    if(g&&g.id!=null)groups.set(String(g.id),String(g.title||''))
+   });
    return call('itv','get_all_channels')
   }).then(reply=>{
    const rows=Array.isArray(reply)?reply:reply.data;
    if(finished||!Array.isArray(rows))throw Error('portal');
-   for(const c of rows){
-    if(!c||typeof c.cmd!=='string'||!c.cmd.trim()||c.name==null||!String(c.name).trim()||Number(c.censored)===1)continue;
+   rows.forEach(function(c){
+    if(!c||typeof c.cmd!=='string'||!c.cmd.trim()||c.name==null||!String(c.name).trim()||Number(c.censored)===1)return;
     emit([c.id==null?'':String(c.id),String(c.name),groups.get(String(c.tv_genre_id))||'',String(c.logo||''),c.cmd])
-   }
+   })
   })
  }
  function link(){

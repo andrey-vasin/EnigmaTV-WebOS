@@ -1,6 +1,12 @@
 'use strict'
 const assert=require('node:assert/strict'),http=require('http'),zlib=require('zlib'),fs=require('fs')
 process.env.E2_TEST='1'
+// The webOS 4 Luna runtime uses Node 0.12.2 with --harmony. One unsupported
+// loop in a provider prevents even unrelated XMLTV requests from starting.
+for(const name of ['index.js','epg.js','sax.js']){
+ const source=fs.readFileSync('service/'+name,'utf8')
+ assert.doesNotMatch(source,/\bfor\s*\(\s*(?:(?:const|let|var)\s+)?[\w$]+\s+of\b/,name+' needs legacy Node loop syntax')
+}
 const {download,stamp}=require('../service/index'),E=require('../app/logic')
 assert.equal(stamp("20260211100000 +0300"),Date.UTC(2026,1,11,7)/1000)
 for(let i=0;i<3;i++){
