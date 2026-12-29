@@ -232,18 +232,18 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  if(process.env.CLASSIC){
   await check('ChannelSelection')
   assert.equal((await state()).skin,'OttPlay Classic')
-  assert.equal((await state()).rows,25)
+  assert.equal((await state()).rows,20)
   const bounds=()=>page.evaluate(()=>{
    const {x,y,width,height}=TV.video.getBoundingClientRect()
    return [x,y,width,height].map(Math.round)
   })
   assert.deepEqual(await bounds(),[15,93,768,432])
   assert.equal(await page.evaluate(()=>TV.find(900,110)),0)
-  assert.equal(await page.evaluate(()=>TV.find(900,957)),24)
+  assert.equal(await page.evaluate(()=>TV.find(900,957)),19)
   await snap('list')
   await hit('ArrowUp')
   assert.equal((await state()).i,39)
-  assert.equal(await page.evaluate(()=>TV.find(900,110)),25)
+  assert.equal(await page.evaluate(()=>TV.find(900,110)),20)
   await hit('ArrowDown','2');await check('EventView')
   await hit('Escape');await button(403);await check('EPGSelection')
   await snap('guide')
@@ -253,7 +253,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   await hit('3','0');await check('ChoiceBox')
   await hit('0');await check('ChannelSelection')
   await button(406);await check('ChoiceBox')
-  assert.equal((await state()).rows,25)
+  assert.equal((await state()).rows,20)
   await hit('Escape','Escape');await check('')
   await button(457);assert((await state()).bar)
   await snap('info')
@@ -271,13 +271,21 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   await page.evaluate(()=>{TV.prefs.o_digits=0;TV.prefs.o_font=6;TV.prefs.o_side=1;TV.save()})
   await page.reload();await page.waitForTimeout(550);await hit('Enter')
   await check('ChannelSelection')
-  assert.equal((await state()).rows,19)
+  assert.equal((await state()).rows,15)
   await page.waitForFunction(()=>Math.round(TV.video.getBoundingClientRect().x)===1137)
   assert.deepEqual(await bounds(),[1137,93,768,432])
   await button(405);await check('ChoiceBox')
   await snap('actions')
   await hit('Escape');await check('ChannelSelection')
-  assert.deepEqual(errors,[]);console.log('OK: OttPlay Classic, pages, EPG, shortcuts, pointer and mirrored preview');return
+  for (const [index,rows] of [29,25,22,20,18,17,15].entries()) {
+   await page.evaluate(i=>{TV.prefs.o_font=i;TV.save()},index)
+   await page.reload();await page.waitForTimeout(550);await hit('Enter')
+   await check('ChannelSelection')
+   assert.equal((await state()).rows,rows)
+   assert.equal(await page.evaluate(()=>TV.find(120,110)),0)
+   assert.equal(await page.evaluate(n=>TV.find(120,100+(n-1)*Math.floor(880/n)+6),rows),rows-1)
+  }
+  assert.deepEqual(errors,[]);console.log('OK: OttPlay Classic, 70-130%, pages, EPG, shortcuts, pointer and mirrored preview');return
  }
  if(process.env.DESCRIPTIONS){
   await check('ChannelSelection')
