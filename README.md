@@ -2,7 +2,13 @@
 
 IPTV-плеер с интерфейсом Enigma2 для телевизоров LG. Поддерживает обычный пульт и указатель Magic Remote. Проверено на **LG 75UK6750PLB с webOS 4.4**. Совместимость с другими моделями требует проверки.
 
-**[Скачать Enigma TV 1.0.0 для LG (.ipk)](https://github.com/andrey-vasin/EnigmaTV-WebOS/releases/download/v1.0.0/ru.e2tv.webos_1.0.0_all.ipk)** · [Страница выпуска](https://github.com/andrey-vasin/EnigmaTV-WebOS/releases/tag/v1.0.0) · [Версия для Android TV](https://github.com/andrey-vasin/EnigmaTV-Android)
+**[Скачать Enigma TV 1.1.0 для LG (.ipk)](https://github.com/andrey-vasin/EnigmaTV-WebOS/releases/download/v1.1.0/ru.e2tv.webos_1.1.0_all.ipk)** · [Что нового по версиям](CHANGELOG.md) · [Страница выпуска](https://github.com/andrey-vasin/EnigmaTV-WebOS/releases/tag/v1.1.0) · [Версия для Android TV](https://github.com/andrey-vasin/EnigmaTV-Android)
+
+## Что нового в 1.1.0
+
+В меню **Сменить скин** появились Crystal, Premiere, Mosaic, Deck и OttPlay Classic. Теперь можно редактировать группы провайдера, вести несколько списков избранного и продолжать просмотр архива. В плитках удерживайте **◄** для категорий или **►** для программы и архива.
+
+[Все изменения в 1.1.0](CHANGELOG.md)
 
 ## Возможности
 
@@ -22,7 +28,7 @@ IPTV-плеер с интерфейсом Enigma2 для телевизоров 
 3. Скачайте IPK по ссылке выше. В папке с файлом выполните
 
 ```sh
-ares-install -d lg ru.e2tv.webos_1.0.0_all.ipk
+ares-install -d lg ru.e2tv.webos_1.1.0_all.ipk
 ares-launch -d lg ru.e2tv.webos
 ```
 
@@ -30,11 +36,11 @@ ares-launch -d lg ru.e2tv.webos
 
 Следите за оставшимся временем сеанса в Developer Mode. При отключении режима LG может удалить установленные через него приложения.
 
-## Пульт и мышь в выпуске 1.0.0
+## Пульт и мышь в выпуске 1.1.0
 
 В эфире **ОК** открывает список, **◄** или удержание **ОК** открывает главное меню, **►** показывает и скрывает инфопанель. В списке нажмите **◄** для перехода к категориям или **►** для открытия программы. Указателем Magic Remote можно выбирать строки и прокручивать список колёсиком.
 
-### Проверка изменений в этой ветке
+### Скины, списки и управление архивом
 
 В **Меню → Сменить скин** первыми идут **MX Titanium C**, **Crystal**, **Premiere**, **Mosaic**, **Deck** и **OttPlay Classic**. На новой установке выбран MX Titanium C. При обновлении сохраняется выбранный скин.
 
@@ -72,4 +78,4 @@ ares-launch -d lg ru.e2tv.webos
 
 [Инструкция по сборке](BUILD.md)
 
-Для этой ветки нужны [общие экраны Android](https://github.com/andrey-vasin/EnigmaTV-Android/tree/2737f2a2839243ef7cda2e3b34b9c461e80f1ff7) и история Git с тегом v0.9.10. Расположите их рядом с этим проектом в каталоге `E2Tv` или задайте переменную `SRC`, как показано в инструкции по сборке. Готовый IPK уже содержит собранный интерфейс.
+Для сборки 1.1.0 нужны [общие экраны Android](https://github.com/andrey-vasin/EnigmaTV-Android/tree/621471e5d3980bbef2f1e875e95a44798afd2067) и история Git с тегом v0.9.10. Расположите их рядом с этим проектом в каталоге `E2Tv` или задайте переменную `SRC`, как показано в инструкции по сборке. Готовый IPK уже содержит собранный интерфейс.
