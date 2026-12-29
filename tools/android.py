@@ -308,6 +308,17 @@ pieces=[between(s,'    private var warmed','    override val channel'),
 t='\n'.join(pieces).replace('voiceIo.execute { Phrase.warm(p.channels) }','').replace('picons.forget()','Web.forgetLogos()').replace('picons.get(c)','Web.logo(c)').replace('picons.get(ch)','Web.logo(ch)')
 t=t[:t.index('    override fun badges()')]+t[t.index('    override fun badges()'):].split('        ).filter { it.first.isNotEmpty() }')[0]+'        ).filter { it.first.isNotEmpty() }\n    }\n'+pieces[-1]
 t=t.replace('String.format(ru, "%.1f Мбит/с", it / 1000f)','(it / 1000f).asDynamic().toFixed(1).toString().replace(".",",")+" Мбит/с"')
+# On a source change webOS may still report the last stream's dimensions and
+# rate at HAVE_METADATA. Keep the native Dreambox indicators dark until the
+# current stream has data, including the aspect check which reads vw/vh directly.
+t=required(t,'    override val videoSize get() = player.video', '''    private val pendingDreamStream get() = osd.skin.name == "Default-FHD" && !player.ready
+    override val videoSize get() = if (pendingDreamStream) null else player.video''')
+t=required(t,'    override fun info(what: String): Boolean {','''    override fun info(what: String): Boolean {
+        if (osd.skin.name == "Default-FHD") {
+            if (!player.ready) return what == "IsStream"
+            if ((vw <= 0f || vh <= 0f) && (what == "IsHD" || what == "Is4K" || what == "IsWidescreen")) return false
+        }''')
+t=required(t,'"Bitrate" -> player.bitrate.let','"Bitrate" -> if (pendingDreamStream) "" else player.bitrate.let')
 t=t.replace('player.smooth = opt["smooth"] == 1','')
 t=t.replace('osd.useSkin(Skin(name, store)); true','osd.useSkin(Skin(name, store)); osd.skin.preload(); true')
 modern=current('MainActivity')

@@ -75,11 +75,26 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  HTMLMediaElement.prototype.play=function(){setTimeout(()=>window.TV.hideSplash(),5);return Promise.resolve()}
  HTMLMediaElement.prototype.load=function(){}
  Object.defineProperty(HTMLMediaElement.prototype,'src',{get(){return this.dataset.src},set(s){this.dataset.src=s}})
- },{testVideo,studio:!!process.env.STUDIO,classic:!!(defaultFhd||process.env.CLASSIC||process.env.STUDIO),descriptions:!!process.env.DESCRIPTIONS,skin:testVideo?'Crystal':defaultFhd?'Default-FHD':process.env.CLASSIC?'OttPlay Classic':process.env.SKIN||'MX_Titanium_C',reserve:!!process.env.RESERVE,category:!!process.env.CATEGORY,colors:process.env.CLASSIC?undefined:Number(process.env.COLORS||0),scale:Number(process.env.SCALE||3),setup:!!process.env.SETUP,edem:process.env.EDEM?require("fs").readFileSync("app/edem1.txt","base64"):null})
+ },{testVideo,studio:!!process.env.STUDIO,classic:!!(defaultFhd||process.env.CLASSIC||process.env.STUDIO),descriptions:!!process.env.DESCRIPTIONS,skin:defaultFhd?'Default-FHD':testVideo?'Crystal':process.env.CLASSIC?'OttPlay Classic':process.env.SKIN||'MX_Titanium_C',reserve:!!process.env.RESERVE,category:!!process.env.CATEGORY,colors:process.env.CLASSIC?undefined:Number(process.env.COLORS||0),scale:Number(process.env.SCALE||3),setup:!!process.env.SETUP,edem:process.env.EDEM?require("fs").readFileSync("app/edem1.txt","base64"):null})
  const hit=async(...keys)=>{for(const k of keys)await page.keyboard.press(k);await page.waitForTimeout(70)}
  const button=async code=>{await page.evaluate(k=>TV.key(k,false),code);await page.waitForTimeout(100)}
  const state=()=>page.evaluate(()=>TV.status)
  const check=async name=>assert.equal((await state()).screen,name)
+ const checkDreamWindow=async screen=>{
+  await check(screen)
+  const {video,background}=await page.evaluate(()=>{
+   const r=TV.video.getBoundingClientRect()
+   // Dreambox transparency 0x20 means canvas opacity 0xDF. Count clean
+   // background pixels away from the border, allowing for antialiased glyphs.
+   const pixels=TV.ctx.getImageData(550,260,800,600).data
+   let background=0
+   for(let i=0;i<pixels.length;i+=4*23)
+    if(pixels[i]===13&&pixels[i+1]===25&&pixels[i+2]===64&&pixels[i+3]===223)background++
+   return {video:[r.x,r.y,r.width,r.height],background}
+  })
+  assert.deepEqual(video,[0,0,1920,1080],screen)
+  assert(background>3000,screen+' missing translucent background')
+ }
  // Exercise the real picker, including scaling, the 12px divider and the lower playback panel.
  const checkPreview=async name=>{
   await check('SkinSelector')
@@ -161,14 +176,22 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    }
    assert.fail(name+' video stopped or misplaced: '+JSON.stringify(await read()))
   }
-  const small=[1170,123,700,394],full=[0,0,1920,1080]
+  const full=[0,0,1920,1080],small=defaultFhd?full:[1170,123,700,394]
   await verify('ChannelSelection',small)
+  if(defaultFhd){
+   await checkDreamWindow('ChannelSelection')
+   await hit('ArrowRight');await verify('EPGSelection',full);await checkDreamWindow('EPGSelection')
+   await hit('ArrowRight');await verify('EventView',full);await checkDreamWindow('EventView')
+   await hit('Escape','Escape');await verify('ChannelSelection',full)
+  }
   await hit('ArrowLeft');await verify('ChoiceBox',small)
   await hit('0');await verify('ChoiceBox',small)
   await hit('Escape','Escape');await verify('ChannelSelection',small)
   await hit('Escape','m','ArrowUp','ArrowUp','Enter','ArrowDown','ArrowDown')
   await verify('Menu',small)
+  if(defaultFhd)await checkDreamWindow('Menu')
   await hit('Enter','ArrowDown');await verify('Setup',small)
+  if(defaultFhd)await checkDreamWindow('Setup')
   await hit('Enter');await verify('ChoiceBox',small)
   await hit('Escape','Escape','Escape','Escape');await verify('',full)
   assert.equal(videoRequests,1);assert.deepEqual(errors,[])
@@ -228,10 +251,50 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    assert.equal((await state()).skin,name)
    const controls={o_font:3,o_digits:0,o_colors:1,o_side:0,o_gap:0,o_rows:0,o_noSmall:0,o_logos:2,o_arc:1,o_bar:1,o_num:1,o_prog:1,o_description:1}
    const labels=()=>page.evaluate(()=>TV.drawn.map(row=>row[0]).join(' '))
+   // Inspect only the visible pass, including the alpha used to draw the HDR icon.
+   await page.evaluate(()=>{
+    const draw=TV.draw,image=TV.ctx.drawImage
+    TV.draw=function(){TV.pics=[];TV.picons=0;draw()}
+    TV.ctx.drawImage=function(img,...args){
+     if(img.src&&this.globalAlpha>.01){
+      if(img.src.endsWith('/icon.png'))TV.picons++
+      if(img.src.includes('/Default-FHD/icons/')&&!img.src.endsWith('/icon_event.png')){
+       const p=this.getTransform()
+       const [x,y,w,h]=args.slice(-4)
+       TV.pics.push([img.src.split('/').pop(),Math.round(this.globalAlpha*255),x+p.e,y+p.f,w,h])
+      }
+     }
+     return image.call(this,img,...args)
+    }
+   })
+   const stream=(videoWidth,videoHeight,channelCount,rate,readyState=4)=>page.evaluate(data=>{
+    for(const [k,value] of Object.entries(data.video))
+     Object.defineProperty(TV.video,k,{value,configurable:true})
+    Object.assign(TV,{videoCodec:'H.264',audioCodec:'AAC',rate:data.rate,fps:25,channelCount:data.channelCount})
+   },{video:{videoWidth,videoHeight,readyState,paused:false},rate,channelCount})
+   const symbols=async({dolby=false,wide=false,hd='ico_hd_off',pause=false}={})=>{
+    const [icons,words]=await page.evaluate(()=>[TV.pics,TV.drawn])
+    const expected=[['ico_dolby_'+(dolby?'on':'off'),1559],['ico_format_'+(wide?'on':'off'),1634],
+     ['ico_txt_off',1714],[hd,hd==='uhd'?1789:1794],['hdr',1869]]
+    if(pause)expected.unshift(['ico_mp_pause',958])
+    assert.deepEqual(icons.map(i=>i[0]),expected.map(i=>i[0]+'.png'))
+    let right=0
+    for(const [i,[asset,alpha,x,y,w,h]] of icons.entries()){
+     assert.equal(alpha,asset==='hdr.png'?33:255,asset)
+     assert(Math.abs(x+w/2-expected[i][1])<=1,asset+' shifted')
+     assert(x>=right&&x+w<=1920&&y>=0&&y+h<=1080&&w>0&&h>0,asset+' misplaced')
+     right=x+w
+     for(const [word,l,t,r,b] of words){
+      const overlap=Math.min(x+w,r)-Math.max(x,l)>1&&Math.min(y+h,b)-Math.max(y,t)>1
+      assert(!overlap,asset+' overlaps '+word)
+     }
+    }
+   }
    const options=async(screen,scale,mode)=>{
     await opts(name,{o_font:scale,o_digits:mode&1,o_colors:mode>>1})
     await inspect([screen,scale,mode]);frames++
     if(screen==='list'||screen==='guide'){
+     await checkDreamWindow(screen==='list'?'ChannelSelection':'EPGSelection')
      const title=await page.evaluate(()=>TV.drawn.filter(([s,x,y])=>x>=1350&&y<315).map(([s])=>s).join(' '))
      assert.match(title,/Художественный фильм «Большое путешествие на север»/)
     }
@@ -239,15 +302,11 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    }
    await check('ChannelSelection')
    assert.equal((await opts(name,controls)).rows,16)
-   await page.evaluate(()=>{
-    // Keep broadcast and logo data local while exercising the real badge and Picon renderers.
-    for(const [k,value] of Object.entries({videoWidth:1920,videoHeight:1080,readyState:4,paused:false}))
-     Object.defineProperty(TV.video,k,{value,configurable:true})
-    Object.assign(TV,{videoCodec:'H.264',audioCodec:'AAC',rate:1709,fps:25,channelCount:2})
-   })
+   await stream(1920,1080,2,6400)
    await capture(name,'channels')
    for(let scale=0;scale<7;scale++)for(let mode=0;mode<4;mode++){
     const text=await options('list',scale,mode)
+    assert(await page.evaluate(()=>TV.picons>0),'missing channel logo')
     assert.match(text,mode&2?/Программа.*Действия.*Категории/:/держать/)
     assert.match(text,/Описание передачи/)
     const [percents,titles,rows]=await page.evaluate(()=>[
@@ -292,11 +351,23 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    }
    await hit('Escape','Escape');await check('')
    await button(457);assert((await state()).bar)
+   // No metadata, stale metadata before HAVE_CURRENT_DATA, 4:3 and a partial video size.
+   for(const [w,h,a,ready] of [[0,0,0,0],[1920,1080,6,1],[0,0,0,4],[0,1080,0,4],[704,576,2,4]]){
+    await stream(w,h,a,ready===1?9500:0,ready)
+    const text=await options('loading',3,3)
+    await symbols()
+    assert.doesNotMatch(text,/Мбит/)
+    if(w===704)assert.match(text,/704×576/)
+    else assert.doesNotMatch(text,/×/)
+   }
+   await stream(1920,1080,2,6400)
    for(let scale=0;scale<7;scale++)for(let mode=0;mode<4;mode++){
     const text=await options('bar',scale,mode)
     assert.match(text,/Первый канал HD/)
     assert.match(text,/Время/)
-    for(const field of ['1,7 Мбит','1920×1080','H.264','AAC'])assert(text.includes(field),field+' missing from '+text)
+    assert.match(text,/1920×1080 6,4 Мбит\/с/)
+    assert.doesNotMatch(text,/H\.264|AAC|2\.0|Запись/)
+    await symbols({wide:true,hd:'ico_hd_on'})
     if(mode&2)assert.match(text,/Программа.*Записи канала.*Меню.*Категории/)
     else assert.doesNotMatch(text,/Записи канала/)
     if(mode===3&&[0,3,6].includes(scale))await capture(name,'bar'+scale)
@@ -308,12 +379,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    await opts(name,{...controls,o_font:6,o_red:7,o_green:8})
    await button(19)
    assert((await state()).archive)
-   const ultraHD=rate=>page.evaluate(rate=>{
-    Object.defineProperty(TV.video,'videoWidth',{value:3840,configurable:true})
-    Object.defineProperty(TV.video,'videoHeight',{value:2160,configurable:true})
-    Object.assign(TV,{videoCodec:'HEVC',audioCodec:'E-AC3',rate,fps:50,channelCount:8})
-   },rate)
-   await ultraHD(88750)
+   await stream(3840,2160,8,88750)
    for(let scale=0;scale<7;scale++)for(let mode=0;mode<4;mode++){
     const text=await options('paused',scale,mode)
     if(scale===6&&mode===3)await capture(name,'badges130')
@@ -324,7 +390,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
      assert.doesNotMatch(text,/STOP|Записи канала/)
      assert.match(text,/Меню → Прямой эфир/)
     }
-    for(const field of ['Пауза','Запись','88,8 Мбит','3840×2160','HEVC','E-AC3','7.1'])assert(text.includes(field),field+' missing from '+text)
+    assert.match(text,/Запись 3840×2160 88,8 Мбит\/с/)
+    assert.doesNotMatch(text,/Пауза|H\.264|AAC/)
+    await symbols({dolby:true,wide:true,hd:'uhd',pause:true})
    }
    await opts(name,{o_colors:0,o_digits:0,hideMenu:['Вернуться в эфир (STOP / 8)']})
    assert.doesNotMatch(await labels(),/Прямой эфир|STOP/)
@@ -336,19 +404,25 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    await button(403);await check('EPGSelection')
    await hit('ArrowUp','ArrowUp','Enter');await check('')
    await button(19);assert((await state()).archive)
-   // A previous-day recording and three-digit bitrate need extra space.
-   // Keep the most important badges if a low priority codec no longer fits.
-   await ultraHD(120500)
+   // A prior date and three-digit bitrate must still fit with all five icons.
+   await stream(3840,2160,6,120500)
    for(let scale=0;scale<7;scale++)for(let mode=0;mode<4;mode++){
     const text=await options('dated',scale,mode)
     if(scale===6&&mode===3)await capture(name,'date130')
     assert.match(text,/Запись .+\d\d\.\d\d/)
-    for(const field of ['Пауза','120,5 Мбит','3840×2160','7.1'])assert(text.includes(field),field+' missing from '+text)
-    if(scale<=3)assert.match(text,/HEVC E-AC3/)
-    if(text.includes('HEVC'))assert(text.includes('E-AC3'))
+    assert.match(text,/3840×2160 120,5 Мбит\/с/)
+    await symbols({dolby:true,wide:true,hd:'uhd',pause:true})
    }
    await button(413)
-   await hit('Escape','m','ArrowUp','ArrowUp','ArrowUp','ArrowUp','Enter')
+   await hit('Escape','m')
+   for(const screen of ['Menu','Setup']){
+    if(screen==='Setup')await hit('ArrowUp','ArrowUp','Enter','ArrowDown','ArrowDown','Enter')
+    for(let scale=0;scale<7;scale++)for(let mode=0;mode<4;mode++){
+     await options(screen,scale,mode)
+     await checkDreamWindow(screen)
+    }
+   }
+   await hit('Escape','Escape','Escape','m','ArrowUp','ArrowUp','ArrowUp','ArrowUp','Enter')
    await checkPreview(name)
    await capture(name,'picker')
    assert.equal(failures,0)

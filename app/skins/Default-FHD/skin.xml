@@ -147,7 +147,7 @@
     <widget font="Regular;55" name="channel" position="20,10" size="160,60" />
     <widget font="Regular;55" halign="right" name="number" position="200,10" size="200,60" />
   </screen>
-  <screen flags="wfNoBorder" name="InfoBar" position="0,825" size="1920,225" backgroundColor="transparent">
+  <screen flags="wfNoBorder" name="InfoBar" position="0,825" size="1920,225" backgroundColor="transparent" nativeStatus="1">
     <ePixmap position="0,0" size="1920,225" pixmap="infobar.png" scale="1" />
     <eLabel position="190,34" size="200,2" backgroundColor="grey" />
     <widget source="session.Event_Now" position="190,30" size="200,10" render="Progress" foregroundColor="#ffcc00" transparent="1">
@@ -159,10 +159,54 @@
     <widget position="40,80" render="Picon" size="220,132" source="session.CurrentService" zPosition="1">
       <convert type="ServiceName">Reference</convert>
     </widget>
-    <widget backgroundColor="#263c59" font="Regular;40" noWrap="1" position="450,13" render="Label" size="550,45" source="session.CurrentService" transparent="1" valign="center">
+    <widget backgroundColor="#263c59" font="Regular;40" noWrap="1" position="450,13" render="Label" size="480,45" source="session.CurrentService" transparent="1" valign="center">
       <convert type="ServiceName">Name</convert>
     </widget>
-    <widget name="e2_badges" position="1040,37" size="850,44" zPosition="20" />
+    <widget source="speed" render="Pixmap" position="944,17" size="28,30" pixmap="icons/ico_mp_pause.png" fitIcon="1">
+      <convert type="ConditionalShowHide"></convert>
+    </widget>
+    <widget source="e2.archive" position="982,17" size="216,30" font="Regular;24" render="Label" transparent="1" noWrap="1" valign="center" />
+    <widget source="e2.resolution" position="1210,3" size="194,28" font="Regular;24" render="Label" transparent="1" noWrap="1" valign="center" />
+    <widget source="session.CurrentService" position="1210,31" size="194,28" font="Regular;24" render="Label" transparent="1" noWrap="1" valign="center">
+      <convert type="StreamInfo">Bitrate</convert>
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" position="1522,40" size="74,35" pixmap="icons/ico_dolby_off.png" fitIcon="1">
+      <convert type="ServiceInfo">IsMultichannel</convert>
+      <convert type="ConditionalShowHide">Invert</convert>
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" position="1522,40" size="74,35" pixmap="icons/ico_dolby_on.png" fitIcon="1">
+      <convert type="ServiceInfo">IsMultichannel</convert>
+      <convert type="ConditionalShowHide"></convert>
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" position="1597,40" size="74,35" pixmap="icons/ico_format_off.png" fitIcon="1">
+      <convert type="ServiceInfo">IsWidescreen</convert>
+      <convert type="ConditionalShowHide">Invert</convert>
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" position="1597,40" size="74,35" pixmap="icons/ico_format_on.png" fitIcon="1">
+      <convert type="ServiceInfo">IsWidescreen</convert>
+      <convert type="ConditionalShowHide"></convert>
+    </widget>
+    <ePixmap position="1677,40" size="74,35" pixmap="icons/ico_txt_off.png" fitIcon="1" />
+    <widget source="session.CurrentService" render="Pixmap" position="1757,40" size="74,35" pixmap="icons/ico_hd_off.png" fitIcon="1">
+      <convert type="ServiceInfo">IsHighDefinition</convert>
+      <convert type="ConditionalShowHide">Invert</convert>
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" position="1757,40" size="74,35" pixmap="icons/ico_hd_on.png" fitIcon="1">
+      <convert type="ServiceInfo">IsHD</convert>
+      <convert type="ConditionalShowHide"></convert>
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" position="1752,40" size="74,35" pixmap="icons/uhd.png" fitIcon="1">
+      <convert type="ServiceInfo">Is4K</convert>
+      <convert type="ConditionalShowHide"></convert>
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" position="1832,40" size="74,35" pixmap="icons/hdr.png" fitIcon="1" iconAlpha="33">
+      <convert type="ServiceInfo">IsHDR</convert>
+      <convert type="ConditionalShowHide">Invert</convert>
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" position="1832,40" size="74,35" pixmap="icons/hdr.png" fitIcon="1">
+      <convert type="ServiceInfo">IsHDR</convert>
+      <convert type="ConditionalShowHide"></convert>
+    </widget>
     <widget backgroundColor="background" font="Regular;34" position="350,84" render="Label" size="100,40" source="session.Event_Now" transparent="1" noWrap="1" valign="center">
       <convert type="EventTime">StartTime</convert>
       <convert type="ClockToText">Default</convert>
