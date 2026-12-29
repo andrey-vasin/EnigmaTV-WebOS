@@ -45,6 +45,8 @@ for n in ('ChannelWindows','GuideWindows','Controls','Core','Options','Reminders
         s=swap(s,'    private fun settings()', '    private fun hideMenu', between(classic(n),'    private fun settings()', '    private fun hideMenu'))
         s=s.replace('core.parental.settings { nav.open(core.setup.SkinScr()) }','nav.open(core.setup.SkinScr())')
         s=re.sub(r'^ +.*core.setup.PrivacyScr.*\n','',s,flags=re.M)
+        s=required(s,'nav.open(nav.ActScr("Menu", "Настройки", listOf(', 'settingsMenu(listOf(')
+        s=required(s,'        )))\n    }\n\n    /** Visible main menu items.', '        ))\n    }\n\n    /** Visible main menu items.')
         marker='page("Инфопанель", Options.INFO),'
         assert marker in s
         s=s.replace(marker,marker+'\n            "Часы" to { TV.editClock(); Unit },')
@@ -128,10 +130,14 @@ s=required(s,'if (core.host.loadSkin(s)) prefs.edit().putString("skin", s).apply
                         core.host.applyOptions()
                     }''')
 s=s.replace('if (s != shown)', 'if (s != shown || pic == null)')
+s=required(s,'KeyEvent.KEYCODE_PROG_RED -> nav.close(this)\n                else', 'KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_PROG_RED -> nav.close(this)\n                else')
+s=required(s,'KeyEvent.KEYCODE_DPAD_LEFT -> turn(-1)', 'KeyEvent.KEYCODE_DPAD_LEFT -> nav.close(this)')
+s=required(s,'◄ ► Изменить    ОК Выбрать','◄ Назад    ► Изменить    ОК Выбрать')
 write('SetupWindows',s)
 s=read('Nav').replace('private val act: Activity, ','').replace('Handler(Looper.getMainLooper())','Handler()')
 s=s.replace('fun say(s: String) {','fun say(s: String, duration: Long = 4000) {').replace('ui.postDelayed(hush, 4000)', 'ui.postDelayed(hush, duration)')
 s=s.replace('osd.stack.remove(s); osd.update()', 'if (osd.stack.remove(s)) s.closed(); osd.update()').replace('osd.stack.clear(); osd.update()', 'val old=osd.stack.toList(); osd.stack.clear(); old.forEach { it.closed() }; osd.update()')
+s=swap(s,'    inner class ActScr','    /** Enter text via TV keyboard.',between(current('Nav'),'    inner class ActScr','    /** Enter text via TV keyboard.'))
 s=swap(s,'    fun measure','    private val hush','    fun measure(what: String) {}\n')
 write('Nav',s.split('        val e = EditText')[0]+'''        Web.edit(title, value, pin) { v: String -> done(v.trim()); osd.invalidate() }
     }
@@ -286,12 +292,12 @@ t=t.replace('String.format(ru, "%.1f Мбит/с", it / 1000f)','(it / 1000f).as
 t=t.replace('player.smooth = opt["smooth"] == 1','')
 t=t.replace('osd.useSkin(Skin(name, store)); true','osd.useSkin(Skin(name, store)); osd.skin.preload(); true')
 modern=current('MainActivity')
-t=t[:t.index('    private fun windowKey(')] + between(modern, '    private fun windowKey(', '    companion object')
+t=t[:t.index('    private fun longOk(')] + between(modern, '    private fun longOk(', '    companion object')
 t=swap(t,'    private fun remind()', '    private fun setPlaylist',between(modern,'    private fun remind()', '    // --- channel updates').replace(' || nav.top is PinScreen || nav.editing','').replace('.filterNot { lib.hiddenChannel(it.first) }','.filterNot { lib.locked(it.first) }'))
 t=required(t,'noButtons = !opt.on("colors")','noButtons = !opt.on("colors"); digits = opt.on("digits")')
 t=t.replace('dark = opt["opacity"]', 'dark = opt["opacity"]; side = opt["side"]; gap = opt.num("gap") ?: 0; description = opt.on("description"); player.limits(opt)')
 host=Path('port/Host.kt.in').read_text().replace('/*ANDROID*/',t)
-for marker in ('opt.playbackBack(nav.bar != null)', 'Options.Back.HIDE_INFO -> nav.hideBar()', 'player.limits(opt)', 'opt.action("rw")'):
+for marker in ('opt.playbackBack(nav.bar != null)', 'Options.Back.HIDE_INFO -> nav.hideBar()', 'player.limits(opt)', 'ctl.remote("rw")', 'ctl.remote("up")', 'ctl.remote("down")'):
     if marker not in host:
         raise ValueError(f'Missing webOS host behavior: {marker}')
 write('Host',host)
