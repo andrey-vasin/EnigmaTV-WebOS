@@ -193,6 +193,8 @@ classicSkin=required(classicSkin,'    private fun hit(c: Canvas, scr: Scr, r: Re
     }''')
 write('ClassicSkin',classicSkin)
 write('StudioLayout',current('StudioLayout'))
+# webOS currently has one interface language and no Android language catalog.
+write('StudioHelp', required(current('StudioHelp'), 'UiLanguage.locale.language == "ru"', 'true'))
 write('StudioSkin',required(current('StudioSkin'),
     '    private fun hit(c: Canvas, scr: Scr, r: Rect, index: Int) {}',
     '''    private fun hit(c: Canvas, scr: Scr, r: Rect, index: Int) {

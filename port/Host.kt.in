@@ -44,6 +44,7 @@ class Host:Core.Host, Session {
         }
         TV.invalidate={osd.invalidate()}
         TV.resize={placeVideo()}
+        TV.clockEditor={open:Boolean->osd.clockEditor=open}
         TV.gridTarget={
             if (osd.design?.tiled==true) nav.keyTarget?.takeIf { it.channels } else null
         }
@@ -65,7 +66,13 @@ class Host:Core.Host, Session {
                     if(s.list.sel!=i){s.list.sel=i;s.moved();osd.invalidate()}
                     if(what=="select")press(OK)
                 }
-                "scroll"->if(s!=null){s.list.move(i,true);s.moved();osd.invalidate()}else if(lib.all.isNotEmpty())watch.zap(-i)
+                "scroll"->when {
+                    s?.channels==true && osd.design?.tiled==true ->
+                        press(if(i>0) KeyEvent.KEYCODE_DPAD_DOWN else KeyEvent.KEYCODE_DPAD_UP)
+                    s!=null -> {s.list.move(i,true);s.moved();osd.invalidate()}
+                    lib.all.isNotEmpty() -> watch.zap(-i)
+                    else -> Unit
+                }
                 "bar"->if(watch.cur!=null)core.controls.act(Action.GUIDE)
                 "back"->press(KeyEvent.KEYCODE_BACK)
                 "video"->if(s!=null)nav.closeAll() else if(watch.cur!=null)core.controls.act(Action.CHANNELS)

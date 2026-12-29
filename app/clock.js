@@ -109,6 +109,7 @@
   palette.style.fontSize=Math.round(34*factor)+'px'
   root.classList.toggle('large',factor>1.5)
   document.body.classList.add('clockEdit')
+  T.clockEditor(true)
   T.clockState();controls()
  }
  function end(ok){
@@ -117,6 +118,7 @@
   if(mode==='menu'){
    if(ok){T.prefs.clock=cfg;T.save()}else cfg=settings()
    mode='';document.body.classList.remove('clockEdit')
+   T.clockEditor(false)
    T.clockState();T.repaint()
   }else{
    if(!ok)cfg=before

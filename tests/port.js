@@ -1,14 +1,25 @@
 'use strict'
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('path')
 ;(async()=>{
- const b=await chromium.launch({channel:'chrome',headless:true})
+ const testVideo=process.argv.includes('--menu-video')
+ const b=await chromium.launch({channel:'chrome',headless:true,args:testVideo?['--autoplay-policy=no-user-gesture-required']:[]})
  try{
  const page=await b.newPage({viewport:{width:1920,height:1080}})
  const errors=[]
+ let videoRequests=0
+ const clip=testVideo&&require('node:child_process').execFileSync('ffmpeg',[
+  '-v','error','-f','lavfi','-i','testsrc2=size=480x270:rate=15','-t','14','-an',
+  '-c:v','libx264','-preset','veryfast','-crf','30','-g','15','-movflags','frag_keyframe+empty_moov',
+  '-f','mp4','pipe:1'
+ ],{maxBuffer:10e6,windowsHide:true})
  page.on('pageerror',e=>{errors.push(e.message);console.error(String(e.stack).slice(0,600))})
  page.on('console',m=>{if(m.type()==='error'&&!m.text().startsWith('Failed to load resource')){errors.push(m.text());console.log(m.text().slice(0,610))}})
  await page.route('**/*',route=>{
  const u=new URL(route.request().url()),p=path.resolve('app','.'+decodeURIComponent(u.pathname))
+ if(testVideo&&u.host==='video.invalid'){
+  videoRequests++
+  return route.fulfill({body:clip,contentType:'video/mp4',headers:{'Access-Control-Allow-Origin':'*'}})
+ }
  if(process.env.RESERVE&&u.host==='test.invalid'&&u.pathname==='/data.js'){
   const code=require('fs').readFileSync(p,'utf8')+'\n;const startGuide=TV.guide;TV.guide=(u,w,f,d,e)=>startGuide(u,w,f,g=>{TV.db=g;d(g)},e)'
   return route.fulfill({body:code,contentType:'text/javascript'})
@@ -21,7 +32,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  if(u.host==='test.invalid'&&p.startsWith(path.resolve('app')+path.sep))return route.fulfill({path:p})
  return route.abort()
  })
- await page.addInitScript(({skin,scale,setup,edem,colors,category,reserve,descriptions,classic})=>{
+ await page.addInitScript(({skin,scale,setup,edem,colors,category,reserve,descriptions,classic,testVideo})=>{
  const t=Math.floor(Date.now()/1000),names=['Первый канал HD','Россия 1 HD','ТВ Центр HD','НТВ HD','Пятый канал','Матч ТВ HD','Домашний HD','СТС HD','РЕН ТВ HD','МУЗ-ТВ','ТНТ HD','Пятница! HD','ТВ-3 HD','Че!','Тестовый канал']
  if(classic)while(names.length<40)names.push('Канал '+(names.length+1))
  if(reserve)names[9]='РЕН ТВ +2'
@@ -54,10 +65,11 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  }
  setTimeout(()=>this.onservicecallback(JSON.stringify({returnValue:true,rows,done:true})),10)}
  }
+ if(testVideo)return
  HTMLMediaElement.prototype.play=function(){setTimeout(()=>window.TV.hideSplash(),5);return Promise.resolve()}
  HTMLMediaElement.prototype.load=function(){}
  Object.defineProperty(HTMLMediaElement.prototype,'src',{get(){return this.dataset.src},set(s){this.dataset.src=s}})
- },{classic:!!(process.env.CLASSIC||process.env.STUDIO),descriptions:!!process.env.DESCRIPTIONS,skin:process.env.CLASSIC?'OttPlay Classic':process.env.SKIN||'MX_Titanium_C',reserve:!!process.env.RESERVE,category:!!process.env.CATEGORY,colors:process.env.CLASSIC?undefined:Number(process.env.COLORS||0),scale:Number(process.env.SCALE||3),setup:!!process.env.SETUP,edem:process.env.EDEM?require("fs").readFileSync("app/edem1.txt","base64"):null})
+ },{testVideo,classic:!!(process.env.CLASSIC||process.env.STUDIO),descriptions:!!process.env.DESCRIPTIONS,skin:testVideo?'Crystal':process.env.CLASSIC?'OttPlay Classic':process.env.SKIN||'MX_Titanium_C',reserve:!!process.env.RESERVE,category:!!process.env.CATEGORY,colors:process.env.CLASSIC?undefined:Number(process.env.COLORS||0),scale:Number(process.env.SCALE||3),setup:!!process.env.SETUP,edem:process.env.EDEM?require("fs").readFileSync("app/edem1.txt","base64"):null})
  const hit=async(...keys)=>{for(const k of keys)await page.keyboard.press(k);await page.waitForTimeout(70)}
  const button=async code=>{await page.evaluate(k=>TV.key(k,false),code);await page.waitForTimeout(100)}
  const state=()=>page.evaluate(()=>TV.status)
@@ -84,6 +96,35 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  for(let i=0;i<30&&!(await state()).events;i++)await page.waitForTimeout(100)
  await hit('Enter');await page.waitForTimeout(600)
  console.log(await state())
+ if(testVideo){
+  const read=()=>page.evaluate(()=>{
+   const v=TV.video,r=v.getBoundingClientRect()
+   return {time:v.currentTime,playing:!v.error&&!v.paused,rect:[r.x,r.y,r.width,r.height].map(Math.round)}
+  })
+  let last=0
+  const verify=async(name,rect)=>{
+   await check(name)
+   for(let i=0;i<30;i++){
+    const current=await read()
+    if(current.playing&&current.time>last&&current.rect.every((v,n)=>v===rect[n])){
+     last=current.time
+     return
+    }
+    await page.waitForTimeout(100)
+   }
+   assert.fail(name+' video stopped or misplaced: '+JSON.stringify(await read()))
+  }
+  const small=[1170,123,700,394],full=[0,0,1920,1080]
+  await verify('ChannelSelection',small)
+  await hit('Escape','m','ArrowUp','ArrowUp','Enter','ArrowDown','ArrowDown')
+  await verify('Menu',small)
+  await hit('Enter','ArrowDown');await verify('Setup',small)
+  await hit('Enter');await verify('ChoiceBox',small)
+  await hit('Escape','Escape','Escape','Escape');await verify('',full)
+  assert.equal(videoRequests,1);assert.deepEqual(errors,[])
+  console.log('OK: video playback continues during navigation with one media request')
+  return
+ }
  if(process.env.STUDIO){
   const capture=async (name,screen)=>{
    if(process.env.VIS)await page.screenshot({path:path.join(process.env.VIS,'TV-'+name+'-'+screen+'.png')})
@@ -158,7 +199,29 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    if(grid){
     const original=(await state()).i
     await hit('ArrowRight')
-    assert.equal((await state()).i,original+(name==='Mosaic'?4:3))
+    const rows=name==='Mosaic'?4:3,capacity=status.rows
+    assert.equal((await state()).i,original+rows)
+    // Bottom of column 2 -> top of column 2 on the next page, and the reverse.
+    await hit(...Array(rows-1).fill('ArrowDown'))
+    const last=original+2*rows-1,first=original+capacity+rows
+    assert.equal((await state()).i,last)
+    await hit('ArrowDown');assert.equal((await state()).i,first,name+' down')
+    await hit('ArrowUp');assert.equal((await state()).i,last,name+' up')
+    await page.mouse.wheel(0,100);await page.waitForTimeout(100)
+    assert.equal((await state()).i,first,name+' wheel down')
+    await page.mouse.wheel(0,-100);await page.waitForTimeout(100)
+    assert.equal((await state()).i,last,name+' wheel up')
+    await hit(...Array(rows-1).fill('ArrowUp'))
+    assert.equal((await state()).i,original+rows)
+    if(name==='Mosaic'){
+     // 40 channels: the final page contains only one column.
+     await hit('ArrowUp');assert.equal((await state()).i,39)
+     await hit('ArrowDown');assert.equal((await state()).i,0)
+     await hit('ArrowRight')
+    }else{
+     await hit('ArrowUp');assert.equal((await state()).i,35)
+     await hit('ArrowDown');assert.equal((await state()).i,original+rows)
+    }
     await hit('ArrowLeft')
     assert.equal((await state()).i,original)
     for(const [label,screen] of [['Категории','ChoiceBox'],['Архив','EPGSelection'],['Действия','ChoiceBox']]){
@@ -225,6 +288,44 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
     assert.equal(cells,Math.min((await state()).rows,40),name+' custom rows')
    }
    await opts(name,defaults)
+   const videoBox=()=>page.evaluate(()=>{
+    const r=TV.video.getBoundingClientRect()
+    return [r.x,r.y,r.width,r.height].map(Math.round)
+   })
+   const preview=[1170,123,700,394]
+   const labels=()=>page.evaluate(()=>TV.drawn.map(row=>row[0]).join(' '))
+   const stream=await page.evaluate(()=>TV.video.src)
+   await hit('Escape','m','ArrowUp','ArrowUp');await check('Menu')
+   await page.waitForTimeout(120)
+   assert.deepEqual(await videoBox(),preview)
+   await hit('Enter','ArrowDown','ArrowDown')
+   for(let scale=0;scale<7;scale++){
+    await opts(name,{o_font:scale})
+    await inspect([name,'settings',scale]);frames++
+    assert.match(await labels(),/Здесь можно изменить/)
+    assert.deepEqual(await videoBox(),preview)
+   }
+   await hit('Enter','ArrowDown');await check('Setup')
+   for(let scale=0;scale<7;scale++){
+    await opts(name,{o_font:scale})
+    await inspect([name,'gap',scale]);frames++
+    assert.match(await labels(),/Увеличьте расстояние/)
+    assert.deepEqual(await videoBox(),preview)
+   }
+   await hit('Enter');await check('ChoiceBox')
+   assert(await page.evaluate(()=>TV.drawn.filter(a=>a[0]==='10').every(a=>a[3]<1150)))
+   await hit('Escape')
+   await opts(name,{o_noSmall:1})
+   assert.deepEqual(await videoBox(),[0,0,1920,1080])
+   assert.match(await labels(),/Увеличьте расстояние/)
+   assert.doesNotMatch(await labels(),/ЭФИР/)
+   await opts(name,defaults)
+   await hit('Escape','ArrowUp','Enter','Enter');await check('SkinSelector')
+   await page.waitForTimeout(110)
+   assert.deepEqual(await videoBox(),[0,0,1920,1080])
+   await hit('Escape','Escape','Escape','Escape');await check('')
+   assert.equal(await page.evaluate(()=>TV.video.src),stream)
+   await hit('Enter');await check('ChannelSelection')
   }
   console.log({frames,failures})
   assert.equal(failures,0);assert.deepEqual(errors,[]);return
@@ -332,7 +433,31 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   assert.equal((await at(590000)).slice(-1)[0][0],'Строка 36')
   await hit('ArrowDown');assert.deepEqual(await at(620000),[])
   await hit('ArrowUp');assert.deepEqual(await at(621000),guide)
-  console.log('description scroll: list, repeat title, short text, guide, final line, local repaint')
+  if((await state()).skin==='MX_Titanium_C'){
+   await page.evaluate(()=>{TV.prefs.skin='Crystal';TV.prefs.o_font=6;TV.save()})
+   await page.reload()
+   for(let i=0;i<60&&!await page.evaluate(()=>window.TV&&TV.status&&TV.status.events);i++)await page.waitForTimeout(100)
+   await page.evaluate(()=>{
+    const text=TV.text,draw=TV.draw
+    TV.draw=()=>{window.lines=[];draw()}
+    TV.text=(s,x,y,...args)=>{
+     const pos=TV.ctx.getTransform()
+     if(pos.e+x>1160&&pos.f+y>690&&pos.f+y<970)window.lines.push(s)
+     text(s,x,y,...args)
+    }
+   })
+   await hit('m','ArrowUp','ArrowUp','Enter','ArrowDown','ArrowDown','Enter','ArrowDown')
+   await check('Setup')
+   const initial=(await at(0)).join(' ')
+   assert.match(initial,/Увеличьте расстояние/)
+   const final=(await at(130000)).join(' ')
+   assert.notEqual(final,initial)
+   assert.match(final,/другой/)
+   await hit('ArrowDown');await check('Setup');assert.equal((await state()).i,2)
+   await hit('ArrowUp')
+   assert.equal((await at(130000)).join(' '),initial)
+  }
+  console.log('description scroll: list, repeat title, short text, guide, settings, final line, local repaint')
   assert.deepEqual(errors,[]);return
  }
  if(process.env.RESERVE){
@@ -631,7 +756,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    await back();await row('Menu',1)
    await hit('ArrowDown','ArrowDown','ArrowDown','Enter')
    assert(await page.isVisible('#clock footer'))
+   assert.equal(Math.round(await page.evaluate(()=>TV.video.getBoundingClientRect().width)),1920)
    await hit('Escape');await row('Menu',4)
+   await page.waitForTimeout(100)
+   assert.equal(Math.round(await page.evaluate(()=>TV.video.getBoundingClientRect().width)),700)
    await hit('ArrowDown','Enter');await row('Setup',0)
    await back();await row('Menu',5)
    await back();await row('Menu',root)
