@@ -123,6 +123,10 @@ s=required(s,'m.remove(ch.name)','m.remove(ch.ref)')
 write('Library',s)
 s=read('SetupWindows').replace('store.open("$s/prev.png")?.use { BitmapFactory.decodeStream(it) }','store.bitmap("$s/prev.png")')
 s=swap(s,'    inner class PrivacyScr','    inner class SetupScr','')
+s=required(s,'if (core.host.loadSkin(s)) prefs.edit().putString("skin", s).apply()', '''if (core.host.loadSkin(s)) {
+                        prefs.edit().putString("skin", s).apply()
+                        core.host.applyOptions()
+                    }''')
 s=s.replace('if (s != shown)', 'if (s != shown || pic == null)')
 write('SetupWindows',s)
 s=read('Nav').replace('private val act: Activity, ','').replace('Handler(Looper.getMainLooper())','Handler()')
@@ -175,11 +179,19 @@ s=swap(s,'        val b = sequenceOf','    fun preload()', '''        val b = se
 ''')
 s=s[:s.index('\n}',s.index('    fun preload()'))+2]+'\n'+s[s.index('fun coord('):]
 write('Skin',s)
+write('ClassicLayout',current('ClassicLayout'))
+classicSkin=current('ClassicSkin')
+classicSkin=required(classicSkin,'    private fun hit(c: Canvas, scr: Scr, r: Rect, index: Int) {}',
+    '''    private fun hit(c: Canvas, scr: Scr, r: Rect, index: Int) {
+        if (index == -1) c.bar(r) else c.hit(scr,r,index)
+    }''')
+write('ClassicSkin',classicSkin)
 write('DescriptionScroll',current('DescriptionScroll'))
 s=read('Osd').replace('ctx: Context, ','').replace(': View(ctx)',': View()')
 s=s.replace(' || this is PinScreen','').replace('        if (scr is PinScreen) return pin(c, scr)','')
 s=swap(s,'    private fun pin(', '    private fun legend(', '')
 s=swap(s,'        if (session.protectedChannel(ch))', '        val nw = min(tp.measureText(ch.name)', '')
+s=required(s,'internal fun classicLocked(c: Channel) = session.protectedChannel(c)', 'internal fun classicLocked(c: Channel) = (session as Host).lib.locked(c)')
 s=s.replace('    fun protectedChannel(ch: Channel): Boolean','')
 s=s.replace('    val displayTime = DisplayTime()','').replace('displayTime.', '').replace('Calendar.getInstance(zone)','Calendar.getInstance()')
 s=s.replace('tp.measureText(label,0,it)', 'tp.measureText(label.take(it))').replace('tp.measureText(label,it + 1,label.length)', 'tp.measureText(label.drop(it+1))')
@@ -201,6 +213,14 @@ s=s.replace('    private fun listbox(c:',"""    private var rapid=false
         if(!scr.channels && !scr.guide)return false
         painter.beginFrame()
         descriptions.beginFrame()
+        if (classicMode) {
+            c.save()
+            try {
+                c.scale(width/skin.width.toFloat(),height/skin.height.toFloat())
+                classic.rows(c, scr, now, true)
+            } finally { c.restore() }
+            return true
+        }
         val l=layout(scr)?:return false
         val e=l.els.filter(::isList).maxByOrNull{it.r.width()*it.r.height()}?:return false
         val win=l.win
@@ -253,6 +273,7 @@ t=t.replace('osd.useSkin(Skin(name, store)); true','osd.useSkin(Skin(name, store
 modern=current('MainActivity')
 t=t[:t.index('    private fun windowKey(')] + between(modern, '    private fun windowKey(', '    companion object')
 t=swap(t,'    private fun remind()', '    private fun setPlaylist',between(modern,'    private fun remind()', '    // --- channel updates').replace(' || nav.top is PinScreen || nav.editing','').replace('.filterNot { lib.hiddenChannel(it.first) }','.filterNot { lib.locked(it.first) }'))
+t=required(t,'noButtons = !opt.on("colors")','noButtons = !opt.on("colors"); digits = opt.on("digits")')
 t=t.replace('dark = opt["opacity"]', 'dark = opt["opacity"]; side = opt["side"]; gap = opt.num("gap") ?: 0; description = opt.on("description"); player.limits(opt)')
 host=Path('port/Host.kt.in').read_text().replace('/*ANDROID*/',t)
 for marker in ('opt.playbackBack(nav.bar != null)', 'Options.Back.HIDE_INFO -> nav.hideBar()', 'player.limits(opt)', 'opt.action("rw")'):

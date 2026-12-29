@@ -134,7 +134,8 @@ object Layout {enum class Alignment{ALIGN_CENTER,ALIGN_OPPOSITE,ALIGN_NORMAL}}
 class StaticLayout(val s:String,val p:TextPaint,val w:Int){
     private var align=Layout.Alignment.ALIGN_NORMAL
     private val lines=mutableListOf<Pair<Int,Int>>()
-    private val lineH=ceil(p.fontMetrics.descent-p.fontMetrics.ascent).toInt()
+    private var lineH=ceil(p.fontMetrics.descent-p.fontMetrics.ascent).toInt()
+    fun setLineSpacing(add:Float,mult:Float)=apply{lineH=((p.fontMetrics.descent-p.fontMetrics.ascent)*mult+add).roundToInt().coerceAtLeast(1)}
     val lineCount get()=lines.size
     fun getLineTop(i:Int)=lineH*i
     fun getLineBottom(i:Int)=lineH*(i+1)

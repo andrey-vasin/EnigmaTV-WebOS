@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<skin>
+    <!-- Dynamic Classic layout and paging are shared by Android and webOS. -->
+    <output id="0"><resolution xres="1920" yres="1080" bpp="32"/></output>
+    <fonts>
+        <font name="Regular" filename="LiberationSans-Regular.ttf"/>
+        <font name="Bold" filename="LiberationSans-Bold.ttf"/>
+        <font name="Symbols" filename="DejaVuSans.ttf"/>
+    </fonts>
+    <colors>
+        <color name="Background" value="#000000"/>
+        <color name="Foreground" value="#F0F0F0"/>
+        <color name="ListboxBackground" value="#000000"/>
+        <color name="ListboxForeground" value="#F0F0F0"/>
+        <color name="ListboxSelectedBackground" value="#606080"/>
+        <color name="ListboxSelectedForeground" value="#FFDB26"/>
+    </colors>
+    <windowstyle type="skinned" id="0">
+        <color name="Background" color="Background"/>
+        <color name="ListboxForeground" color="ListboxForeground"/>
+        <color name="ListboxBackground" color="ListboxBackground"/>
+        <color name="ListboxSelectedBackground" color="ListboxSelectedBackground"/>
+        <color name="ListboxSelectedForeground" color="ListboxSelectedForeground"/>
+    </windowstyle>
+</skin>

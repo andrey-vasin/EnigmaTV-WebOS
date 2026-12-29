@@ -21,8 +21,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  if(u.host==='test.invalid'&&p.startsWith(path.resolve('app')+path.sep))return route.fulfill({path:p})
  return route.abort()
  })
- await page.addInitScript(({skin,scale,setup,edem,colors,category,reserve,descriptions})=>{
+ await page.addInitScript(({skin,scale,setup,edem,colors,category,reserve,descriptions,classic})=>{
  const t=Math.floor(Date.now()/1000),names=['Первый канал HD','Россия 1 HD','ТВ Центр HD','НТВ HD','Пятый канал','Матч ТВ HD','Домашний HD','СТС HD','РЕН ТВ HD','МУЗ-ТВ','ТНТ HD','Пятница! HD','ТВ-3 HD','Че!','Тестовый канал']
+ if(classic)while(names.length<40)names.push('Канал '+(names.length+1))
  if(reserve)names[9]='РЕН ТВ +2'
  const list='#EXTM3U x-tvg-url="https://guide.invalid/epg"\n'+names.map((n,i)=>'#EXTINF:0 group-title="'+(category&&i===names.length-1?'Другие':'Общественные')+'" tvg-id="'+(reserve&&i===9?8:i)+'" tvg-rec="7",'+n+'\nhttps://video.invalid/'+i).join('\n')
  const epg=names.map((n,i)=>[String(i),n])
@@ -56,7 +57,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  HTMLMediaElement.prototype.play=function(){setTimeout(()=>window.TV.hideSplash(),5);return Promise.resolve()}
  HTMLMediaElement.prototype.load=function(){}
  Object.defineProperty(HTMLMediaElement.prototype,'src',{get(){return this.dataset.src},set(s){this.dataset.src=s}})
- },{descriptions:!!process.env.DESCRIPTIONS,skin:process.env.SKIN||'MX_Titanium_C',reserve:!!process.env.RESERVE,category:!!process.env.CATEGORY,colors:Number(process.env.COLORS||0),scale:Number(process.env.SCALE||3),setup:!!process.env.SETUP,edem:process.env.EDEM?require("fs").readFileSync("app/edem1.txt","base64"):null})
+ },{classic:!!process.env.CLASSIC,descriptions:!!process.env.DESCRIPTIONS,skin:process.env.CLASSIC?'OttPlay Classic':process.env.SKIN||'MX_Titanium_C',reserve:!!process.env.RESERVE,category:!!process.env.CATEGORY,colors:process.env.CLASSIC?undefined:Number(process.env.COLORS||0),scale:Number(process.env.SCALE||3),setup:!!process.env.SETUP,edem:process.env.EDEM?require("fs").readFileSync("app/edem1.txt","base64"):null})
  const hit=async(...keys)=>{for(const k of keys)await page.keyboard.press(k);await page.waitForTimeout(70)}
  const button=async code=>{await page.evaluate(k=>TV.key(k,false),code);await page.waitForTimeout(100)}
  const state=()=>page.evaluate(()=>TV.status)
@@ -83,6 +84,56 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  for(let i=0;i<30&&!(await state()).events;i++)await page.waitForTimeout(100)
  await hit('Enter');await page.waitForTimeout(600)
  console.log(await state())
+ if(process.env.CLASSIC){
+  await check('ChannelSelection')
+  assert.equal((await state()).skin,'OttPlay Classic')
+  assert.equal((await state()).rows,25)
+  const bounds=()=>page.evaluate(()=>{
+   const {x,y,width,height}=TV.video.getBoundingClientRect()
+   return [x,y,width,height].map(Math.round)
+  })
+  assert.deepEqual(await bounds(),[15,93,768,432])
+  assert.equal(await page.evaluate(()=>TV.find(900,110)),0)
+  assert.equal(await page.evaluate(()=>TV.find(900,957)),24)
+  await snap('list')
+  await hit('ArrowUp')
+  assert.equal((await state()).i,39)
+  assert.equal(await page.evaluate(()=>TV.find(900,110)),25)
+  await hit('ArrowDown','2');await check('EventView')
+  await hit('Escape');await button(403);await check('EPGSelection')
+  await snap('guide')
+  await hit('2');await check('EventView')
+  await hit('Escape','3');await check('ChannelSelection')
+  await page.mouse.click(100,1026);await page.waitForTimeout(100);await check('EPGSelection')
+  await hit('3','0');await check('ChoiceBox')
+  await hit('0');await check('ChannelSelection')
+  await button(406);await check('ChoiceBox')
+  assert.equal((await state()).rows,25)
+  await hit('Escape','Escape');await check('')
+  await button(457);assert((await state()).bar)
+  await snap('info')
+  const gallery=async()=>{
+   await button(458);await check('Menu')
+   await hit('ArrowUp','ArrowUp','ArrowUp','ArrowUp','Enter');await check('SkinSelector')
+  }
+  await gallery()
+  await page.waitForFunction(()=>!!TV.image('OttPlay Classic/prev.png'))
+  await hit('ArrowUp','Enter')
+  assert.notEqual((await state()).skin,'OttPlay Classic')
+  await gallery()
+  await hit('ArrowDown','Enter')
+  assert.equal((await state()).skin,'OttPlay Classic')
+  await page.evaluate(()=>{TV.prefs.o_digits=0;TV.prefs.o_font=6;TV.prefs.o_side=1;TV.save()})
+  await page.reload();await page.waitForTimeout(550);await hit('Enter')
+  await check('ChannelSelection')
+  assert.equal((await state()).rows,19)
+  await page.waitForFunction(()=>Math.round(TV.video.getBoundingClientRect().x)===1137)
+  assert.deepEqual(await bounds(),[1137,93,768,432])
+  await button(405);await check('ChoiceBox')
+  await snap('actions')
+  await hit('Escape');await check('ChannelSelection')
+  assert.deepEqual(errors,[]);console.log('OK: OttPlay Classic, pages, EPG, shortcuts, pointer and mirrored preview');return
+ }
  if(process.env.DESCRIPTIONS){
   await check('ChannelSelection')
   await page.evaluate(()=>{
@@ -485,7 +536,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    }
    return {n,sizes,miss}
   })
-  console.log(summary);assert.equal(summary.n,280);assert.deepEqual(summary.miss,[]);assert.deepEqual(errors,[]);return
+  console.log(summary);assert.equal(summary.n,41*7);assert.deepEqual(summary.miss,[]);assert.deepEqual(errors,[]);return
  }
  await snap('list')
  await page.keyboard.down('ArrowDown')
