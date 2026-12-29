@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<skin>
+    <output id="0"><resolution xres="1920" yres="1080" bpp="32"/></output>
+    <fonts>
+        <font name="Regular" filename="Roboto-Regular.ttf"/>
+        <font name="Bold" filename="Roboto-Bold.ttf"/>
+        <font name="Symbols" filename="DejaVuSans.ttf"/>
+        <font name="Display" filename="LiberationSerif-Regular.ttf"/>
+    </fonts>
+    <colors>
+        <color name="ListboxSelectedBackground" value="#533c24"/>
+        <color name="ListboxSelectedForeground" value="#f4c18b"/>
+    </colors>
+    <!-- Preload the same raster layers as ordinary XML skins. -->
+    <screen name="ChannelSelection">
+        <ePixmap pixmap="Premiere/focus.webp"/>
+        <ePixmap pixmap="Premiere/live.webp"/>
+        <ePixmap pixmap="Premiere/veil.webp"/>
+        <ePixmap pixmap="Premiere/archive.webp"/>
+        <ePixmap pixmap="Premiere/archive-on.webp"/>
+        <ePixmap pixmap="Premiere/signal.webp"/>
+        <ePixmap pixmap="Premiere/back.webp"/>
+    </screen>
+</skin>

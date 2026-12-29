@@ -1,7 +1,7 @@
 package ru.e2tv
 import kotlin.math.*
 class SkinStore {
-    fun names()=(TV.skins as Array<String>).toList()
+    fun names()=Studio.ordered((TV.skins as Array<String>).toList(), DEF_SKIN)
     fun bitmap(path:String):Bitmap?=ru.e2tv.bitmap(TV.image(path))
     fun face(name:String,base:String):Typeface=Typeface(TV.face(name,base))
     fun tree(path:String):Node? {
@@ -63,6 +63,7 @@ open class Paint(flags:Int=0){
     enum class Cap{ROUND}
     var style=Style.FILL
     var color=Color.BLACK
+    var alpha=255
     var strokeWidth=1f
     var strokeCap:Cap?=null
     var shader:LinearGradient?=null
@@ -116,8 +117,10 @@ class Canvas(val current:Scr?){
     fun drawBitmap(b:Bitmap,x:Float,y:Float,p:Paint){ctx.drawImage(b.img,x,y)}
     fun drawBitmap(b:Bitmap,s:Rect?,r:Rect,p:Paint)=drawBitmap(b,s,RectF(r),p)
     fun drawBitmap(b:Bitmap,s:Rect?,r:RectF,p:Paint){
+        if(p.alpha!=255){ctx.save();ctx.globalAlpha=(ctx.globalAlpha as Double)*p.alpha/255.0}
         if(s==null)ctx.drawImage(b.img,r.left,r.top,r.width(),r.height())
         else ctx.drawImage(b.img,s.left,s.top,s.width(),s.height(),r.left,r.top,r.width(),r.height())
+        if(p.alpha!=255)ctx.restore()
     }
     fun drawRect(r:Rect,p:Paint)=drawRect(RectF(r),p)
     fun drawRect(r:RectF,p:Paint)=drawRoundRect(r,0f,0f,p)

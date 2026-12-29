@@ -106,7 +106,17 @@ var TV=(function(){
   direction=0;clearTimeout(tail)
   if(T.fast){T.fast=false;T.repaint()}
  }
- function release(){endScroll();clearTimeout(hold);hold=0;held=false}
+ let horizontal=null
+ function cancelArrow(){
+  if(horizontal)clearTimeout(horizontal.timer)
+  horizontal=null
+ }
+ function release(){endScroll();clearTimeout(hold);hold=0;held=false;cancelArrow()}
+ function holdArrow(press){
+  if(press!==horizontal||press.used)return
+  press.used=true
+  if(dialog.hidden&&T.gridTarget()===press.screen)T.key(press.code,true)
+ }
  function listArrow(e,k){
   const t=e.timeStamp||performance.now()
   if(direction!==k||!e.repeat){
@@ -139,6 +149,19 @@ var TV=(function(){
   if(!dialog.hidden){if(e.keyCode===461||e.keyCode===27){e.preventDefault();cancel()}return}
   if(!T.key||handled.indexOf(k)<0&&(k<48||k>57))return
   e.preventDefault()
+  if(horizontal&&horizontal.code!==k)cancelArrow()
+  if(k===37||k===39){
+   // Swallow repeats even when the hold has already opened a different window.
+   if(horizontal)return
+   const screen=T.gridTarget&&T.gridTarget()
+   if(screen){
+    if(!e.repeat){
+     const press=horizontal={screen,code:k,start:performance.now(),used:false}
+     press.timer=setTimeout(()=>holdArrow(press),500)
+    }
+    return
+   }
+  }
   if(e.repeat&&mediaKeys.indexOf(k)>=0)return
   if((k===38||k===40)&&T.status&&(T.status.screen==='ChannelSelection'||T.status.screen==='EPGSelection')){
    listArrow(e,k);return
@@ -149,6 +172,14 @@ var TV=(function(){
   }else T.key(k,false)
  }
  document.onkeyup=function(e){
+  if(horizontal&&e.keyCode===horizontal.code){
+   e.preventDefault()
+   const press=horizontal
+   if(performance.now()-press.start>=500)holdArrow(press)
+   cancelArrow()
+   if(!press.used&&dialog.hidden&&T.gridTarget()===press.screen)T.key(press.code,false)
+   return
+  }
   if(e.keyCode===direction)endScroll()
   if(e.keyCode===13&&hold){e.preventDefault();const short=!held;release();if(short&&dialog.hidden)T.key(13,false)}
  }

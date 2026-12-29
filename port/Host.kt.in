@@ -44,10 +44,18 @@ class Host:Core.Host, Session {
         }
         TV.invalidate={osd.invalidate()}
         TV.resize={placeVideo()}
+        TV.gridTarget={
+            if (osd.design?.tiled==true) nav.keyTarget?.takeIf { it.channels } else null
+        }
         TV.key={code:Int,held:Boolean->
             lastKey=now
             TV.hideSplash()
-            if(held){longOk();true}else press(code)
+            when {
+                !held -> press(code)
+                code == 37 -> press(KeyEvent.KEYCODE_PROG_BLUE)
+                code == 39 -> press(KeyEvent.KEYCODE_GUIDE)
+                else -> {longOk();true}
+            }
         }
         TV.mouse={what:String,i:Int->
             lastKey=now

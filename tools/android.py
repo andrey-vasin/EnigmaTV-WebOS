@@ -186,6 +186,12 @@ classicSkin=required(classicSkin,'    private fun hit(c: Canvas, scr: Scr, r: Re
         if (index == -1) c.bar(r) else c.hit(scr,r,index)
     }''')
 write('ClassicSkin',classicSkin)
+write('StudioLayout',current('StudioLayout'))
+write('StudioSkin',required(current('StudioSkin'),
+    '    private fun hit(c: Canvas, scr: Scr, r: Rect, index: Int) {}',
+    '''    private fun hit(c: Canvas, scr: Scr, r: Rect, index: Int) {
+        if (index == -1) c.bar(r) else c.hit(scr,r,index)
+    }'''))
 write('DescriptionScroll',current('DescriptionScroll'))
 s=read('Osd').replace('ctx: Context, ','').replace(': View(ctx)',': View()')
 s=s.replace(' || this is PinScreen','').replace('        if (scr is PinScreen) return pin(c, scr)','')
@@ -213,6 +219,15 @@ s=s.replace('    private fun listbox(c:',"""    private var rapid=false
         if(!scr.channels && !scr.guide)return false
         painter.beginFrame()
         descriptions.beginFrame()
+        if (design != null) {
+            if (scr.guide || look.dark != 0) return false
+            c.save()
+            try {
+                c.scale(width/skin.width.toFloat(),height/skin.height.toFloat())
+                studio.rows(c,scr,geometry(scr),now,true)
+            } finally { c.restore() }
+            return true
+        }
         if (classicMode) {
             c.save()
             try {

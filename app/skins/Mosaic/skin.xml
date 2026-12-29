@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<skin>
+    <output id="0"><resolution xres="1920" yres="1080" bpp="32"/></output>
+    <fonts>
+        <font name="Regular" filename="Roboto-Regular.ttf"/>
+        <font name="Bold" filename="Roboto-Bold.ttf"/>
+        <font name="Symbols" filename="DejaVuSans.ttf"/>
+    </fonts>
+    <colors>
+        <color name="ListboxSelectedBackground" value="#164072"/>
+        <color name="ListboxSelectedForeground" value="#85e7ff"/>
+    </colors>
+    <!-- Preload the same raster layers as ordinary XML skins. -->
+    <screen name="ChannelSelection">
+        <ePixmap pixmap="Mosaic/background.webp"/>
+        <ePixmap pixmap="Mosaic/focus.webp"/>
+        <ePixmap pixmap="Mosaic/live.webp"/>
+        <ePixmap pixmap="Mosaic/tile0.webp"/>
+        <ePixmap pixmap="Mosaic/tile1.webp"/>
+        <ePixmap pixmap="Mosaic/tile10.webp"/>
+        <ePixmap pixmap="Mosaic/tile11.webp"/>
+        <ePixmap pixmap="Mosaic/tile12.webp"/>
+        <ePixmap pixmap="Mosaic/tile13.webp"/>
+        <ePixmap pixmap="Mosaic/tile14.webp"/>
+        <ePixmap pixmap="Mosaic/tile2.webp"/>
+        <ePixmap pixmap="Mosaic/tile3.webp"/>
+        <ePixmap pixmap="Mosaic/tile4.webp"/>
+        <ePixmap pixmap="Mosaic/tile5.webp"/>
+        <ePixmap pixmap="Mosaic/tile6.webp"/>
+        <ePixmap pixmap="Mosaic/tile7.webp"/>
+        <ePixmap pixmap="Mosaic/tile8.webp"/>
+        <ePixmap pixmap="Mosaic/tile9.webp"/>
+        <ePixmap pixmap="Mosaic/archive.webp"/>
+        <ePixmap pixmap="Mosaic/archive-on.webp"/>
+        <ePixmap pixmap="Mosaic/signal.webp"/>
+        <ePixmap pixmap="Mosaic/back.webp"/>
+        <ePixmap pixmap="Mosaic/arrows.webp"/>
+        <ePixmap pixmap="Mosaic/guide.webp"/>
+    </screen>
+</skin>

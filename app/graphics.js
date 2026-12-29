@@ -141,13 +141,15 @@ T.color=function(c){if(colors.has(c))return colors.get(c);const v='rgba('+((c>>>
 T.text=function(s,x,y,n,z,c,b){font(n,z,b);ctx.fillStyle=T.color(c);ctx.fillText(s,x,y)}
 T.gradient=function(x,y,r,b,c,d){let g=ctx.createLinearGradient(x,y,r,b);g.addColorStop(0,T.color(c));g.addColorStop(1,T.color(d));return g}
 T.rect=function(x,y,w,h,r,fill,clear,stroke){
- if(clear){ctx.clearRect(x,y,w,h);return}
  if(w<=0||h<=0)return
+ if(clear&&!r){ctx.clearRect(x,y,w,h);return}
+ if(clear){ctx.save();ctx.globalCompositeOperation='destination-out';fill='#000'}
  if(stroke){ctx.lineWidth=stroke;ctx.strokeStyle=fill}else ctx.fillStyle=fill
  if(!r){if(stroke)ctx.strokeRect(x,y,w,h);else ctx.fillRect(x,y,w,h);return}
  r=Math.min(w/2,h/2,r)
  ctx.beginPath();ctx.moveTo(x+r,y)
  ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r)
  ctx.closePath();if(stroke)ctx.stroke();else ctx.fill()
+ if(clear)ctx.restore()
 }
 })(TV)

@@ -13,7 +13,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   const code=require('fs').readFileSync(p,'utf8')+'\n;const startGuide=TV.guide;TV.guide=(u,w,f,d,e)=>startGuide(u,w,f,g=>{TV.db=g;d(g)},e)'
   return route.fulfill({body:code,contentType:'text/javascript'})
  }
- if((process.env.MATRIX||process.env.LEGEND||process.env.DESCRIPTIONS)&&u.host==='test.invalid'&&u.pathname==='/runtime/enigma.js'){
+ if((process.env.STUDIO||process.env.MATRIX||process.env.LEGEND||process.env.DESCRIPTIONS)&&u.host==='test.invalid'&&u.pathname==='/runtime/enigma.js'){
   const code=require('fs').readFileSync(p,'utf8').replace('(new Host()).','(TV.host=new Host()).')
   const body=process.env.DESCRIPTIONS?code.replace('performance.now()', 'window.descriptionTime'):code
   return route.fulfill({body,contentType:'text/javascript'})
@@ -57,7 +57,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  HTMLMediaElement.prototype.play=function(){setTimeout(()=>window.TV.hideSplash(),5);return Promise.resolve()}
  HTMLMediaElement.prototype.load=function(){}
  Object.defineProperty(HTMLMediaElement.prototype,'src',{get(){return this.dataset.src},set(s){this.dataset.src=s}})
- },{classic:!!process.env.CLASSIC,descriptions:!!process.env.DESCRIPTIONS,skin:process.env.CLASSIC?'OttPlay Classic':process.env.SKIN||'MX_Titanium_C',reserve:!!process.env.RESERVE,category:!!process.env.CATEGORY,colors:process.env.CLASSIC?undefined:Number(process.env.COLORS||0),scale:Number(process.env.SCALE||3),setup:!!process.env.SETUP,edem:process.env.EDEM?require("fs").readFileSync("app/edem1.txt","base64"):null})
+ },{classic:!!(process.env.CLASSIC||process.env.STUDIO),descriptions:!!process.env.DESCRIPTIONS,skin:process.env.CLASSIC?'OttPlay Classic':process.env.SKIN||'MX_Titanium_C',reserve:!!process.env.RESERVE,category:!!process.env.CATEGORY,colors:process.env.CLASSIC?undefined:Number(process.env.COLORS||0),scale:Number(process.env.SCALE||3),setup:!!process.env.SETUP,edem:process.env.EDEM?require("fs").readFileSync("app/edem1.txt","base64"):null})
  const hit=async(...keys)=>{for(const k of keys)await page.keyboard.press(k);await page.waitForTimeout(70)}
  const button=async code=>{await page.evaluate(k=>TV.key(k,false),code);await page.waitForTimeout(100)}
  const state=()=>page.evaluate(()=>TV.status)
@@ -84,6 +84,151 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  for(let i=0;i<30&&!(await state()).events;i++)await page.waitForTimeout(100)
  await hit('Enter');await page.waitForTimeout(600)
  console.log(await state())
+ if(process.env.STUDIO){
+  const capture=async (name,screen)=>{
+   if(process.env.VIS)await page.screenshot({path:path.join(process.env.VIS,'TV-'+name+'-'+screen+'.png')})
+  }
+  const opts=async(name,values)=>page.evaluate(async({name,values})=>{
+    const h=TV.host,fn=key=>Object.getOwnPropertyNames(Object.getPrototypeOf(h)).find(k=>k.startsWith(key+'_'))
+    const draw=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r())))
+    if(name!==TV.status.skin){
+     TV.prefs.skin=name
+     if(!h[fn('loadSkin')](name))throw Error(name)
+    }
+    Object.assign(TV.prefs,values)
+    h[fn('applyOptions')]();TV.repaint()
+    await draw();await document.fonts.ready;await draw()
+    return TV.status
+  },{name,values})
+  await page.evaluate(()=>{
+   const video=TV.video
+   video.style.background='linear-gradient(160deg,#32447a,#d59166 47%,#223444 52%,#152634)'
+   const original=TV.draw
+   TV.draw=function(){TV.drawn=[];original()}
+   const render=TV.text
+   TV.text=function(s,x,y,n,z,c,b){
+    render(s,x,y,n,z,c,b)
+    // The warm-up pass draws the hidden channel page at 1/255 opacity.
+    if(TV.ctx.globalAlpha<.01)return
+    const pos=TV.ctx.getTransform()
+    x+=pos.e;y+=pos.f
+    const m=TV.ctx.measureText(s)
+    TV.drawn.push([s,x,y-m.actualBoundingBoxAscent,x+m.width,y+m.actualBoundingBoxDescent])
+   }
+  })
+  const inspect=async(tag)=>{
+   const issues=await page.evaluate(()=>{
+    const problems=[]
+    for(const [i,a] of TV.drawn.entries()){
+     if(!a[0].trim())continue
+     if(a[1]<-1||a[2]<-1||a[3]>1921||a[4]>1081)problems.push('outside '+a[0])
+     for(const b of TV.drawn.slice(i+1)){
+      const dx=Math.min(a[3],b[3])-Math.max(a[1],b[1]),dy=Math.min(a[4],b[4])-Math.max(a[2],b[2])
+      if(dx>3&&dy>3&&b[0].trim())problems.push(a[0].slice(0,20)+' + '+b[0].slice(0,20))
+     }
+    }
+    return problems
+   })
+   if(issues.length){console.log(tag,issues.slice(0,4));failures+=issues.length}
+  }
+  if ((await state()).skin==='MX_Titanium_C'){
+   await hit('Escape','m','ArrowUp','ArrowUp','ArrowUp','ArrowUp','Enter')
+   await check('SkinSelector')
+   const first=['MX_Titanium_C','Crystal','Premiere','Mosaic','Deck','OttPlay Classic']
+   for(const [index,name] of first.entries()){
+    if(index)await hit('ArrowDown')
+    await page.waitForFunction(path=>!!TV.image(path),name+'/prev.png')
+    assert.equal((await state()).i,index)
+    assert(await page.evaluate(text=>TV.drawn.some(row=>row[0]===text),name.replace(/_/g,' ')),name)
+   }
+   await hit('ArrowUp');await capture('Studio','gallery')
+   await hit('Escape')
+   if ((await state()).screen==='Menu')await hit('Escape')
+   if (!(await state()).screen)await hit('Enter')
+   await check('ChannelSelection')
+  }
+  let failures=0,frames=0
+  for(const name of ['Crystal','Premiere','Mosaic','Deck']){
+   const grid=name==='Mosaic'||name==='Deck'
+   const defaults={o_side:0,o_digits:0,o_colors:grid?0:1,o_gap:0,o_rows:0,o_font:3,o_noSmall:0,o_logos:2,o_arc:1,o_bar:1,o_num:1,o_prog:1,o_description:1}
+   const status=await opts(name,defaults)
+   assert.equal(status.rows,{Crystal:14,Premiere:8,Mosaic:12,Deck:15}[name])
+   await page.waitForTimeout(300)
+   await capture(name,'channels')
+   if(grid){
+    const original=(await state()).i
+    await hit('ArrowRight')
+    assert.equal((await state()).i,original+(name==='Mosaic'?4:3))
+    await hit('ArrowLeft')
+    assert.equal((await state()).i,original)
+    for(const [label,screen] of [['Категории','ChoiceBox'],['Архив','EPGSelection'],['Действия','ChoiceBox']]){
+     const pos=await page.evaluate(l=>TV.drawn.find(t=>t[0]===l&&t[2]>970),label)
+     assert(pos,label)
+     await page.mouse.click(pos[1]+6,pos[2]+6)
+     await page.waitForTimeout(100);await check(screen)
+     await hit('Escape');await check('ChannelSelection')
+    }
+    if(name==='Deck'){
+     const badge=await page.evaluate(()=>TV.drawn.find(t=>t[0]==='Архив'&&t[2]<350))
+     assert(badge)
+     await page.mouse.click(badge[1]+6,badge[2]+6)
+     await page.waitForTimeout(100);await check('EPGSelection')
+     await hit('Escape');await check('ChannelSelection')
+    }
+    for(const [arrow,screen] of [['ArrowLeft','ChoiceBox'],['ArrowRight','EPGSelection']]){
+     await page.keyboard.down(arrow);await page.waitForTimeout(575)
+     await check(screen)
+     await page.keyboard.down(arrow);await page.keyboard.up(arrow)
+     await check(screen);await hit('Escape');await check('ChannelSelection')
+     assert.equal((await state()).i,original)
+    }
+    await page.keyboard.down('ArrowLeft')
+    await page.evaluate(()=>window.dispatchEvent(new Event('blur')))
+    await page.keyboard.up('ArrowLeft')
+    assert.equal((await state()).i,original)
+   }
+   for(let scale=0;scale<7;scale++){
+    for(let mode=0;mode<4;mode++){
+     const flags={o_font:scale,o_digits:mode&1,o_colors:mode>>1,o_side:mode===3?2:0}
+     await opts(name,flags)
+     await inspect([name,'list',scale,mode]);frames++
+     const labels=await page.evaluate(()=>TV.drawn.map(row=>row[0]))
+     if(grid)for(const label of ['←','→','Категории','Архив','Удерживайте'])assert(labels.includes(label),label)
+    }
+    if(scale===0||scale===6)await capture(name,'list'+scale)
+   }
+   await opts(name,defaults)
+   await button(85);await check('EPGSelection');await capture(name,'guide')
+   for(let i=0;i<7;i++){
+    await opts(name,{o_font:i,o_side:i%2})
+    await inspect([name,'guide',i]);frames++
+   }
+   await hit('Escape','Escape');await check('')
+   await button(457);assert((await state()).bar)
+   for(let i=0;i<7;i++){
+    await opts(name,{o_font:i})
+    await inspect([name,'bar',i]);frames++
+    if(i===3||i===6)await capture(name,'bar'+i)
+   }
+   await hit('Enter');await check('ChannelSelection')
+   for(const rows of [1,12]){
+    await opts(name,{o_rows:rows,o_gap:5,o_font:6,o_noSmall:1,o_logos:0,o_bar:0,o_prog:0,o_num:0,o_arc:0,o_description:0})
+    await inspect([name,'custom',rows]);frames++
+    const cells=await page.evaluate(()=>{
+     const ids=new Set()
+     for(let y=10;y<TV.height;y+=6)for(let x=10;x<TV.width;x+=60){
+      const index=TV.find(x,y)
+      if(index>=0)ids.add(index)
+     }
+     return ids.size
+    })
+    assert.equal(cells,Math.min((await state()).rows,40),name+' custom rows')
+   }
+   await opts(name,defaults)
+  }
+  console.log({frames,failures})
+  assert.equal(failures,0);assert.deepEqual(errors,[]);return
+ }
  if(process.env.CLASSIC){
   await check('ChannelSelection')
   assert.equal((await state()).skin,'OttPlay Classic')
@@ -390,10 +535,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    const original=TV.hit,overlaps=[],missing=[]
    let samples=0
    function bounds(){
-    let box
-    TV.hit=function(i,x,y,w,h){if(i===0)box=[x,x+w];original(i,x,y,w,h)}
+    const boxes=[]
+    TV.hit=function(i,x,y,w,h){if(i>=0)boxes.push([x,x+w,y,y+h]);original(i,x,y,w,h)}
     try{TV.draw()}finally{TV.hit=original}
-    return box
+    return boxes
    }
    for(const name of TV.skins){
     if(!h[fn('loadSkin')](name))throw Error(name)
@@ -402,8 +547,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
      h[fn('applyOptions')]()
      const list=bounds()
      TV.key(48,false);const help=bounds();TV.key(48,false)
-     if(!list||!help)missing.push([name,side,scale])
-     else if(Math.min(list[1],help[1])-Math.max(list[0],help[0])>1)overlaps.push([name,side,scale,list,help])
+     if(!list.length||!help.length)missing.push([name,side,scale])
+     else if(list.some(a=>help.some(b=>Math.min(a[1],b[1])-Math.max(a[0],b[0])>1&&
+       Math.min(a[3],b[3])-Math.max(a[2],b[2])>1)))overlaps.push([name,side,scale])
      samples++
     }
     await new Promise(r=>requestAnimationFrame(r))
@@ -536,7 +682,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    }
    return {n,sizes,miss}
   })
-  console.log(summary);assert.equal(summary.n,41*7);assert.deepEqual(summary.miss,[]);assert.deepEqual(errors,[]);return
+  console.log(summary);assert.equal(summary.n,45*7);assert.deepEqual(summary.miss,[]);assert.deepEqual(errors,[]);return
  }
  await snap('list')
  await page.keyboard.down('ArrowDown')
