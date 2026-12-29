@@ -42,7 +42,7 @@ function programmeReader(stream,emit,done,now,stamp,sax,reserve){
   };
   parser.write(header+'</tv>').close()
  }
- function fail(){if(!broken){broken=true;stream.destroy();done('XMLTV')}}
+ function fail(){if(!broken){broken=true;done('XMLTV')}}
  function read(b){
   if(broken||complete)return;
   s+=b;

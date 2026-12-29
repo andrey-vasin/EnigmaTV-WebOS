@@ -32,7 +32,7 @@ function xmlGuide(stream,emit,done,now){
   if(n==='channel')channel='';
   if(n==='programme'){if(event&&event[3])emit(event);event=null}
  });
- parser.on('error',()=>{stream.destroy();done('XMLTV')});
+ parser.on('error',()=>done('XMLTV'));
  parser.on('end',()=>done());stream.pipe(parser);
 }
 function download(p,emit,done){
@@ -122,7 +122,18 @@ function portal(p,emit,done){
 function transfer(p,emit,done,auth){
  const reserve=p.guide&&p.url==='https://iptvx.one/EPG_NOARCH';
  let closed=false,req,body,read=0;
- function finish(err){if(!closed){closed=true;clearTimeout(timer);if(err){if(req)req.destroy();if(body)body.destroy()}done(err)}}
+ function finish(err){
+  if(closed)return;
+  closed=true;clearTimeout(timer);
+  if(err){
+   if(req)req.destroy();
+   // Node 0.12's Gunzip has no destroy(). The transfer owns cleanup,
+   // including XML failures in both readers.
+   if(body&&typeof body.destroy==='function')body.destroy();
+   else if(body&&typeof body.pause==='function')body.pause()
+  }
+  done(err)
+ }
  const timer=setTimeout(()=>finish('timeout'),p.guide?900000:180000);
  function get(uri,left){
   try{
@@ -143,7 +154,10 @@ function transfer(p,emit,done,auth){
      try{return get(url.resolve(uri,res.headers.location),left-1)}catch(e){return finish('URL')}
     }
     if(res.statusCode!==200){res.resume();return finish('HTTP '+res.statusCode)}
-    res.on('error',()=>finish('network'));res.on('aborted',()=>finish('network'));
+    res.on('error',()=>finish('network'));
+    // On webOS 4 the socket may close while a complete HTTP response
+    // is still draining into Gunzip. Let the reader consume its tail.
+    res.on('aborted',()=>{if(!res.complete)finish('network')});
     res.once('readable',()=>{
      const first=res.read(2);
      if(!first)return finish('empty');
