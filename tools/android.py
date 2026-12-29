@@ -75,7 +75,7 @@ for n in ('ChannelWindows','GuideWindows','Controls','Core','Options','Reminders
         s=required(s,'putString("last", c.key)','putString("last", c.ref)')
         s=required(s,'apply { epgId = s("epg") }','apply { epgId = s("epg"); ref = prefs.getString("last", key) ?: key }')
     if n=='Options':
-        s=re.sub(r'^ +Opt\("(?:smooth|decoder|buffer|timezone|height|bitrate)",.*\n','',s,flags=re.M)
+        s=re.sub(r'^ +Opt\("(?:afr|afrRate|smooth|decoder|buffer|timezone|height|bitrate)",.*\n','',s,flags=re.M)
     if n=='GuideWindows':
         s=s.replace('    private val time = nav.osd.displayTime','').replace('time.hm(', 'hm(').replace('time.day(', 'day(')
         s=s.replace('if (ev.isEmpty()) nav.say','if (ev.isEmpty() && TV.guideBusy()!=true) nav.say',1)

@@ -14,7 +14,7 @@ fun tr(label:String)=label
 fun day(t:Long)=TV.date(t.toDouble()*1000,"EE dd.MM").toString().replaceFirstChar { it.uppercase() }
 fun hm(t:Long)=TV.date(t.toDouble()*1000,"HH:mm").toString()
 fun <K,V> MutableMap<K,V>.putFirst(k:K,v:V){if(!containsKey(k))put(k,v)}
-object BuildVersion { const val NAME="1.1.0" }
+object BuildVersion { const val NAME="1.1.1" }
 object Log {
     fun i(tag:String,msg:String){}
     fun w(tag:String,msg:String,x:Throwable?=null){TV.problem("warning",x?.message ?: msg)}

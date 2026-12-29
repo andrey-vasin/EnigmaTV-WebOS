@@ -1,5 +1,9 @@
 # Что нового в Enigma TV для LG webOS
 
+## 1.1.1
+
+- В меню «Сменить скин» у Crystal, Premiere, Mosaic, Deck и OttPlay Classic теперь видна нижняя плашка с информацией об эфире. На превью Mosaic и Deck каналы идут слева направо.
+
 ## [1.1.0](https://github.com/andrey-vasin/EnigmaTV-WebOS/releases/tag/v1.1.0) · 29 декабря 2026
 
 [Скачать IPK 1.1.0](https://github.com/andrey-vasin/EnigmaTV-WebOS/releases/download/v1.1.0/ru.e2tv.webos_1.1.0_all.ipk) · [Изменения в коде с 1.0.0](https://github.com/andrey-vasin/EnigmaTV-WebOS/compare/v1.0.0...v1.1.0)
