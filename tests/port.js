@@ -2,9 +2,12 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('path')
 ;(async()=>{
  const testVideo=process.argv.includes('--menu-video')
+ const defaultFhd=!!process.env.DEFAULT_FHD
  const b=await chromium.launch({channel:'chrome',headless:true,args:testVideo?['--autoplay-policy=no-user-gesture-required']:[]})
  try{
  const page=await b.newPage({viewport:{width:1920,height:1080}})
+ // Keep the five-minute-old live programme on the current day even during a midnight run.
+ if(defaultFhd)await page.clock.setFixedTime(new Date(new Date().setHours(20,15,0,0)))
  const errors=[]
  let videoRequests=0
  const clip=testVideo&&require('node:child_process').execFileSync('ffmpeg',[
@@ -24,7 +27,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   const code=require('fs').readFileSync(p,'utf8')+'\n;const startGuide=TV.guide;TV.guide=(u,w,f,d,e)=>startGuide(u,w,f,g=>{TV.db=g;d(g)},e)'
   return route.fulfill({body:code,contentType:'text/javascript'})
  }
- if((process.env.STUDIO||process.env.MATRIX||process.env.LEGEND||process.env.DESCRIPTIONS)&&u.host==='test.invalid'&&u.pathname==='/runtime/enigma.js'){
+ if((defaultFhd||process.env.STUDIO||process.env.MATRIX||process.env.LEGEND||process.env.DESCRIPTIONS)&&u.host==='test.invalid'&&u.pathname==='/runtime/enigma.js'){
   const code=require('fs').readFileSync(p,'utf8').replace('(new Host()).','(TV.host=new Host()).')
   const body=process.env.DESCRIPTIONS?code.replace('performance.now()', 'window.descriptionTime'):code
   return route.fulfill({body,contentType:'text/javascript'})
@@ -36,9 +39,11 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  const t=Math.floor(Date.now()/1000),names=['Первый канал HD','Россия 1 HD','ТВ Центр HD','НТВ HD','Пятый канал','Матч ТВ HD','Домашний HD','СТС HD','РЕН ТВ HD','МУЗ-ТВ','ТНТ HD','Пятница! HD','ТВ-3 HD','Че!','Тестовый канал']
  if(classic)while(names.length<40)names.push('Канал '+(names.length+1))
  if(reserve)names[9]='РЕН ТВ +2'
- const list='#EXTM3U x-tvg-url="https://guide.invalid/epg"\n'+names.map((n,i)=>'#EXTINF:0 group-title="'+(category&&i===names.length-1?'Другие':'Общественные')+'" tvg-id="'+(reserve&&i===9?8:i)+'" tvg-rec="7",'+n+'\nhttps://video.invalid/'+i).join('\n')
+ const logo=skin==='Default-FHD'?'tvg-logo="https://test.invalid/icon.png" ':''
+ const list='#EXTM3U x-tvg-url="https://guide.invalid/epg"\n'+names.map((n,i)=>'#EXTINF:0 '+(i===0?logo:'')+'group-title="'+(category&&i===names.length-1?'Другие':'Общественные')+'" tvg-id="'+(reserve&&i===9?8:i)+'" tvg-rec="7",'+n+'\nhttps://video.invalid/'+i).join('\n')
  const epg=names.map((n,i)=>[String(i),n])
  names.forEach((n,i)=>epg.push([String(i),t-3900,t-300,'Вчера',''],[String(i),t-300,t+600,i===0?'Художественный фильм «Большое путешествие на север»':'Концерт','Описание передачи для проверки. Длинный текст, который должен переноситься по словам и не вылезать за края окна скина.'],[String(i),t+600,t+2400,'Время','Вечерние новости']))
+ if(classic&&skin==='Default-FHD')epg.push(['0',t-90000,t-86400,'Вчера вечером',''])
  if(studio)for(let i=1;i<=26;i++)epg.push(['0',t-3900-1800*i,t-3900-1800*(i-1),'Архив '+i,''])
  if(descriptions){
   window.descriptionTime=0
@@ -70,7 +75,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  HTMLMediaElement.prototype.play=function(){setTimeout(()=>window.TV.hideSplash(),5);return Promise.resolve()}
  HTMLMediaElement.prototype.load=function(){}
  Object.defineProperty(HTMLMediaElement.prototype,'src',{get(){return this.dataset.src},set(s){this.dataset.src=s}})
- },{testVideo,studio:!!process.env.STUDIO,classic:!!(process.env.CLASSIC||process.env.STUDIO),descriptions:!!process.env.DESCRIPTIONS,skin:testVideo?'Crystal':process.env.CLASSIC?'OttPlay Classic':process.env.SKIN||'MX_Titanium_C',reserve:!!process.env.RESERVE,category:!!process.env.CATEGORY,colors:process.env.CLASSIC?undefined:Number(process.env.COLORS||0),scale:Number(process.env.SCALE||3),setup:!!process.env.SETUP,edem:process.env.EDEM?require("fs").readFileSync("app/edem1.txt","base64"):null})
+ },{testVideo,studio:!!process.env.STUDIO,classic:!!(defaultFhd||process.env.CLASSIC||process.env.STUDIO),descriptions:!!process.env.DESCRIPTIONS,skin:testVideo?'Crystal':defaultFhd?'Default-FHD':process.env.CLASSIC?'OttPlay Classic':process.env.SKIN||'MX_Titanium_C',reserve:!!process.env.RESERVE,category:!!process.env.CATEGORY,colors:process.env.CLASSIC?undefined:Number(process.env.COLORS||0),scale:Number(process.env.SCALE||3),setup:!!process.env.SETUP,edem:process.env.EDEM?require("fs").readFileSync("app/edem1.txt","base64"):null})
  const hit=async(...keys)=>{for(const k of keys)await page.keyboard.press(k);await page.waitForTimeout(70)}
  const button=async code=>{await page.evaluate(k=>TV.key(k,false),code);await page.waitForTimeout(100)}
  const state=()=>page.evaluate(()=>TV.status)
@@ -82,7 +87,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   await page.waitForFunction(path=>!!TV.image(path),file)
   const result=await page.evaluate(async path=>{
    const img=TV.image(path),ctx=TV.ctx,draw=ctx.drawImage
-   const w=img.naturalWidth,h=img.naturalHeight,split=Math.floor(w*9/16)
+   // The original Default-FHD thumbnail has a 36px gap below its 518px channel list.
+   const w=img.naturalWidth,h=img.naturalHeight,split=path==='Default-FHD/prev.png'?518:Math.floor(w*9/16)
    if(h-split-12<w/10)return 'missing playback bar'
    let box
    ctx.drawImage=function(source,...args){
@@ -169,7 +175,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   console.log('OK: video playback continues during navigation with one media request')
   return
  }
- if(process.env.STUDIO){
+ if(defaultFhd||process.env.STUDIO){
   const capture=async (name,screen)=>{
    if(process.env.VIS)await page.screenshot({path:path.join(process.env.VIS,'TV-'+name+'-'+screen+'.png')})
   }
@@ -216,6 +222,140 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    })
    if(issues.length){console.log(tag,issues.slice(0,4));failures+=issues.length}
   }
+  let failures=0,frames=0
+  if(defaultFhd){
+   const name='Default-FHD'
+   assert.equal((await state()).skin,name)
+   const controls={o_font:3,o_digits:0,o_colors:1,o_side:0,o_gap:0,o_rows:0,o_noSmall:0,o_logos:2,o_arc:1,o_bar:1,o_num:1,o_prog:1,o_description:1}
+   const labels=()=>page.evaluate(()=>TV.drawn.map(row=>row[0]).join(' '))
+   const options=async(screen,scale,mode)=>{
+    await opts(name,{o_font:scale,o_digits:mode&1,o_colors:mode>>1})
+    await inspect([screen,scale,mode]);frames++
+    if(screen==='list'||screen==='guide'){
+     const title=await page.evaluate(()=>TV.drawn.filter(([s,x,y])=>x>=1350&&y<315).map(([s])=>s).join(' '))
+     assert.match(title,/Художественный фильм «Большое путешествие на север»/)
+    }
+    return labels()
+   }
+   await check('ChannelSelection')
+   assert.equal((await opts(name,controls)).rows,16)
+   await page.evaluate(()=>{
+    // Keep broadcast and logo data local while exercising the real badge and Picon renderers.
+    for(const [k,value] of Object.entries({videoWidth:1920,videoHeight:1080,readyState:4,paused:false}))
+     Object.defineProperty(TV.video,k,{value,configurable:true})
+    Object.assign(TV,{videoCodec:'H.264',audioCodec:'AAC',rate:1709,fps:25,channelCount:2})
+   })
+   await capture(name,'channels')
+   for(let scale=0;scale<7;scale++)for(let mode=0;mode<4;mode++){
+    const text=await options('list',scale,mode)
+    assert.match(text,mode&2?/Программа.*Действия.*Категории/:/держать/)
+    assert.match(text,/Описание передачи/)
+    const [percents,titles,rows]=await page.evaluate(()=>[
+     TV.drawn.filter(([s])=>/^\d+%$/.test(s)),
+     TV.drawn.filter(([s])=>s==='Концерт'),
+     TV.status.rows
+    ])
+    // Click targets, channel percentages and titles all use the same set of visible rows.
+    assert.equal(percents.length,rows)
+    assert.equal(titles.length,rows-1)
+    assert(titles.every(t=>Math.abs(t[1]-titles[0][1])<=1))
+    const ids=await page.evaluate(ps=>ps.map(p=>TV.find(p[1],(p[2]+p[4])/2)),percents)
+    assert.deepEqual(ids,Array.from({length:rows},(_,i)=>i))
+   }
+   await opts(name,{o_bar:0,o_description:0})
+   assert.doesNotMatch(await labels(),/\d+%|Описание передачи/)
+   await opts(name,{...controls,o_side:2})
+   assert.equal(await page.evaluate(()=>TV.find(1720,220)),0)
+   assert(await page.evaluate(()=>TV.drawn.some(([s,x])=>s.includes('Описание передачи')&&x<550)),'mirrored description')
+   // Only the dune-php layout uses left and right for groups and the programme guide.
+   for(let layout=0;layout<4;layout++)for(let mode=0;mode<4;mode++){
+    await opts(name,{...controls,o_font:6,o_listLR:layout,o_digits:mode&1,o_colors:mode>>1})
+    await inspect(['navigation',layout,mode]);frames++
+    const text=await labels()
+    if(mode&2)assert.match(text,/Программа.*Действия.*Категории/)
+    else if(layout===0)assert.match(text,/► Программа.*◄ Категории/)
+    else assert.doesNotMatch(text,/► Программа|◄ Категории/)
+   }
+   await opts(name,{...controls,o_listLR:0})
+   await button(403);await check('EPGSelection')
+   await capture(name,'guide')
+   for(let scale=0;scale<7;scale++)for(let mode=0;mode<4;mode++){
+    const text=await options('guide',scale,mode)
+    assert.doesNotMatch(text,/Напомнить/)
+    if(mode&2)assert.match(text,/По алфавиту.*Список каналов.*Категории/)
+    else assert.match(text,/ОК Смотреть.*◄ Каналы.*► Подробно/)
+   }
+   await hit('ArrowDown')
+   for(let mode=0;mode<4;mode++){
+    const text=await options('future',6,mode)
+    assert.match(text,mode&2?/Напомнить/:/держать ОК — напомнить/)
+   }
+   await hit('Escape','Escape');await check('')
+   await button(457);assert((await state()).bar)
+   for(let scale=0;scale<7;scale++)for(let mode=0;mode<4;mode++){
+    const text=await options('bar',scale,mode)
+    assert.match(text,/Первый канал HD/)
+    assert.match(text,/Время/)
+    for(const field of ['1,7 Мбит','1920×1080','H.264','AAC'])assert(text.includes(field),field+' missing from '+text)
+    if(mode&2)assert.match(text,/Программа.*Записи канала.*Меню.*Категории/)
+    else assert.doesNotMatch(text,/Записи канала/)
+    if(mode===3&&[0,3,6].includes(scale))await capture(name,'bar'+scale)
+   }
+   await opts(name,{...controls,o_red:13,o_green:0})
+   assert.match(await labels(),/Субтитры/)
+   assert.doesNotMatch(await labels(),/Записи канала/)
+   // The pause key on a live channel with catch-up displays both archive and pause indicators.
+   await opts(name,{...controls,o_font:6,o_red:7,o_green:8})
+   await button(19)
+   assert((await state()).archive)
+   const ultraHD=rate=>page.evaluate(rate=>{
+    Object.defineProperty(TV.video,'videoWidth',{value:3840,configurable:true})
+    Object.defineProperty(TV.video,'videoHeight',{value:2160,configurable:true})
+    Object.assign(TV,{videoCodec:'HEVC',audioCodec:'E-AC3',rate,fps:50,channelCount:8})
+   },rate)
+   await ultraHD(88750)
+   for(let scale=0;scale<7;scale++)for(let mode=0;mode<4;mode++){
+    const text=await options('paused',scale,mode)
+    if(scale===6&&mode===3)await capture(name,'badges130')
+    if(scale===6&&mode===0)await capture(name,'compact130')
+    if(mode&2)assert.match(text,/Программа.*Записи канала.*Меню.*Категории/)
+    else if(mode&1)assert.match(text,/STOP \/ 8/)
+    else {
+     assert.doesNotMatch(text,/STOP|Записи канала/)
+     assert.match(text,/Меню → Прямой эфир/)
+    }
+    for(const field of ['Пауза','Запись','88,8 Мбит','3840×2160','HEVC','E-AC3','7.1'])assert(text.includes(field),field+' missing from '+text)
+   }
+   await opts(name,{o_colors:0,o_digits:0,hideMenu:['Вернуться в эфир (STOP / 8)']})
+   assert.doesNotMatch(await labels(),/Прямой эфир|STOP/)
+   await opts(name,{hideMenu:[]})
+   await hit('Escape','m');await check('Menu')
+   assert.match(await labels(),/Прямой эфир/)
+   await hit(...Array(9).fill('ArrowDown'),'Enter')
+   await check('');assert(!(await state()).archive)
+   await button(403);await check('EPGSelection')
+   await hit('ArrowUp','ArrowUp','Enter');await check('')
+   await button(19);assert((await state()).archive)
+   // A previous-day recording and three-digit bitrate need extra space.
+   // Keep the most important badges if a low priority codec no longer fits.
+   await ultraHD(120500)
+   for(let scale=0;scale<7;scale++)for(let mode=0;mode<4;mode++){
+    const text=await options('dated',scale,mode)
+    if(scale===6&&mode===3)await capture(name,'date130')
+    assert.match(text,/Запись .+\d\d\.\d\d/)
+    for(const field of ['Пауза','120,5 Мбит','3840×2160','7.1'])assert(text.includes(field),field+' missing from '+text)
+    if(scale<=3)assert.match(text,/HEVC E-AC3/)
+    if(text.includes('HEVC'))assert(text.includes('E-AC3'))
+   }
+   await button(413)
+   await hit('Escape','m','ArrowUp','ArrowUp','ArrowUp','ArrowUp','Enter')
+   await checkPreview(name)
+   await capture(name,'picker')
+   assert.equal(failures,0)
+   assert.deepEqual(errors,[])
+   console.log('OK: Default-FHD list, guide, bar, picker, 70-130%, four remote layouts, remapped buttons, frames',frames)
+   return
+  }
   if ((await state()).skin==='MX_Titanium_C'){
    await hit('Escape','m','ArrowUp','ArrowUp','ArrowUp','ArrowUp','Enter')
    await check('SkinSelector')
@@ -233,7 +373,6 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    if (!(await state()).screen)await hit('Enter')
    await check('ChannelSelection')
   }
-  let failures=0,frames=0
   for(const name of ['Crystal','Premiere','Mosaic','Deck']){
    const grid=name==='Mosaic'||name==='Deck'
    const defaults={o_side:0,o_digits:0,o_colors:grid?0:1,o_gap:0,o_rows:0,o_font:3,o_noSmall:0,o_logos:2,o_arc:1,o_bar:1,o_num:1,o_prog:1,o_description:1}
@@ -1016,7 +1155,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    }
    return {n,sizes,miss}
   })
-  console.log(summary);assert.equal(summary.n,45*7);assert.deepEqual(summary.miss,[]);assert.deepEqual(errors,[]);return
+  console.log(summary);assert.equal(summary.n,46*7);assert.deepEqual(summary.miss,[]);assert.deepEqual(errors,[]);return
  }
  await snap('list')
  await page.keyboard.down('ArrowDown')

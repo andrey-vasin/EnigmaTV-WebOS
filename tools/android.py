@@ -69,7 +69,13 @@ for n in ('ChannelWindows','GuideWindows','Controls','Core','Options','Reminders
         s=s.replace('a.start == ev.start && player.seekable','a.start == ev.start && t >= a.start + arcOffset && player.seekable')
         s=swap(s,'    fun back()','    fun toLive()',between(new,'    fun back()', '    fun toLive()'))
         s=s.replace('val i = v.indexOf(cur)', 'val i = if(v===lib.all)v.indexOf(cur) else lib.index(cur)')
-        s=required(s,'Назад / STOP / 8 — вернуться в эфир','STOP / 8 — вернуться в эфир')
+        # Use the same live and archive button labels as Android, including remapped keys.
+        bar='    private inner class Bar('
+        end='    fun showInfo(stay:'
+        sharedBar=between(new,bar,end)
+        if '"key_red"' not in sharedBar or 'opt.archiveHint(' not in sharedBar:
+            raise ValueError('Use the Android revision with Default-FHD playback actions (see BUILD.md)')
+        s=swap(s,bar,end,sharedBar)
         s=required(s,'val key = was?.key ?: prefs.getString("last", null)','val key = was?.ref ?: prefs.getString("last", null)')
         s=required(s,'lib.all.firstOrNull { it.key == key }', 'key?.let(lib::local)?.takeUnless(lib::locked)')
         s=required(s,'putString("last", c.key)','putString("last", c.ref)')
@@ -200,6 +206,16 @@ write('StudioSkin',required(current('StudioSkin'),
     }'''))
 write('DescriptionScroll',current('DescriptionScroll'))
 s=read('Osd').replace('ctx: Context, ','').replace(': View(ctx)',': View()')
+# Android's inline setup hint is for HDMI refresh-rate switching. The LG
+# setup adapter has no such setting, so preserve the original list geometry.
+if 'scr.text("inlineHelp")' in s:
+    s=swap(s,'            if (name == "description" && scr.text("inlineHelp")','            val auto = if (name in DESC)','')
+    s=required(s,', fitHelp: Boolean = false','')
+    s=swap(s,'        if (fitHelp &&','        if (auto != null)','')
+    s=swap(s,'    private fun setupHelp(', '    private fun listbox(', '')
+    s=swap(s,'        // Legacy XML skins without a description slot','        // Consistent row and text sizes','')
+    s=required(s,'if (inline == null) r else area','r')
+    s=swap(s,'        if (inline != null && help != null) setupHelp(', '        rowLight = lightAt(', '')
 s=s.replace(' || this is PinScreen','').replace('        if (scr is PinScreen) return pin(c, scr)','')
 s=swap(s,'    private fun pin(', '    private fun legend(', '')
 s=swap(s,'        if (session.protectedChannel(ch))', '        val nw = min(tp.measureText(ch.name)', '')
@@ -210,6 +226,9 @@ s=s.replace('tp.measureText(label,0,it)', 'tp.measureText(label.take(it))').repl
 s=s.replace('            val label = row.cols.first()', '            c.hit(scr,cell,i)\n            val label = row.cols.first()')
 s=swap(s,'    private val probeM','    private fun text(c: Canvas','''    private fun note(c: Canvas, drawn:String, full:String?, x:Float, base:Float, size:Float) {}
 ''')
+# Draw just the lines inside the measured clip. StaticLayout on webOS takes
+# the source offset and height, so clipped title lines need no canvas calls.
+s=required(s,'c.translate(0f, -top.toFloat()); sl.draw(c); c.restore()', 'sl.draw(c,top,h); c.restore()')
 s=s.replace('val sel = i == m.sel','c.hit(scr,rr,i)\n            val sel = i == m.sel')
 s=s.replace('init { setLayerType(LAYER_TYPE_NONE, null); if (Build.VERSION.SDK_INT >= 26) focusable = NOT_FOCUSABLE }','')
 s=s.replace("val win = l.win","val win = l.win\n        if(scr.bar)c.bar(win) else c.header(scr,win)")
