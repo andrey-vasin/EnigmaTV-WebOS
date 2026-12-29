@@ -32,13 +32,14 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  if(u.host==='test.invalid'&&p.startsWith(path.resolve('app')+path.sep))return route.fulfill({path:p})
  return route.abort()
  })
- await page.addInitScript(({skin,scale,setup,edem,colors,category,reserve,descriptions,classic,testVideo})=>{
+ await page.addInitScript(({skin,scale,setup,edem,colors,category,reserve,descriptions,classic,studio,testVideo})=>{
  const t=Math.floor(Date.now()/1000),names=['Первый канал HD','Россия 1 HD','ТВ Центр HD','НТВ HD','Пятый канал','Матч ТВ HD','Домашний HD','СТС HD','РЕН ТВ HD','МУЗ-ТВ','ТНТ HD','Пятница! HD','ТВ-3 HD','Че!','Тестовый канал']
  if(classic)while(names.length<40)names.push('Канал '+(names.length+1))
  if(reserve)names[9]='РЕН ТВ +2'
  const list='#EXTM3U x-tvg-url="https://guide.invalid/epg"\n'+names.map((n,i)=>'#EXTINF:0 group-title="'+(category&&i===names.length-1?'Другие':'Общественные')+'" tvg-id="'+(reserve&&i===9?8:i)+'" tvg-rec="7",'+n+'\nhttps://video.invalid/'+i).join('\n')
  const epg=names.map((n,i)=>[String(i),n])
  names.forEach((n,i)=>epg.push([String(i),t-3900,t-300,'Вчера',''],[String(i),t-300,t+600,i===0?'Художественный фильм «Большое путешествие на север»':'Концерт','Описание передачи для проверки. Длинный текст, который должен переноситься по словам и не вылезать за края окна скина.'],[String(i),t+600,t+2400,'Время','Вечерние новости']))
+ if(studio)for(let i=1;i<=26;i++)epg.push(['0',t-3900-1800*i,t-3900-1800*(i-1),'Архив '+i,''])
  if(descriptions){
   window.descriptionTime=0
   const lines=Array.from({length:36},(_,i)=>'Строка '+(i+1)).join('\n')
@@ -69,7 +70,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  HTMLMediaElement.prototype.play=function(){setTimeout(()=>window.TV.hideSplash(),5);return Promise.resolve()}
  HTMLMediaElement.prototype.load=function(){}
  Object.defineProperty(HTMLMediaElement.prototype,'src',{get(){return this.dataset.src},set(s){this.dataset.src=s}})
- },{testVideo,classic:!!(process.env.CLASSIC||process.env.STUDIO),descriptions:!!process.env.DESCRIPTIONS,skin:testVideo?'Crystal':process.env.CLASSIC?'OttPlay Classic':process.env.SKIN||'MX_Titanium_C',reserve:!!process.env.RESERVE,category:!!process.env.CATEGORY,colors:process.env.CLASSIC?undefined:Number(process.env.COLORS||0),scale:Number(process.env.SCALE||3),setup:!!process.env.SETUP,edem:process.env.EDEM?require("fs").readFileSync("app/edem1.txt","base64"):null})
+ },{testVideo,studio:!!process.env.STUDIO,classic:!!(process.env.CLASSIC||process.env.STUDIO),descriptions:!!process.env.DESCRIPTIONS,skin:testVideo?'Crystal':process.env.CLASSIC?'OttPlay Classic':process.env.SKIN||'MX_Titanium_C',reserve:!!process.env.RESERVE,category:!!process.env.CATEGORY,colors:process.env.CLASSIC?undefined:Number(process.env.COLORS||0),scale:Number(process.env.SCALE||3),setup:!!process.env.SETUP,edem:process.env.EDEM?require("fs").readFileSync("app/edem1.txt","base64"):null})
  const hit=async(...keys)=>{for(const k of keys)await page.keyboard.press(k);await page.waitForTimeout(70)}
  const button=async code=>{await page.evaluate(k=>TV.key(k,false),code);await page.waitForTimeout(100)}
  const state=()=>page.evaluate(()=>TV.status)
@@ -198,12 +199,20 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    await capture(name,'channels')
    if(grid){
     const original=(await state()).i
-    await hit('ArrowRight')
     const rows=name==='Mosaic'?4:3,capacity=status.rows
-    assert.equal((await state()).i,original+rows)
+    const cols=capacity/rows
+    // Sample actual pointer targets in screen order, independently of selection logic.
+    const cells=await page.evaluate(({cols,rows,box})=>{
+     const [x,y,w,h]=box
+     return Array.from({length:cols*rows},(_,i)=>
+      TV.find(x+(i%cols+.5)*w/cols,y+(Math.floor(i/cols)+.5)*h/rows))
+    },{cols,rows,box:name==='Mosaic'?[43,118,1208,857]:[44,450,1832,539]})
+    assert.deepEqual(cells,Array.from({length:capacity},(_,i)=>i),name+' row-major pointer order')
+    await hit('ArrowRight')
+    assert.equal((await state()).i,original+1)
     // Bottom of column 2 -> top of column 2 on the next page, and the reverse.
     await hit(...Array(rows-1).fill('ArrowDown'))
-    const last=original+2*rows-1,first=original+capacity+rows
+    const last=original+capacity-cols+1,first=original+capacity+1
     assert.equal((await state()).i,last)
     await hit('ArrowDown');assert.equal((await state()).i,first,name+' down')
     await hit('ArrowUp');assert.equal((await state()).i,last,name+' up')
@@ -212,16 +221,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
     await page.mouse.wheel(0,-100);await page.waitForTimeout(100)
     assert.equal((await state()).i,last,name+' wheel up')
     await hit(...Array(rows-1).fill('ArrowUp'))
-    assert.equal((await state()).i,original+rows)
-    if(name==='Mosaic'){
-     // 40 channels: the final page contains only one column.
-     await hit('ArrowUp');assert.equal((await state()).i,39)
-     await hit('ArrowDown');assert.equal((await state()).i,0)
-     await hit('ArrowRight')
-    }else{
-     await hit('ArrowUp');assert.equal((await state()).i,35)
-     await hit('ArrowDown');assert.equal((await state()).i,original+rows)
-    }
+    assert.equal((await state()).i,original+1)
+    await hit('ArrowUp');assert.equal((await state()).i,name==='Mosaic'?37:36)
+    await hit('ArrowDown');assert.equal((await state()).i,original+1)
     await hit('ArrowLeft')
     assert.equal((await state()).i,original)
     for(const [label,screen] of [['Категории','ChoiceBox'],['Архив','EPGSelection'],['Действия','ChoiceBox']]){
@@ -262,6 +264,20 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    }
    await opts(name,defaults)
    await button(85);await check('EPGSelection');await capture(name,'guide')
+   const guideTop=()=>page.evaluate(()=>TV.find(900,200))
+   const current=await state()
+   assert(current.i>=current.rows*2,name+' multi-page archive fixture')
+   const top=Math.floor(current.i/current.rows)*current.rows
+   assert.equal(await guideTop(),top)
+   await hit(...Array(current.i-top+1).fill('ArrowUp'))
+   assert.equal((await state()).i,top-1)
+   assert.equal(await guideTop(),top-current.rows)
+   await hit('ArrowUp')
+   assert.equal((await state()).i,top-2)
+   assert.equal(await guideTop(),top-current.rows,name+' stationary archive page')
+   await hit('ArrowDown','ArrowDown')
+   assert.equal(await guideTop(),top)
+   if(current.i!==top)await hit(...Array(current.i-top).fill('ArrowDown'))
    for(let i=0;i<7;i++){
     await opts(name,{o_font:i,o_side:i%2})
     await inspect([name,'guide',i]);frames++
@@ -782,13 +798,17 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    await hit(...keys);await check('Seek')
    assert((await state()).archive);assert.equal(await at(),before)
   }
-  await preview('ArrowUp');await hit('Enter');assert.equal(await at(),start+60)
-  await preview('ArrowDown');await hit('ArrowRight','Enter');assert.equal(await at(),start+70)
-  await preview('ArrowDown','ArrowUp','ArrowLeft');await hit('Enter');assert.equal(await at(),start+120)
-  await preview('ArrowDown','ArrowDown');await hit('Enter');assert.equal(await at(),start+60)
+  for(const [key,seconds] of [['ArrowLeft',-10],['ArrowRight',10],['ArrowDown',-60],['ArrowUp',60]]){
+   await check('')
+   const from=await at()
+   await preview(key);await hit('Enter');assert.equal(await at(),from+seconds,key+' first press')
+  }
+  await preview('ArrowUp','ArrowRight');await hit('Enter');assert.equal(await at(),start+70)
+  await preview('ArrowUp','ArrowLeft');await hit('Enter');assert.equal(await at(),start+120)
+  await preview('ArrowDown');await hit('Enter');assert.equal(await at(),start+60)
   await preview('ArrowUp');await button(461);await check('')
   await page.waitForTimeout(3200);assert.equal(await at(),start+60)
-  await preview('ArrowDown');await page.waitForTimeout(3200);await check('')
+  await preview('ArrowDown','ArrowUp');await page.waitForTimeout(3200);await check('')
   assert.equal(await at(),start+60)
   await preview('ArrowUp');await page.waitForTimeout(1700)
   await preview('ArrowRight');await page.waitForTimeout(1500);await check('Seek')
@@ -796,7 +816,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   await button(412);await check('Seek');await hit('Enter');assert.equal(await at(),start+70)
   await button(417);await check('Seek');await hit('Enter');assert.equal(await at(),start+130)
   await button(417);await button(412);await hit('Enter');assert.equal(await at(),start+130)
-  await preview('ArrowDown','3','8');await page.waitForTimeout(650);await check('Seek')
+  await preview('ArrowLeft','ArrowRight','3','8');await page.waitForTimeout(650);await check('Seek')
   await hit('Enter');assert.equal(await at(),start+145)
   await hit('8');assert(!(await state()).archive)
   const live=await channel()
@@ -812,10 +832,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   await hit('ArrowLeft');assert.equal((await state()).i,0)
   await page.evaluate(()=>{Object.assign(TV.prefs,{o_listLR:0,o_digits:0,o_colors:0})})
   await hit('ArrowRight','Enter');assert((await state()).archive)
-  await preview('ArrowDown','ArrowLeft');await hit('Enter');assert.equal(await at(),start-10)
+  await preview('ArrowLeft');await hit('Enter');assert.equal(await at(),start-10)
   await page.evaluate(()=>{Object.assign(TV.prefs,{o_step:3,o_stepUD:5})})
   await preview('ArrowUp','ArrowLeft');await hit('Enter');assert.equal(await at(),start+80)
-  await preview('ArrowDown','ArrowDown');await hit('Enter');assert.equal(await at(),start-40)
+  await preview('ArrowDown');await hit('Enter');assert.equal(await at(),start-40)
   await preview('ArrowUp');await hit('Escape');await check('');assert.equal(await at(),start-40)
   assert.deepEqual(errors,[])
   console.log('OK: archive D-pad, delayed seek, cancellation, live zap and dune-php navigation')
@@ -943,7 +963,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await hit('Escape','3','3');await check('Seek');await snap('seek')
  assert.equal(await at(),start);await page.waitForTimeout(600)
  await check('');assert.equal(await at(),start+30)
- await hit('ArrowLeft');await check('Menu');await hit('Escape');await check('')
+ await hit('ArrowLeft');await check('Seek');await hit('Escape');await check('')
  await hit('1');await check('Seek');await hit('Escape');assert.equal(await at(),start+30)
  await button(417);await hit('ArrowDown','ArrowLeft');await check('Seek')
  await hit('Enter');assert.equal(await at(),start+20)
