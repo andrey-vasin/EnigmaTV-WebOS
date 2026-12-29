@@ -13,19 +13,28 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   const code=require('fs').readFileSync(p,'utf8')+'\n;const startGuide=TV.guide;TV.guide=(u,w,f,d,e)=>startGuide(u,w,f,g=>{TV.db=g;d(g)},e)'
   return route.fulfill({body:code,contentType:'text/javascript'})
  }
- if((process.env.MATRIX||process.env.LEGEND)&&u.host==='test.invalid'&&u.pathname==='/runtime/enigma.js'){
+ if((process.env.MATRIX||process.env.LEGEND||process.env.DESCRIPTIONS)&&u.host==='test.invalid'&&u.pathname==='/runtime/enigma.js'){
   const code=require('fs').readFileSync(p,'utf8').replace('(new Host()).','(TV.host=new Host()).')
-  return route.fulfill({body:code,contentType:'text/javascript'})
+  const body=process.env.DESCRIPTIONS?code.replace('performance.now()', 'window.descriptionTime'):code
+  return route.fulfill({body,contentType:'text/javascript'})
  }
  if(u.host==='test.invalid'&&p.startsWith(path.resolve('app')+path.sep))return route.fulfill({path:p})
  return route.abort()
  })
- await page.addInitScript(({skin,scale,setup,edem,colors,category,reserve})=>{
+ await page.addInitScript(({skin,scale,setup,edem,colors,category,reserve,descriptions})=>{
  const t=Math.floor(Date.now()/1000),names=['Первый канал HD','Россия 1 HD','ТВ Центр HD','НТВ HD','Пятый канал','Матч ТВ HD','Домашний HD','СТС HD','РЕН ТВ HD','МУЗ-ТВ','ТНТ HD','Пятница! HD','ТВ-3 HD','Че!','Тестовый канал']
  if(reserve)names[9]='РЕН ТВ +2'
  const list='#EXTM3U x-tvg-url="https://guide.invalid/epg"\n'+names.map((n,i)=>'#EXTINF:0 group-title="'+(category&&i===names.length-1?'Другие':'Общественные')+'" tvg-id="'+(reserve&&i===9?8:i)+'" tvg-rec="7",'+n+'\nhttps://video.invalid/'+i).join('\n')
  const epg=names.map((n,i)=>[String(i),n])
  names.forEach((n,i)=>epg.push([String(i),t-3900,t-300,'Вчера',''],[String(i),t-300,t+600,i===0?'Художественный фильм «Большое путешествие на север»':'Концерт','Описание передачи для проверки. Длинный текст, который должен переноситься по словам и не вылезать за края окна скина.'],[String(i),t+600,t+2400,'Время','Вечерние новости']))
+ if(descriptions){
+  window.descriptionTime=0
+  const lines=Array.from({length:36},(_,i)=>'Строка '+(i+1)).join('\n')
+  for(const row of epg)if(row[1]===t-300&&Number(row[0])<2){
+   row[3]='Одинаковая передача'
+   row[4]=lines
+  }
+ }
  const extra=[['ren','РЕН ТВ HD'],['ren','РенТВ'],['ren2','РЕН ТВ (+2)'],['a','ТНТ'],['b','ТНТ HD'],['p','Первый канал'],
  ...['ren','ren2','a','b','p'].map(id=>[id,t-300,t+600,id,'']),['ren',t+600,t+1800,'overlap','']]
  if(reserve)for(let i=epg.length-1;i>=0;i--){
@@ -47,7 +56,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  HTMLMediaElement.prototype.play=function(){setTimeout(()=>window.TV.hideSplash(),5);return Promise.resolve()}
  HTMLMediaElement.prototype.load=function(){}
  Object.defineProperty(HTMLMediaElement.prototype,'src',{get(){return this.dataset.src},set(s){this.dataset.src=s}})
- },{skin:process.env.SKIN||'MX_Titanium_C',reserve:!!process.env.RESERVE,category:!!process.env.CATEGORY,colors:Number(process.env.COLORS||0),scale:Number(process.env.SCALE||3),setup:!!process.env.SETUP,edem:process.env.EDEM?require("fs").readFileSync("app/edem1.txt","base64"):null})
+ },{descriptions:!!process.env.DESCRIPTIONS,skin:process.env.SKIN||'MX_Titanium_C',reserve:!!process.env.RESERVE,category:!!process.env.CATEGORY,colors:Number(process.env.COLORS||0),scale:Number(process.env.SCALE||3),setup:!!process.env.SETUP,edem:process.env.EDEM?require("fs").readFileSync("app/edem1.txt","base64"):null})
  const hit=async(...keys)=>{for(const k of keys)await page.keyboard.press(k);await page.waitForTimeout(70)}
  const button=async code=>{await page.evaluate(k=>TV.key(k,false),code);await page.waitForTimeout(100)}
  const state=()=>page.evaluate(()=>TV.status)
@@ -74,6 +83,54 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  for(let i=0;i<30&&!(await state()).events;i++)await page.waitForTimeout(100)
  await hit('Enter');await page.waitForTimeout(600)
  console.log(await state())
+ if(process.env.DESCRIPTIONS){
+  await check('ChannelSelection')
+  await page.evaluate(()=>{
+   const text=TV.text,draw=TV.draw
+   let full=false
+   TV.draw=()=>{full=true;window.lines=[];window.titleY=null;try{draw()}finally{full=false}}
+   TV.text=(s,x,y,...args)=>{
+    if(s==='Одинаковая передача'&&full&&window.titleY===null)window.titleY=TV.ctx.getTransform().f+y
+    if(/^Строка /.test(s)){
+     if(full)window.lines.push([s,TV.ctx.getTransform().f+y])
+     else window.partial=true
+    }
+    text(s,x,y,...args)
+   }
+  })
+  const at=time=>page.evaluate(async t=>{
+   window.descriptionTime=t
+   TV.repaint()
+   await new Promise(r=>requestAnimationFrame(()=>r()))
+   return window.lines
+  },time)
+  const start=await at(0)
+  const titleY=await page.evaluate(()=>window.titleY)
+  if((await state()).skin==='MX_Titanium_C')assert(titleY>0)
+  assert.equal(start[0][0],'Строка 1')
+  assert.deepEqual(await at(4999),start)
+  assert.notDeepEqual(await at(25000),start)
+  await page.evaluate(()=>{window.descriptionTime+=250})
+  for(let i=0;i<20&&!await page.evaluate(()=>window.partial);i++)await page.waitForTimeout(50)
+  assert(await page.evaluate(()=>window.partial))
+  const end=await at(220000)
+  if(titleY!==null)assert.equal(await page.evaluate(()=>window.titleY),titleY)
+  assert.equal(end[end.length-1][0],'Строка 36')
+  assert.deepEqual(await at(240000),end)
+  await hit('ArrowDown');assert.equal((await state()).i,1)
+  assert.deepEqual(await at(241000),start)
+  await hit('ArrowDown');assert.deepEqual(await at(360000),[])
+  await hit('ArrowUp')
+  await button(403);await check('EPGSelection')
+  const guide=await at(360000)
+  assert.equal(guide[0][0],'Строка 1')
+  assert.deepEqual(await at(364999),guide)
+  assert.equal((await at(590000)).slice(-1)[0][0],'Строка 36')
+  await hit('ArrowDown');assert.deepEqual(await at(620000),[])
+  await hit('ArrowUp');assert.deepEqual(await at(621000),guide)
+  console.log('description scroll: list, repeat title, short text, guide, final line, local repaint')
+  assert.deepEqual(errors,[]);return
+ }
  if(process.env.RESERVE){
   const waitForGuide=async fn=>{for(let i=0;i<80;i++){if(await page.evaluate(fn))return;await page.waitForTimeout(100)}throw Error(JSON.stringify(await page.evaluate(()=>TV.guideStatus)))}
   for(let n=0;n<2;n++){

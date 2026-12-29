@@ -104,6 +104,7 @@ class Canvas(val current:Scr?){
     fun saveLayerAlpha(x:Float,y:Float,w:Float,h:Float,a:Int){save();ctx.globalAlpha=a/255.0}
     fun scale(x:Float,y:Float){sx*=x;sy*=y;ctx.scale(x,y)}
     fun translate(x:Float,y:Float){dx+=x*sx;dy+=y*sy;ctx.translate(x,y)}
+    fun animateText(w:Int,h:Int,paint:()->Double){TV.animateText(dx,dy,sx,sy,w,h,paint)}
     fun clipRect(r:Rect)=clipRect(r.left,r.top,r.right,r.bottom)
     fun clipRect(x:Int,y:Int,r:Int,b:Int){ctx.beginPath();ctx.rect(x,y,r-x,b-y);ctx.clip()}
     fun bar(r:Rect){TV.setBar(dx+r.left*sx,dy+r.top*sy,r.width()*sx,r.height()*sy)}
@@ -145,7 +146,10 @@ class StaticLayout(val s:String,val p:TextPaint,val w:Int){
         return when(align){Layout.Alignment.ALIGN_CENTER->left/2;Layout.Alignment.ALIGN_OPPOSITE->left;else->0f}
     }
     private fun line(i:Int)=s.substring(getLineStart(i),getLineEnd(i)).trimEnd()
-    fun draw(c:Canvas){for(i in lines.indices)c.drawText(line(i),getLineLeft(i),getLineBaseline(i).toFloat(),p)}
+    fun draw(c:Canvas,offset:Int=0,height:Int=lineCount*lineH){
+        val end=min(lineCount,(offset+height+lineH-1)/lineH)
+        for(i in offset/lineH until end)c.drawText(line(i),getLineLeft(i),(getLineBaseline(i)-offset).toFloat(),p)
+    }
     fun setAlignment(a:Layout.Alignment)=apply{align=a}
     fun setIncludePad(b:Boolean)=this
     fun build():StaticLayout {

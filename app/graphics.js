@@ -13,6 +13,40 @@ T.tile=function(im,x,y,w,h){
  if(!im.pattern)im.pattern=ctx.createPattern(im,'repeat')
  ctx.save();ctx.translate(x,y);ctx.fillStyle=im.pattern;ctx.fillRect(0,0,w,h);ctx.restore()
 }
+// Keep the background under moving text so animation never repaints the
+// channel list, touches its hit boxes or requests more logos.
+const textLayers=[],textTimers=[]
+T.stopText=function(){
+ for(const id of textTimers)clearTimeout(id)
+ textTimers.length=0
+}
+T.deferText=function(delay,draw){textTimers.push(setTimeout(draw,delay))}
+T.animateText=function(x,y,sx,sy,w,h,paint){
+ const i=textTimers.length
+ const left=Math.floor(x),top=Math.floor(y),width=Math.ceil(x+w*sx)-left,height=Math.ceil(y+h*sy)-top
+ const layer=textLayers[i]||(textLayers[i]=document.createElement('canvas'))
+ if(layer.width!==width||layer.height!==height){layer.width=width;layer.height=height}
+ const bg=layer.getContext('2d')
+ bg.clearRect(0,0,width,height)
+ bg.drawImage(canvas,left,top,width,height,0,0,width,height)
+ function update(first){
+  if(!first&&(T.fast||document.hidden))return
+  ctx.save()
+  try{
+   ctx.setTransform(sx,0,0,sy,x,y)
+   ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip()
+   if(!first){
+    ctx.setTransform(1,0,0,1,0,0)
+    ctx.clearRect(left,top,width,height)
+    ctx.drawImage(layer,left,top)
+    ctx.setTransform(sx,0,0,sy,x,y)
+   }
+   const delay=paint()
+   if(delay>0)textTimers[i]=setTimeout(update,delay,false)
+  }finally{ctx.restore()}
+ }
+ update(true)
+}
 T.clear=function(){ctx.clearRect(0,0,canvas.width,canvas.height)}
 T.repaint=function(){
  if(!raf)raf=requestAnimationFrame(function(){

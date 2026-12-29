@@ -175,6 +175,7 @@ s=swap(s,'        val b = sequenceOf','    fun preload()', '''        val b = se
 ''')
 s=s[:s.index('\n}',s.index('    fun preload()'))+2]+'\n'+s[s.index('fun coord('):]
 write('Skin',s)
+write('DescriptionScroll',current('DescriptionScroll'))
 s=read('Osd').replace('ctx: Context, ','').replace(': View(ctx)',': View()')
 s=s.replace(' || this is PinScreen','').replace('        if (scr is PinScreen) return pin(c, scr)','')
 s=swap(s,'    private fun pin(', '    private fun legend(', '')
@@ -198,6 +199,8 @@ s=s.replace('    private fun listbox(c:',"""    private var rapid=false
     private var baseColor=Color.BLACK
     fun scroll(c:Canvas,scr:Scr):Boolean{
         if(!scr.channels && !scr.guide)return false
+        painter.beginFrame()
+        descriptions.beginFrame()
         val l=layout(scr)?:return false
         val e=l.els.filter(::isList).maxByOrNull{it.r.width()*it.r.height()}?:return false
         val win=l.win
