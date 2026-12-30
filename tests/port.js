@@ -1231,7 +1231,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    const initial=await ids()
    await long()
    for(const [key,pos] of [['ArrowDown',1],['ArrowDown',2],['ArrowUp',1],['ArrowUp',0],['ArrowUp',initial.length-1],['ArrowDown',0]]){
-    await hit(key);await check('ChoiceBox')
+    await hit(key);await check('ChannelSelection')
+    assert.equal((await state()).i,pos)
     const expected=initial.slice(1)
     expected.splice(pos,0,initial[0])
     assert.deepEqual(await ids(),expected,g+' move '+key+' to '+pos)
@@ -1239,7 +1240,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    await hit('Escape');await check('ChannelSelection')
    assert.equal((await state()).i,0)
    await button(405);await check('ChoiceBox')
-   await hit('ArrowDown');await check('ChoiceBox')
+   await hit('ArrowDown');await check('ChannelSelection')
    assert.deepEqual(await ids(),reordered)
    await hit('Escape');await check('ChannelSelection')
    assert.equal((await state()).i,1)
