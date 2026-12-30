@@ -2,7 +2,13 @@
 
 IPTV-плеер с интерфейсом Enigma2 для телевизоров LG. Поддерживает обычный пульт и указатель Magic Remote. Проверено на **LG 75UK6750PLB с webOS 4.4**. Совместимость с другими моделями требует проверки.
 
-**[Скачать Enigma TV 1.1.1 для LG (.ipk)](https://github.com/andrey-vasin/EnigmaTV-WebOS/releases/download/v1.1.1/ru.e2tv.webos_1.1.1_all.ipk)** · [Что нового по версиям](CHANGELOG.md) · [Страница выпуска](https://github.com/andrey-vasin/EnigmaTV-WebOS/releases/tag/v1.1.1) · [Версия для Android TV](https://github.com/andrey-vasin/EnigmaTV-Android)
+**[Скачать Enigma TV 1.1.2 для LG (.ipk)](https://github.com/andrey-vasin/EnigmaTV-WebOS/releases/download/v1.1.2/ru.e2tv.webos_1.1.2_all.ipk)** · [Что нового по версиям](CHANGELOG.md) · [Страница выпуска](https://github.com/andrey-vasin/EnigmaTV-WebOS/releases/tag/v1.1.2) · [Версия для Android TV](https://github.com/andrey-vasin/EnigmaTV-Android)
+
+## Что нового в 1.1.2
+
+На пульте без цифр удерживайте ОК на канале и нажмите ↑ или ↓. Меню действий закроется. Дальше можно нажимать или удерживать стрелку, чтобы двигать тот же канал. Подсказки появятся там, где обычно показаны команды с цифрами.
+
+ОК и «Назад» завершают перемещение. Список остаётся открытым, эфир не переключается. Порядок сохраняется после каждого шага.
 
 ## Что нового в 1.1.1
 
@@ -32,7 +38,7 @@ IPTV-плеер с интерфейсом Enigma2 для телевизоров 
 3. Скачайте IPK по ссылке выше. В папке с файлом выполните
 
 ```sh
-ares-install -d lg ru.e2tv.webos_1.1.1_all.ipk
+ares-install -d lg ru.e2tv.webos_1.1.2_all.ipk
 ares-launch -d lg ru.e2tv.webos
 ```
 
@@ -86,4 +92,4 @@ ares-launch -d lg ru.e2tv.webos
 
 [Инструкция по сборке](BUILD.md)
 
-Для сборки 1.1.1 нужны [исходники Android v1.1.1](https://github.com/andrey-vasin/EnigmaTV-Android/tree/v1.1.1) и полная история Git до коммита `2fca376`. Расположите их рядом с этим проектом в каталоге `E2Tv` или задайте переменную `SRC`, как показано в инструкции по сборке. Готовый IPK уже содержит собранный интерфейс.
+Для сборки 1.1.2 нужны [исходники Android v1.1.2](https://github.com/andrey-vasin/EnigmaTV-Android/tree/v1.1.2) и полная история Git до коммита `2fca376`. Расположите их рядом с этим проектом в каталоге `E2Tv` или задайте переменную `SRC`, как показано в инструкции по сборке. Готовый IPK уже содержит собранный интерфейс.

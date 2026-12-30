@@ -150,7 +150,7 @@ async function player(){
    jobs.push(job);return task
   }}
  const env={TV,window:{addEventListener:(name,fn)=>events[name]=fn},navigator:{onLine:true},
-  document:{getElementById:name=>name==='version'?{textContent:'1.1.1'}:v},
+  document:{getElementById:name=>name==='version'?{textContent:'1.1.2'}:v},
   setTimeout:(fn,ms)=>{timers.set(++id,{fn,ms});return id},clearTimeout:key=>timers.delete(key)}
  vm.runInNewContext(code('app/player.js'),env)
  function tick(ms){
@@ -192,7 +192,7 @@ async function player(){
  profile=Object.assign({},profile,{mac:'02:00:00:00:00:02'})
  jobs[7].resolve(stream+'wrong-profile');await next()
  TV.prefs.ua='';play('last')
- assert.equal(jobs[8].ua,'E2TV/1.1.1')
+ assert.equal(jobs[8].ua,'E2TV/1.1.2')
  TV.play(stream+'normal',{},false,[])
  assert(jobs[8].cancelled)
  jobs[8].resolve(stream+'stale');await next()

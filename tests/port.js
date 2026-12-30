@@ -1242,7 +1242,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    await button(405);await check('ChoiceBox')
    await hit('ArrowDown');await check('ChannelSelection')
    assert.deepEqual(await ids(),reordered)
-   await hit('Escape');await check('ChannelSelection')
+   await hit('Enter');await check('ChannelSelection')
    assert.equal((await state()).i,1)
    await hit('ArrowDown');await check('ChannelSelection')
    assert.equal((await state()).i,2);assert.deepEqual(await ids(),reordered)
